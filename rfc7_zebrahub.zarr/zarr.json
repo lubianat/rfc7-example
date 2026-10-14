@@ -3,11 +3,11 @@
     "ome": {
       "version": "0.x",
       "type": "multiscale",
-      "id": "01a139a3-ae59-74e2-b76d-8bf67dd1d4ec",
+      "id": "01a139a4-bd37-79a4-a957-891b7c6a34b9",
       "name": "ZSNS001 Z max-intensity projection (low-res)",
       "coordinate_systems": [
         {
-          "id": "01a139a3-ae59-7cbb-bf36-fa04d381c51d",
+          "id": "01a139a4-bd37-7675-8fe6-8da30a58d899",
           "name": "physical",
           "axes": [
             {
@@ -33,53 +33,53 @@
       ],
       "coordinates": [
         {
-          "id": "01a139a3-ae59-7207-8222-7990637ddc9e",
+          "id": "01a139a4-bd37-7585-aa6c-11a34b717088",
           "type": "channel",
           "axis": "c",
           "element_ids": [
-            "01a139a3-ae59-78ba-a2d0-9e8005e5ef52"
+            "01a139a4-bd37-7325-9b74-402671a533f6"
           ],
           "element_names": [
             "h2az2a_mcherry"
           ]
         },
         {
-          "id": "01a139a3-ae59-778d-8d41-8f36c3933815",
+          "id": "01a139a4-bd37-7145-a76f-731bf4593284",
           "type": "time",
           "axis": "t",
           "intervals": [
             {
-              "id": "01a139a3-ae59-7bb3-a353-c3623dbbfe1c",
+              "id": "01a139a4-bd37-7c2f-b4ba-9c942d11d1af",
               "start": 0,
               "stop": 77,
               "label": "segmentation:1-4 somites"
             },
             {
-              "id": "01a139a3-ae59-7849-9a13-1a025f8e1858",
+              "id": "01a139a4-bd37-79a4-89d6-8b157f8ca9a9",
               "start": 77,
               "stop": 212,
               "label": "segmentation:5-9 somites"
             },
             {
-              "id": "01a139a3-ae59-7ead-b9bf-21aca3fad4ca",
+              "id": "01a139a4-bd37-7ed5-8f19-1c862dca4d64",
               "start": 212,
               "stop": 328,
               "label": "segmentation:10-13 somites"
             },
             {
-              "id": "01a139a3-ae59-7eca-942d-be015c4d7a47",
+              "id": "01a139a4-bd37-7b0c-a117-d9194334a200",
               "start": 328,
               "stop": 501,
               "label": "segmentation:14-19 somites"
             },
             {
-              "id": "01a139a3-ae59-7abd-bb40-0bb434eb2a18",
+              "id": "01a139a4-bd37-73e1-bf38-be9b13dc8f9a",
               "start": 501,
               "stop": 674,
               "label": "segmentation:20-25 somites"
             },
             {
-              "id": "01a139a3-ae59-7c19-b5a6-fdb0ce5ff382",
+              "id": "01a139a4-bd37-75f2-b383-5a30c45b3271",
               "start": 674,
               "stop": 791,
               "label": "segmentation:26+ somites"
@@ -89,7 +89,7 @@
       ],
       "scales": [
         {
-          "id": "01a139a3-ae59-736a-a464-8363266cefd6",
+          "id": "01a139a4-bd37-7824-852b-0cf6c96c7961",
           "path": {
             "type": "zarr",
             "format": "relative",
@@ -106,17 +106,17 @@
               "type": "scale",
               "input": {
                 "type": "scale",
-                "ref": "01a139a3-ae59-736a-a464-8363266cefd6"
+                "ref": "01a139a4-bd37-7824-852b-0cf6c96c7961"
               },
               "output": {
                 "type": "coordinate_system",
-                "ref": "01a139a3-ae59-7cbb-bf36-fa04d381c51d"
+                "ref": "01a139a4-bd37-7675-8fe6-8da30a58d899"
               }
             }
           ]
         },
         {
-          "id": "01a139a3-ae59-78b8-b06d-c444cd5cc275",
+          "id": "01a139a4-bd37-712c-960e-1f467153f87f",
           "path": {
             "type": "zarr",
             "format": "relative",
@@ -133,17 +133,17 @@
               "type": "scale",
               "input": {
                 "type": "scale",
-                "ref": "01a139a3-ae59-78b8-b06d-c444cd5cc275"
+                "ref": "01a139a4-bd37-712c-960e-1f467153f87f"
               },
               "output": {
                 "type": "coordinate_system",
-                "ref": "01a139a3-ae59-7cbb-bf36-fa04d381c51d"
+                "ref": "01a139a4-bd37-7675-8fe6-8da30a58d899"
               }
             }
           ]
         },
         {
-          "id": "01a139a3-ae59-79c8-8646-b7e65112dfe8",
+          "id": "01a139a4-bd37-790b-9d8d-88fb7ec2ec13",
           "path": {
             "type": "zarr",
             "format": "relative",
@@ -160,17 +160,17 @@
               "type": "scale",
               "input": {
                 "type": "scale",
-                "ref": "01a139a3-ae59-79c8-8646-b7e65112dfe8"
+                "ref": "01a139a4-bd37-790b-9d8d-88fb7ec2ec13"
               },
               "output": {
                 "type": "coordinate_system",
-                "ref": "01a139a3-ae59-7cbb-bf36-fa04d381c51d"
+                "ref": "01a139a4-bd37-7675-8fe6-8da30a58d899"
               }
             }
           ]
         },
         {
-          "id": "01a139a3-ae59-76f5-a840-553c3c5602e4",
+          "id": "01a139a4-bd37-76b3-8391-4695c82225cf",
           "path": {
             "type": "zarr",
             "format": "relative",
@@ -187,17 +187,17 @@
               "type": "scale",
               "input": {
                 "type": "scale",
-                "ref": "01a139a3-ae59-76f5-a840-553c3c5602e4"
+                "ref": "01a139a4-bd37-76b3-8391-4695c82225cf"
               },
               "output": {
                 "type": "coordinate_system",
-                "ref": "01a139a3-ae59-7cbb-bf36-fa04d381c51d"
+                "ref": "01a139a4-bd37-7675-8fe6-8da30a58d899"
               }
             }
           ]
         },
         {
-          "id": "01a139a3-ae59-77af-b2ff-c1b3454d6ce9",
+          "id": "01a139a4-bd37-7c41-9dff-9acf98601c4a",
           "path": {
             "type": "zarr",
             "format": "relative",
@@ -214,11 +214,11 @@
               "type": "scale",
               "input": {
                 "type": "scale",
-                "ref": "01a139a3-ae59-77af-b2ff-c1b3454d6ce9"
+                "ref": "01a139a4-bd37-7c41-9dff-9acf98601c4a"
               },
               "output": {
                 "type": "coordinate_system",
-                "ref": "01a139a3-ae59-7cbb-bf36-fa04d381c51d"
+                "ref": "01a139a4-bd37-7675-8fe6-8da30a58d899"
               }
             }
           ]
@@ -232,19 +232,19 @@
             {
               "channel": {
                 "type": "channel",
-                "ref": "01a139a3-ae59-78ba-a2d0-9e8005e5ef52"
+                "ref": "01a139a4-bd37-7325-9b74-402671a533f6"
               },
               "active": true,
               "coefficient": 1,
-              "color": "FFFFFF",
+              "color": "FF0000",
               "family": "linear",
               "inverted": false,
               "label": "fused",
               "window": {
                 "min": 0,
-                "max": 1500,
+                "max": 375,
                 "start": 0,
-                "end": 300
+                "end": 75
               }
             }
           ]
@@ -255,7 +255,7 @@
             {
               "channel": {
                 "type": "channel",
-                "ref": "01a139a3-ae59-78ba-a2d0-9e8005e5ef52"
+                "ref": "01a139a4-bd37-7325-9b74-402671a533f6"
               },
               "entities": [
                 {
@@ -296,7 +296,7 @@
             {
               "interval": {
                 "type": "interval",
-                "ref": "01a139a3-ae59-7bb3-a353-c3623dbbfe1c"
+                "ref": "01a139a4-bd37-7c2f-b4ba-9c942d11d1af"
               },
               "entities": [
                 {
@@ -309,7 +309,7 @@
             {
               "interval": {
                 "type": "interval",
-                "ref": "01a139a3-ae59-7849-9a13-1a025f8e1858"
+                "ref": "01a139a4-bd37-79a4-89d6-8b157f8ca9a9"
               },
               "entities": [
                 {
@@ -322,7 +322,7 @@
             {
               "interval": {
                 "type": "interval",
-                "ref": "01a139a3-ae59-7ead-b9bf-21aca3fad4ca"
+                "ref": "01a139a4-bd37-7ed5-8f19-1c862dca4d64"
               },
               "entities": [
                 {
@@ -335,7 +335,7 @@
             {
               "interval": {
                 "type": "interval",
-                "ref": "01a139a3-ae59-7eca-942d-be015c4d7a47"
+                "ref": "01a139a4-bd37-7b0c-a117-d9194334a200"
               },
               "entities": [
                 {
@@ -348,7 +348,7 @@
             {
               "interval": {
                 "type": "interval",
-                "ref": "01a139a3-ae59-7abd-bb40-0bb434eb2a18"
+                "ref": "01a139a4-bd37-73e1-bf38-be9b13dc8f9a"
               },
               "entities": [
                 {
@@ -361,7 +361,7 @@
             {
               "interval": {
                 "type": "interval",
-                "ref": "01a139a3-ae59-7c19-b5a6-fdb0ce5ff382"
+                "ref": "01a139a4-bd37-75f2-b383-5a30c45b3271"
               },
               "entities": [
                 {
