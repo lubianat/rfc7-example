@@ -439,7 +439,7 @@ export type Rfc7Bio = {
 };
 
 /** RFC-7 channel: identity (element_ids / element_names) plus optional biological_metadata. */
-export type Rfc7Channel = { id: string; name?: string; bio?: Rfc7Bio };
+export type Rfc7Channel = { id: string; name?: string; bio?: Rfc7Bio; ome?: Record<string, unknown> };
 
 /** RFC-7 labelled interval on an axis (index space at scale 0, half-open). */
 export type Rfc7Interval = { id?: string; start: number; stop: number; label?: string; bio?: Rfc7Bio };
@@ -485,11 +485,14 @@ function fromRfc8(ome: Rfc8): zarr.Attributes {
   }
   const bio = traits.find((t) => String(t.type).endsWith("/biological_metadata"));
   const bios = bio ? byChannel(bio) : [];
+  const omeXml = traits.find((t) => String(t.type).endsWith("/ome_xml_metadata"));
+  const omes = omeXml ? byChannel(omeXml) : [];
   out.rfc7_channels = ids.map(
     (id, i): Rfc7Channel => ({
       id,
       name: names[i],
       bio: bios[i] && { entities: bios[i].entities ?? [], relationships: bios[i].relationships },
+      ome: omes[i] && Object.fromEntries(Object.entries(omes[i]).filter(([k]) => k !== "channel")),
     }),
   );
   const intervals: Record<string, Rfc7Interval[]> = {};

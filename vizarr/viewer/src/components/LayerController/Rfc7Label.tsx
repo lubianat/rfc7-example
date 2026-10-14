@@ -35,6 +35,7 @@ export default function Rfc7Label({ label, channel }: { label: string; channel?:
         anchorEl={anchorEl}
         onClose={() => setAnchorEl(null)}
         anchorOrigin={{ vertical: "bottom", horizontal: "left" }}
+        slotProps={{ paper: { sx: { bgcolor: "#000", backgroundImage: "none", border: "1px solid #888" } } }}
       >
         <div style={{ padding: 8, maxWidth: 340 }}>
           <Typography variant="caption" component="div">
@@ -51,7 +52,7 @@ export default function Rfc7Label({ label, channel }: { label: string; channel?:
               <ContentCopy style={{ fontSize: 12 }} />
             </IconButton>
           </Typography>
-          {channel.bio && <Divider style={{ margin: "4px 0" }} />}
+          {channel.bio && <Divider style={{ margin: "4px 0", borderColor: "#888" }} />}
           {channel.bio?.entities.map((e) => (
             <Typography key={`${e.role}-${e.name}`} variant="caption" component="div">
               <b>{e.role}</b>: {e.name}{" "}
@@ -67,6 +68,21 @@ export default function Rfc7Label({ label, channel }: { label: string; channel?:
               {r.subject} <i>{r.relation}</i> {r.object}
             </Typography>
           ))}
+          {channel.ome && (
+            <>
+              <Divider style={{ margin: "4px 0", borderColor: "#888" }} />
+              <Typography variant="caption" component="div">
+                <b>OME metadata</b>
+              </Typography>
+              {Object.entries(channel.ome)
+                .filter(([k]) => !k.endsWith("_unit"))
+                .map(([k, v]) => (
+                  <Typography key={k} variant="caption" component="div">
+                    {k.replaceAll("_", " ")}: {String(v)} {String(channel.ome?.[`${k}_unit`] ?? "")}
+                  </Typography>
+                ))}
+            </>
+          )}
         </div>
       </Popover>
     </>

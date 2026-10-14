@@ -53,6 +53,8 @@ def main() -> None:
                  for a, b, (_, label, _) in zip(starts, starts[1:], STAGES)]
     ch = uuid7()
     omero = src["omero"]
+    # source window spans 0-65535 (uint16 range); data max is ~570, so narrow the slider range
+    omero["channels"][0]["window"] = {"min": 0, "max": 1500, "start": 0, "end": 300}
     doc = multiscale(ms, ms["name"], [
         {"type": "default_rendering", "rdefs": omero.get("rdefs", {}),
          "channels": [{"channel": {"type": "channel", "ref": ch}, **omero["channels"][0]}]},
