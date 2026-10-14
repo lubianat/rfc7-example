@@ -442,7 +442,7 @@ export type Rfc7Bio = {
 export type Rfc7Channel = { id: string; name?: string; bio?: Rfc7Bio };
 
 /** RFC-7 labelled interval on an axis (index space at scale 0, half-open). */
-export type Rfc7Interval = { start: number; stop: number; label?: string };
+export type Rfc7Interval = { id?: string; start: number; stop: number; label?: string; bio?: Rfc7Bio };
 
 /**
  * Adapt a draft RFC-8 multiscale to the 0.4/0.5 shape the viewer reads.
@@ -493,7 +493,17 @@ function fromRfc8(ome: Rfc8): zarr.Attributes {
     }),
   );
   const intervals: Record<string, Rfc7Interval[]> = {};
-  for (const c of ome.coordinates ?? []) if (c.axis && c.intervals) intervals[c.axis] = c.intervals;
+  // biological_metadata entries that point at an interval (e.g. `timelapse`), from any list in the trait
+  const ivBio: Rfc8[] = Object.values(bio ?? {})
+    .flat()
+    .filter((x: Rfc8) => x?.interval?.ref);
+  for (const c of ome.coordinates ?? []) {
+    if (!c.axis || !c.intervals) continue;
+    intervals[c.axis] = c.intervals.map((iv: Rfc8) => {
+      const b = ivBio.find((x: Rfc8) => x.interval.ref === iv.id);
+      return b ? { ...iv, bio: { entities: b.entities ?? [], relationships: b.relationships } } : iv;
+    });
+  }
   out.rfc7_intervals = intervals;
   const labels = traits.find((t) => t.type === "labels");
   if (labels) {

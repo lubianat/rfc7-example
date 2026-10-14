@@ -3,6 +3,7 @@ import { styled } from "@mui/material/styles";
 import * as React from "react";
 import { useLayerState, useSourceData } from "../../hooks";
 import DimensionOptions from "./AxisOptions";
+import Rfc7Label from "./Rfc7Label";
 
 const DenseSlider = styled(Slider)`
   color: white;
@@ -83,9 +84,12 @@ function AxisSlider({ axisIndex, max }: Props) {
         {intervals
           .filter((iv) => iv.start <= value && value < iv.stop)
           .map((iv) => (
-            <Typography key={`${iv.start}-${iv.stop}`} variant="caption" component="div" style={{ opacity: 0.8 }}>
-              {iv.label ?? "interval"} ({iv.start}–{iv.stop - 1})
-            </Typography>
+            <div key={`${iv.start}-${iv.stop}`} style={{ opacity: 0.8 }}>
+              <Rfc7Label
+                label={`${iv.label ?? "interval"} (${iv.start}–${iv.stop - 1})`}
+                channel={iv.id ? { id: iv.id, name: iv.label, bio: iv.bio } : undefined}
+              />
+            </div>
           ))}
       </Grid>
       <Divider />

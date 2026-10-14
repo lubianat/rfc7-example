@@ -44,7 +44,7 @@ export default function Rfc7Label({ label, channel }: { label: string; channel?:
             {channel.id}
             <IconButton
               size="small"
-              title="Copy channel id"
+              title="Copy id"
               onClick={() => navigator.clipboard?.writeText(channel.id)}
               style={{ padding: 2 }}
             >
