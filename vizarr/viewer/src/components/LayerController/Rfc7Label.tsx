@@ -8,7 +8,7 @@ const describe = (c: Rfc7Channel) =>
 
 /**
  * Channel (or label) name; with RFC-7 metadata it gets a tooltip and opens a popover with the
- * channel identity (element_names, element_ids UUID) and biological_metadata (CURIEs via bioregistry.io).
+ * channel identity (element name, id) and biochemical_metadata (CURIEs via bioregistry.io).
  */
 export default function Rfc7Label({ label, channel }: { label: string; channel?: Rfc7Channel }) {
   const [anchorEl, setAnchorEl] = React.useState<HTMLElement | null>(null);
@@ -68,19 +68,31 @@ export default function Rfc7Label({ label, channel }: { label: string; channel?:
               {r.subject} <i>{r.relation}</i> {r.object}
             </Typography>
           ))}
-          {channel.ome && (
+          {channel.organism && (
+            <Typography variant="caption" component="div">
+              <b>organism</b>: {channel.organism.name}{" "}
+              {channel.organism.external_id && (
+                <Link
+                  href={`https://bioregistry.io/${channel.organism.external_id}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {channel.organism.external_id}
+                </Link>
+              )}
+            </Typography>
+          )}
+          {channel.acquisition && (
             <>
               <Divider style={{ margin: "4px 0", borderColor: "#888" }} />
               <Typography variant="caption" component="div">
-                <b>OME metadata</b>
+                <b>Acquisition (fluorescence)</b>
               </Typography>
-              {Object.entries(channel.ome)
-                .filter(([k]) => !k.endsWith("_unit"))
-                .map(([k, v]) => (
-                  <Typography key={k} variant="caption" component="div">
-                    {k.replaceAll("_", " ")}: {String(v)} {String(channel.ome?.[`${k}_unit`] ?? "")}
-                  </Typography>
-                ))}
+              {Object.entries(channel.acquisition).map(([k, v]) => (
+                <Typography key={k} variant="caption" component="div">
+                  {k.replaceAll("_", " ")}: {String(v)}
+                </Typography>
+              ))}
             </>
           )}
         </div>

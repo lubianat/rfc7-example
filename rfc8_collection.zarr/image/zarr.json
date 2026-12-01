@@ -3,11 +3,12 @@
     "ome": {
       "version": "0.x",
       "type": "multiscale",
-      "id": "01a1366c-2cf5-700a-8cb0-1a92a0b290dc",
+      "id": "01a2333c-a57e-7945-82da-fec9a0acb686",
       "name": "image",
-      "coordinate_systems": [
+      "coordinateSystems": [
         {
-          "id": "01a1366c-2cf5-7698-85ed-e696167922b3",
+          "type": "coordinate_system",
+          "id": "01a2333c-a57e-721e-ac44-4a8c010b870a",
           "name": "physical",
           "axes": [
             {
@@ -32,85 +33,63 @@
           ]
         }
       ],
-      "scales": [
+      "coordinateTransformations": [
         {
-          "id": "01a1366c-2cf5-7f6a-b2d8-07959402adf3",
+          "type": "scale",
+          "scale": [
+            1.0,
+            0.5002025531914894,
+            0.3603981534640209,
+            0.3603981534640209
+          ],
+          "input": "01a2333c-a57e-7945-82da-fec9a0acb686",
+          "output": "01a2333c-a57e-721e-ac44-4a8c010b870a"
+        }
+      ],
+      "data": [
+        {
+          "type": "array",
           "path": {
             "type": "zarr",
             "format": "relative",
             "href": "./0"
-          },
-          "coordinate_transformations": [
-            {
-              "scale": [
-                1.0,
-                0.5002025531914894,
-                0.3603981534640209,
-                0.3603981534640209
-              ],
-              "type": "scale",
-              "input": {
-                "type": "scale",
-                "ref": "01a1366c-2cf5-7f6a-b2d8-07959402adf3"
-              },
-              "output": {
-                "type": "coordinate_system",
-                "ref": "01a1366c-2cf5-7698-85ed-e696167922b3"
-              }
-            }
-          ]
+          }
         },
         {
-          "id": "01a1366c-2cf5-7613-8d8c-7862a6b76976",
+          "type": "array",
           "path": {
             "type": "zarr",
             "format": "relative",
             "href": "./1"
           },
-          "coordinate_transformations": [
+          "downsamplingTransformations": [
             {
+              "type": "scale",
               "scale": [
                 1.0,
-                0.5002025531914894,
-                0.7207963069280418,
-                0.7207963069280418
-              ],
-              "type": "scale",
-              "input": {
-                "type": "scale",
-                "ref": "01a1366c-2cf5-7613-8d8c-7862a6b76976"
-              },
-              "output": {
-                "type": "coordinate_system",
-                "ref": "01a1366c-2cf5-7698-85ed-e696167922b3"
-              }
+                1.0,
+                2.0,
+                2.0
+              ]
             }
           ]
         },
         {
-          "id": "01a1366c-2cf5-716a-aa1b-54e572e6fc96",
+          "type": "array",
           "path": {
             "type": "zarr",
             "format": "relative",
             "href": "./2"
           },
-          "coordinate_transformations": [
+          "downsamplingTransformations": [
             {
+              "type": "scale",
               "scale": [
                 1.0,
-                0.5002025531914894,
-                1.4415926138560835,
-                1.4415926138560835
-              ],
-              "type": "scale",
-              "input": {
-                "type": "scale",
-                "ref": "01a1366c-2cf5-716a-aa1b-54e572e6fc96"
-              },
-              "output": {
-                "type": "coordinate_system",
-                "ref": "01a1366c-2cf5-7698-85ed-e696167922b3"
-              }
+                1.0,
+                4.0,
+                4.0
+              ]
             }
           ]
         }
@@ -160,7 +139,7 @@
           "nodes": [
             {
               "type": "multiscale",
-              "id": "01a1366c-2cf5-7150-843f-5ac4fd7053c3",
+              "id": "01a2333c-a57e-7cbb-a56a-e14cc5623eca",
               "path": {
                 "type": "zarr",
                 "format": "relative",
@@ -170,16 +149,30 @@
           ]
         }
       ],
-      "extension_manifest": [
+      "extensionManifest": [
         {
           "id": "https://example.org/omero-rendering/",
           "version": "0.1",
-          "schemas": []
+          "name": "omero-rendering",
+          "mustUnderstand": false,
+          "schemas": [
+            {
+              "type": "jsonschema",
+              "url": "https://example.org/omero-rendering/schema.json"
+            }
+          ]
         },
         {
           "id": "https://example.org/embedded-labels/",
           "version": "0.1",
-          "schemas": []
+          "name": "embedded-labels",
+          "mustUnderstand": false,
+          "schemas": [
+            {
+              "type": "jsonschema",
+              "url": "https://example.org/embedded-labels/schema.json"
+            }
+          ]
         }
       ]
     }

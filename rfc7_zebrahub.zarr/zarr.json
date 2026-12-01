@@ -3,11 +3,12 @@
     "ome": {
       "version": "0.x",
       "type": "multiscale",
-      "id": "01a139a4-bd37-79a4-a957-891b7c6a34b9",
+      "id": "01a23343-25f4-7aad-9c14-aa576cdf4171",
       "name": "ZSNS001 Z max-intensity projection (low-res)",
-      "coordinate_systems": [
+      "coordinateSystems": [
         {
-          "id": "01a139a4-bd37-7675-8fe6-8da30a58d899",
+          "type": "coordinate_system",
+          "id": "01a23343-25f4-7d09-bf1a-878627389180",
           "name": "physical",
           "axes": [
             {
@@ -28,212 +29,184 @@
               "type": "space",
               "unit": "micrometer"
             }
-          ]
-        }
-      ],
-      "coordinates": [
-        {
-          "id": "01a139a4-bd37-7585-aa6c-11a34b717088",
-          "type": "channel",
-          "axis": "c",
-          "element_ids": [
-            "01a139a4-bd37-7325-9b74-402671a533f6"
           ],
-          "element_names": [
-            "h2az2a_mcherry"
-          ]
-        },
-        {
-          "id": "01a139a4-bd37-7145-a76f-731bf4593284",
-          "type": "time",
-          "axis": "t",
-          "intervals": [
+          "coordinates": [
             {
-              "id": "01a139a4-bd37-7c2f-b4ba-9c942d11d1af",
-              "start": 0,
-              "stop": 77,
-              "label": "segmentation:1-4 somites"
+              "type": "coordinates",
+              "id": "01a23343-25f4-76fd-9fb1-6e5bf9619015",
+              "name": "channels",
+              "referenced_axes": [
+                "c"
+              ],
+              "elements": [
+                {
+                  "type": "channel",
+                  "id": "01a23343-25f4-7429-8919-1d32639333eb",
+                  "name": "H2A.Z-mCherry"
+                }
+              ]
             },
             {
-              "id": "01a139a4-bd37-79a4-89d6-8b157f8ca9a9",
-              "start": 77,
-              "stop": 212,
-              "label": "segmentation:5-9 somites"
-            },
-            {
-              "id": "01a139a4-bd37-7ed5-8f19-1c862dca4d64",
-              "start": 212,
-              "stop": 328,
-              "label": "segmentation:10-13 somites"
-            },
-            {
-              "id": "01a139a4-bd37-7b0c-a117-d9194334a200",
-              "start": 328,
-              "stop": 501,
-              "label": "segmentation:14-19 somites"
-            },
-            {
-              "id": "01a139a4-bd37-73e1-bf38-be9b13dc8f9a",
-              "start": 501,
-              "stop": 674,
-              "label": "segmentation:20-25 somites"
-            },
-            {
-              "id": "01a139a4-bd37-75f2-b383-5a30c45b3271",
-              "start": 674,
-              "stop": 791,
-              "label": "segmentation:26+ somites"
+              "type": "coordinates",
+              "id": "01a23343-25f4-7b08-8671-560053b1e8ba",
+              "name": "somite stages",
+              "referenced_axes": [
+                "t"
+              ],
+              "intervals": [
+                {
+                  "type": "interval",
+                  "id": "01a23343-25f4-7577-aaef-7a831f0dae19",
+                  "name": "segmentation:1-4 somites",
+                  "start": 0,
+                  "stop": 77
+                },
+                {
+                  "type": "interval",
+                  "id": "01a23343-25f4-7416-967e-41b2b7c2519a",
+                  "name": "segmentation:5-9 somites",
+                  "start": 77,
+                  "stop": 212
+                },
+                {
+                  "type": "interval",
+                  "id": "01a23343-25f4-7070-98b4-458e74c7bcb9",
+                  "name": "segmentation:10-13 somites",
+                  "start": 212,
+                  "stop": 328
+                },
+                {
+                  "type": "interval",
+                  "id": "01a23343-25f4-7863-95e1-632f71a552c0",
+                  "name": "segmentation:14-19 somites",
+                  "start": 328,
+                  "stop": 501
+                },
+                {
+                  "type": "interval",
+                  "id": "01a23343-25f4-7561-81ea-05ccfeb5ed80",
+                  "name": "segmentation:20-25 somites",
+                  "start": 501,
+                  "stop": 674
+                },
+                {
+                  "type": "interval",
+                  "id": "01a23343-25f4-7f4a-95d3-4f2c2031c9bd",
+                  "name": "segmentation:26+ somites",
+                  "start": 674,
+                  "stop": 791
+                }
+              ]
             }
           ]
         }
       ],
-      "scales": [
+      "coordinateTransformations": [
         {
-          "id": "01a139a4-bd37-7824-852b-0cf6c96c7961",
+          "type": "scale",
+          "scale": [
+            1.0,
+            1.0,
+            3.512,
+            3.512
+          ],
+          "input": "01a23343-25f4-7aad-9c14-aa576cdf4171",
+          "output": "01a23343-25f4-7d09-bf1a-878627389180"
+        }
+      ],
+      "data": [
+        {
+          "type": "array",
           "path": {
             "type": "zarr",
             "format": "relative",
             "href": "./0"
-          },
-          "coordinate_transformations": [
-            {
-              "scale": [
-                1.0,
-                1.0,
-                3.512,
-                3.512
-              ],
-              "type": "scale",
-              "input": {
-                "type": "scale",
-                "ref": "01a139a4-bd37-7824-852b-0cf6c96c7961"
-              },
-              "output": {
-                "type": "coordinate_system",
-                "ref": "01a139a4-bd37-7675-8fe6-8da30a58d899"
-              }
-            }
-          ]
+          }
         },
         {
-          "id": "01a139a4-bd37-712c-960e-1f467153f87f",
+          "type": "array",
           "path": {
             "type": "zarr",
             "format": "relative",
             "href": "./1"
           },
-          "coordinate_transformations": [
+          "downsamplingTransformations": [
             {
+              "type": "scale",
               "scale": [
                 1.0,
                 1.0,
-                7.024,
-                7.024
-              ],
-              "type": "scale",
-              "input": {
-                "type": "scale",
-                "ref": "01a139a4-bd37-712c-960e-1f467153f87f"
-              },
-              "output": {
-                "type": "coordinate_system",
-                "ref": "01a139a4-bd37-7675-8fe6-8da30a58d899"
-              }
+                2.0,
+                2.0
+              ]
             }
           ]
         },
         {
-          "id": "01a139a4-bd37-790b-9d8d-88fb7ec2ec13",
+          "type": "array",
           "path": {
             "type": "zarr",
             "format": "relative",
             "href": "./2"
           },
-          "coordinate_transformations": [
+          "downsamplingTransformations": [
             {
+              "type": "scale",
               "scale": [
                 1.0,
                 1.0,
-                14.048,
-                14.048
-              ],
-              "type": "scale",
-              "input": {
-                "type": "scale",
-                "ref": "01a139a4-bd37-790b-9d8d-88fb7ec2ec13"
-              },
-              "output": {
-                "type": "coordinate_system",
-                "ref": "01a139a4-bd37-7675-8fe6-8da30a58d899"
-              }
+                4.0,
+                4.0
+              ]
             }
           ]
         },
         {
-          "id": "01a139a4-bd37-76b3-8391-4695c82225cf",
+          "type": "array",
           "path": {
             "type": "zarr",
             "format": "relative",
             "href": "./3"
           },
-          "coordinate_transformations": [
+          "downsamplingTransformations": [
             {
+              "type": "scale",
               "scale": [
                 1.0,
                 1.0,
-                28.096,
-                28.096
-              ],
-              "type": "scale",
-              "input": {
-                "type": "scale",
-                "ref": "01a139a4-bd37-76b3-8391-4695c82225cf"
-              },
-              "output": {
-                "type": "coordinate_system",
-                "ref": "01a139a4-bd37-7675-8fe6-8da30a58d899"
-              }
+                8.0,
+                8.0
+              ]
             }
           ]
         },
         {
-          "id": "01a139a4-bd37-7c41-9dff-9acf98601c4a",
+          "type": "array",
           "path": {
             "type": "zarr",
             "format": "relative",
             "href": "./4"
           },
-          "coordinate_transformations": [
+          "downsamplingTransformations": [
             {
+              "type": "scale",
               "scale": [
                 1.0,
                 1.0,
-                56.192,
-                56.192
-              ],
-              "type": "scale",
-              "input": {
-                "type": "scale",
-                "ref": "01a139a4-bd37-7c41-9dff-9acf98601c4a"
-              },
-              "output": {
-                "type": "coordinate_system",
-                "ref": "01a139a4-bd37-7675-8fe6-8da30a58d899"
-              }
+                16.0,
+                16.0
+              ]
             }
           ]
         }
       ],
       "traits": [
         {
-          "type": "default_rendering",
+          "type": "https://example.org/default-rendering/default_rendering",
           "rdefs": {},
           "channels": [
             {
-              "channel": {
-                "type": "channel",
-                "ref": "01a139a4-bd37-7325-9b74-402671a533f6"
-              },
+              "channel": "01a23343-25f4-7429-8919-1d32639333eb",
               "active": true,
               "coefficient": 1,
               "color": "FF0000",
@@ -250,13 +223,10 @@
           ]
         },
         {
-          "type": "https://example.org/biological-metadata/biological_metadata",
+          "type": "https://example.org/biochemical-metadata/biochemical_metadata",
           "channels": [
             {
-              "channel": {
-                "type": "channel",
-                "ref": "01a139a4-bd37-7325-9b74-402671a533f6"
-              },
+              "channel": "01a23343-25f4-7429-8919-1d32639333eb",
               "entities": [
                 {
                   "name": "mCherry",
@@ -271,17 +241,12 @@
                   "name": "nucleus",
                   "role": "observed_entity",
                   "external_id": "go:0005634"
-                },
-                {
-                  "name": "Danio rerio",
-                  "role": "organism",
-                  "external_id": "ncbitaxon:7955"
                 }
               ],
               "relationships": [
                 {
                   "subject": "mCherry",
-                  "relation": "tags",
+                  "relation": "labels",
                   "object": "H2A.Z"
                 },
                 {
@@ -291,94 +256,111 @@
                 }
               ]
             }
-          ],
-          "timelapse": [
+          ]
+        },
+        {
+          "type": "https://example.org/developmental-stage/developmental_stage",
+          "intervals": [
             {
-              "interval": {
-                "type": "interval",
-                "ref": "01a139a4-bd37-7c2f-b4ba-9c942d11d1af"
-              },
-              "entities": [
-                {
-                  "name": "segmentation:1-4 somites",
-                  "role": "developmental_stage",
-                  "external_id": "zfs:0000023"
-                }
-              ]
+              "interval": "01a23343-25f4-7577-aaef-7a831f0dae19",
+              "stage": {
+                "name": "segmentation:1-4 somites",
+                "external_id": "zfs:0000023"
+              }
             },
             {
-              "interval": {
-                "type": "interval",
-                "ref": "01a139a4-bd37-79a4-89d6-8b157f8ca9a9"
-              },
-              "entities": [
-                {
-                  "name": "segmentation:5-9 somites",
-                  "role": "developmental_stage",
-                  "external_id": "zfs:0000024"
-                }
-              ]
+              "interval": "01a23343-25f4-7416-967e-41b2b7c2519a",
+              "stage": {
+                "name": "segmentation:5-9 somites",
+                "external_id": "zfs:0000024"
+              }
             },
             {
-              "interval": {
-                "type": "interval",
-                "ref": "01a139a4-bd37-7ed5-8f19-1c862dca4d64"
-              },
-              "entities": [
-                {
-                  "name": "segmentation:10-13 somites",
-                  "role": "developmental_stage",
-                  "external_id": "zfs:0000025"
-                }
-              ]
+              "interval": "01a23343-25f4-7070-98b4-458e74c7bcb9",
+              "stage": {
+                "name": "segmentation:10-13 somites",
+                "external_id": "zfs:0000025"
+              }
             },
             {
-              "interval": {
-                "type": "interval",
-                "ref": "01a139a4-bd37-7b0c-a117-d9194334a200"
-              },
-              "entities": [
-                {
-                  "name": "segmentation:14-19 somites",
-                  "role": "developmental_stage",
-                  "external_id": "zfs:0000026"
-                }
-              ]
+              "interval": "01a23343-25f4-7863-95e1-632f71a552c0",
+              "stage": {
+                "name": "segmentation:14-19 somites",
+                "external_id": "zfs:0000026"
+              }
             },
             {
-              "interval": {
-                "type": "interval",
-                "ref": "01a139a4-bd37-73e1-bf38-be9b13dc8f9a"
-              },
-              "entities": [
-                {
-                  "name": "segmentation:20-25 somites",
-                  "role": "developmental_stage",
-                  "external_id": "zfs:0000027"
-                }
-              ]
+              "interval": "01a23343-25f4-7561-81ea-05ccfeb5ed80",
+              "stage": {
+                "name": "segmentation:20-25 somites",
+                "external_id": "zfs:0000027"
+              }
             },
             {
-              "interval": {
-                "type": "interval",
-                "ref": "01a139a4-bd37-75f2-b383-5a30c45b3271"
-              },
-              "entities": [
-                {
-                  "name": "segmentation:26+ somites",
-                  "role": "developmental_stage",
-                  "external_id": "zfs:0000028"
-                }
-              ]
+              "interval": "01a23343-25f4-7f4a-95d3-4f2c2031c9bd",
+              "stage": {
+                "name": "segmentation:26+ somites",
+                "external_id": "zfs:0000028"
+              }
             }
           ]
+        },
+        {
+          "type": "https://example.org/sample/sample",
+          "organism": {
+            "name": "Danio rerio",
+            "external_id": "ncbitaxon:7955"
+          }
         }
       ],
-      "extension_manifest": [
+      "extensionManifest": [
         {
-          "id": "https://example.org/biological-metadata/",
+          "id": "https://example.org/default-rendering/",
           "version": "0.1",
-          "schemas": []
+          "name": "default-rendering",
+          "mustUnderstand": false,
+          "schemas": [
+            {
+              "type": "jsonschema",
+              "url": "https://example.org/default-rendering/schema.json"
+            }
+          ]
+        },
+        {
+          "id": "https://example.org/biochemical-metadata/",
+          "version": "0.1",
+          "name": "biochemical-metadata",
+          "mustUnderstand": false,
+          "schemas": [
+            {
+              "type": "jsonschema",
+              "url": "https://example.org/biochemical-metadata/schema.json"
+            }
+          ]
+        },
+        {
+          "id": "https://example.org/developmental-stage/",
+          "version": "0.1",
+          "name": "developmental-stage",
+          "mustUnderstand": false,
+          "schemas": [
+            {
+              "type": "jsonschema",
+              "url": "https://example.org/developmental-stage/schema.json"
+            }
+          ]
+        },
+        {
+          "id": "https://example.org/sample/",
+          "version": "0.1",
+          "name": "sample",
+          "mustUnderstand": false,
+          "schemas": [
+            {
+              "type": "jsonschema",
+              "url": "https://example.org/sample/schema.json"
+            }
+          ]
         }
       ]
     }

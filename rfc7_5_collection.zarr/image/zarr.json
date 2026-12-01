@@ -1,0 +1,362 @@
+{
+  "attributes": {
+    "ome": {
+      "version": "0.x",
+      "type": "multiscale",
+      "id": "01a2333c-a57e-7945-82da-fec9a0acb686",
+      "name": "image",
+      "coordinateSystems": [
+        {
+          "type": "coordinate_system",
+          "id": "01a2333c-a57e-721e-ac44-4a8c010b870a",
+          "name": "physical",
+          "axes": [
+            {
+              "name": "c",
+              "type": "channel"
+            },
+            {
+              "name": "z",
+              "type": "space",
+              "unit": "micrometer"
+            },
+            {
+              "name": "y",
+              "type": "space",
+              "unit": "micrometer"
+            },
+            {
+              "name": "x",
+              "type": "space",
+              "unit": "micrometer"
+            }
+          ],
+          "coordinates": [
+            {
+              "type": "coordinates",
+              "id": "01a23343-1f1b-7558-b605-a85c2d4777c7",
+              "name": "channels",
+              "referenced_axes": [
+                "c"
+              ],
+              "elements": [
+                {
+                  "type": "channel",
+                  "id": "01a23343-1f1b-784b-aca3-74c85219888a",
+                  "name": "LaminB1"
+                },
+                {
+                  "type": "channel",
+                  "id": "01a23343-1f1b-7d6c-aa9b-e3c6207cf011",
+                  "name": "Dapi"
+                }
+              ]
+            },
+            {
+              "type": "coordinates",
+              "id": "01a23343-1f1b-7cb6-aa75-489a457fed6d",
+              "name": "z regions",
+              "referenced_axes": [
+                "z"
+              ],
+              "intervals": [
+                {
+                  "type": "interval",
+                  "id": "01a23343-1f1b-72c9-bc03-41a502fb1848",
+                  "start": 100,
+                  "stop": 151,
+                  "name": "middle of the organoid"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "coordinateTransformations": [
+        {
+          "type": "scale",
+          "scale": [
+            1.0,
+            0.5002025531914894,
+            0.3603981534640209,
+            0.3603981534640209
+          ],
+          "input": "01a2333c-a57e-7945-82da-fec9a0acb686",
+          "output": "01a2333c-a57e-721e-ac44-4a8c010b870a"
+        }
+      ],
+      "data": [
+        {
+          "type": "array",
+          "path": {
+            "type": "zarr",
+            "format": "relative",
+            "href": "./0"
+          }
+        },
+        {
+          "type": "array",
+          "path": {
+            "type": "zarr",
+            "format": "relative",
+            "href": "./1"
+          },
+          "downsamplingTransformations": [
+            {
+              "type": "scale",
+              "scale": [
+                1.0,
+                1.0,
+                2.0,
+                2.0
+              ]
+            }
+          ]
+        },
+        {
+          "type": "array",
+          "path": {
+            "type": "zarr",
+            "format": "relative",
+            "href": "./2"
+          },
+          "downsamplingTransformations": [
+            {
+              "type": "scale",
+              "scale": [
+                1.0,
+                1.0,
+                4.0,
+                4.0
+              ]
+            }
+          ]
+        }
+      ],
+      "traits": [
+        {
+          "type": "https://example.org/embedded-labels/embedded_labels",
+          "nodes": [
+            {
+              "type": "multiscale",
+              "id": "01a2333c-a57e-7cbb-a56a-e14cc5623eca",
+              "path": {
+                "type": "zarr",
+                "format": "relative",
+                "href": "./labels/0"
+              }
+            }
+          ]
+        },
+        {
+          "type": "https://example.org/default-rendering/default_rendering",
+          "rdefs": {
+            "defaultT": 0,
+            "defaultZ": 118,
+            "model": "color"
+          },
+          "channels": [
+            {
+              "channel": "01a23343-1f1b-784b-aca3-74c85219888a",
+              "active": true,
+              "coefficient": 1.0,
+              "color": "0000FF",
+              "family": "linear",
+              "inverted": false,
+              "label": "LaminB1",
+              "window": {
+                "end": 1500.0,
+                "max": 65535.0,
+                "min": 0.0,
+                "start": 0.0
+              }
+            },
+            {
+              "channel": "01a23343-1f1b-7d6c-aa9b-e3c6207cf011",
+              "active": true,
+              "coefficient": 1.0,
+              "color": "FFFF00",
+              "family": "linear",
+              "inverted": false,
+              "label": "Dapi",
+              "window": {
+                "end": 1500.0,
+                "max": 65535.0,
+                "min": 0.0,
+                "start": 0.0
+              }
+            }
+          ]
+        },
+        {
+          "type": "https://example.org/biochemical-metadata/biochemical_metadata",
+          "channels": [
+            {
+              "channel": "01a23343-1f1b-784b-aca3-74c85219888a",
+              "entities": [
+                {
+                  "name": "Alexa Fluor 555",
+                  "role": "signal"
+                },
+                {
+                  "name": "Lamin B1",
+                  "role": "target",
+                  "external_id": "uniprot:P14733"
+                },
+                {
+                  "name": "nuclear lamina",
+                  "role": "observed_entity",
+                  "external_id": "go:0005652"
+                }
+              ],
+              "relationships": [
+                {
+                  "subject": "Alexa Fluor 555",
+                  "relation": "labels",
+                  "object": "Lamin B1"
+                },
+                {
+                  "subject": "Lamin B1",
+                  "relation": "located_in",
+                  "object": "nuclear lamina"
+                }
+              ]
+            },
+            {
+              "channel": "01a23343-1f1b-7d6c-aa9b-e3c6207cf011",
+              "entities": [
+                {
+                  "name": "DAPI",
+                  "role": "signal",
+                  "external_id": "chebi:51231"
+                },
+                {
+                  "name": "DNA",
+                  "role": "target",
+                  "external_id": "chebi:16991"
+                },
+                {
+                  "name": "nucleus",
+                  "role": "observed_entity",
+                  "external_id": "go:0005634"
+                }
+              ],
+              "relationships": [
+                {
+                  "subject": "DAPI",
+                  "relation": "binds",
+                  "object": "DNA"
+                },
+                {
+                  "subject": "DNA",
+                  "relation": "located_in",
+                  "object": "nucleus"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "https://example.org/sample/sample",
+          "organism": {
+            "name": "Mus musculus",
+            "external_id": "ncbitaxon:10090"
+          }
+        },
+        {
+          "type": "https://example.org/acquisition/fluorescence/fluorescence",
+          "channels": [
+            {
+              "channel": "01a23343-1f1b-784b-aca3-74c85219888a",
+              "excitation": {
+                "center": 555,
+                "unit": "nanometer"
+              },
+              "emission": {
+                "center": 565,
+                "unit": "nanometer"
+              },
+              "acquisition_mode": "LaserScanningConfocalMicroscopy"
+            },
+            {
+              "channel": "01a23343-1f1b-7d6c-aa9b-e3c6207cf011",
+              "excitation": {
+                "center": 358,
+                "unit": "nanometer"
+              },
+              "emission": {
+                "center": 461,
+                "unit": "nanometer"
+              },
+              "acquisition_mode": "LaserScanningConfocalMicroscopy"
+            }
+          ]
+        }
+      ],
+      "extensionManifest": [
+        {
+          "id": "https://example.org/embedded-labels/",
+          "version": "0.1",
+          "name": "embedded-labels",
+          "mustUnderstand": false,
+          "schemas": [
+            {
+              "type": "jsonschema",
+              "url": "https://example.org/embedded-labels/schema.json"
+            }
+          ]
+        },
+        {
+          "id": "https://example.org/default-rendering/",
+          "version": "0.1",
+          "name": "default-rendering",
+          "mustUnderstand": false,
+          "schemas": [
+            {
+              "type": "jsonschema",
+              "url": "https://example.org/default-rendering/schema.json"
+            }
+          ]
+        },
+        {
+          "id": "https://example.org/biochemical-metadata/",
+          "version": "0.1",
+          "name": "biochemical-metadata",
+          "mustUnderstand": false,
+          "schemas": [
+            {
+              "type": "jsonschema",
+              "url": "https://example.org/biochemical-metadata/schema.json"
+            }
+          ]
+        },
+        {
+          "id": "https://example.org/sample/",
+          "version": "0.1",
+          "name": "sample",
+          "mustUnderstand": false,
+          "schemas": [
+            {
+              "type": "jsonschema",
+              "url": "https://example.org/sample/schema.json"
+            }
+          ]
+        },
+        {
+          "id": "https://example.org/acquisition/fluorescence/",
+          "version": "0.1",
+          "name": "fluorescence",
+          "mustUnderstand": false,
+          "schemas": [
+            {
+              "type": "jsonschema",
+              "url": "https://example.org/acquisition/fluorescence/schema.json"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "zarr_format": 3,
+  "node_type": "group"
+}

@@ -3,11 +3,12 @@
     "ome": {
       "version": "0.x",
       "type": "multiscale",
-      "id": "01a1366c-2cf5-7150-843f-5ac4fd7053c3",
+      "id": "01a2333c-a57e-7cbb-a56a-e14cc5623eca",
       "name": "default_seg",
-      "coordinate_systems": [
+      "coordinateSystems": [
         {
-          "id": "01a1366c-2cf5-75d0-93fa-dfca01093ed6",
+          "type": "coordinate_system",
+          "id": "01a2333c-a57e-7f37-ae7d-5648a22d0cb6",
           "name": "physical",
           "axes": [
             {
@@ -29,108 +30,90 @@
               "type": "space",
               "unit": "micrometer"
             }
-          ]
-        }
-      ],
-      "coordinates": [
-        {
-          "id": "01a1366c-8ad4-7b5f-a900-f3327122a4b3",
-          "type": "channel",
-          "axis": "c",
-          "element_ids": [
-            "01a1366c-8ad4-7757-b9b5-4d5522730a2d"
           ],
-          "element_names": [
-            "default_seg"
+          "coordinates": [
+            {
+              "type": "coordinates",
+              "id": "01a23343-1e9e-79d9-90c3-041a61a4c776",
+              "name": "channels",
+              "referenced_axes": [
+                "c"
+              ],
+              "elements": [
+                {
+                  "type": "channel",
+                  "id": "01a23343-1e9e-72f4-bf61-d76c8b1c1db9",
+                  "name": "default_seg"
+                }
+              ]
+            }
           ]
         }
       ],
-      "scales": [
+      "coordinateTransformations": [
         {
-          "id": "01a1366c-2cf5-78cc-9349-ad56ad0bd9ef",
+          "type": "scale",
+          "scale": [
+            1.0,
+            0.5002025531914894,
+            0.3603981534640209,
+            0.3603981534640209
+          ],
+          "input": "01a2333c-a57e-7cbb-a56a-e14cc5623eca",
+          "output": "01a2333c-a57e-7f37-ae7d-5648a22d0cb6"
+        }
+      ],
+      "data": [
+        {
+          "type": "array",
           "path": {
             "type": "zarr",
             "format": "relative",
             "href": "./0"
-          },
-          "coordinate_transformations": [
-            {
-              "type": "scale",
-              "scale": [
-                1.0,
-                0.5002025531914894,
-                0.3603981534640209,
-                0.3603981534640209
-              ],
-              "input": {
-                "type": "scale",
-                "ref": "01a1366c-2cf5-78cc-9349-ad56ad0bd9ef"
-              },
-              "output": {
-                "type": "coordinate_system",
-                "ref": "01a1366c-2cf5-75d0-93fa-dfca01093ed6"
-              }
-            }
-          ]
+          }
         },
         {
-          "id": "01a1366c-2cf5-7620-b8a2-1ac63c66db31",
+          "type": "array",
           "path": {
             "type": "zarr",
             "format": "relative",
             "href": "./1"
           },
-          "coordinate_transformations": [
+          "downsamplingTransformations": [
             {
               "type": "scale",
               "scale": [
                 1.0,
-                0.5002025531914894,
-                0.7207963069280418,
-                0.7207963069280418
-              ],
-              "input": {
-                "type": "scale",
-                "ref": "01a1366c-2cf5-7620-b8a2-1ac63c66db31"
-              },
-              "output": {
-                "type": "coordinate_system",
-                "ref": "01a1366c-2cf5-75d0-93fa-dfca01093ed6"
-              }
+                1.0,
+                2.0,
+                2.0
+              ]
             }
           ]
         },
         {
-          "id": "01a1366c-2cf5-7d91-985c-c4090f4888eb",
+          "type": "array",
           "path": {
             "type": "zarr",
             "format": "relative",
             "href": "./2"
           },
-          "coordinate_transformations": [
+          "downsamplingTransformations": [
             {
               "type": "scale",
               "scale": [
                 1.0,
-                0.5002025531914894,
-                1.4415926138560835,
-                1.4415926138560835
-              ],
-              "input": {
-                "type": "scale",
-                "ref": "01a1366c-2cf5-7d91-985c-c4090f4888eb"
-              },
-              "output": {
-                "type": "coordinate_system",
-                "ref": "01a1366c-2cf5-75d0-93fa-dfca01093ed6"
-              }
+                1.0,
+                4.0,
+                4.0
+              ]
             }
           ]
         }
       ],
       "traits": [
         {
-          "type": "labels",
+          "type": "https://example.org/embedded-labels/labels",
           "label_attributes": [
             {
               "label_value": 1,
@@ -994,13 +977,10 @@
           ]
         },
         {
-          "type": "https://example.org/biological-metadata/biological_metadata",
+          "type": "https://example.org/biochemical-metadata/biochemical_metadata",
           "channels": [
             {
-              "channel": {
-                "type": "channel",
-                "ref": "01a1366c-8ad4-7757-b9b5-4d5522730a2d"
-              },
+              "channel": "01a23343-1e9e-72f4-bf61-d76c8b1c1db9",
               "entities": [
                 {
                   "name": "nucleus",
@@ -1012,16 +992,42 @@
           ]
         }
       ],
-      "extension_manifest": [
+      "extensionManifest": [
+        {
+          "id": "https://example.org/embedded-labels/",
+          "version": "0.1",
+          "name": "embedded-labels",
+          "mustUnderstand": false,
+          "schemas": [
+            {
+              "type": "jsonschema",
+              "url": "https://example.org/embedded-labels/schema.json"
+            }
+          ]
+        },
         {
           "id": "https://example.org/omero/",
           "version": "0.1",
-          "schemas": []
+          "name": "omero",
+          "mustUnderstand": false,
+          "schemas": [
+            {
+              "type": "jsonschema",
+              "url": "https://example.org/omero/schema.json"
+            }
+          ]
         },
         {
-          "id": "https://example.org/biological-metadata/",
+          "id": "https://example.org/biochemical-metadata/",
           "version": "0.1",
-          "schemas": []
+          "name": "biochemical-metadata",
+          "mustUnderstand": false,
+          "schemas": [
+            {
+              "type": "jsonschema",
+              "url": "https://example.org/biochemical-metadata/schema.json"
+            }
+          ]
         }
       ]
     }

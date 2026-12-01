@@ -1,0 +1,130 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/acquisition/fluorescence/schema.json",
+  "$defs": {
+    "fluorescence": {
+      "description": "RFC-7 fluorescence acquisition extension.",
+      "type": "object",
+      "required": [
+        "type",
+        "channels"
+      ],
+      "properties": {
+        "type": {
+          "type": "string"
+        },
+        "channels": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "channel"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "channel": {
+                "$ref": "#/$defs/Reference"
+              },
+              "excitation": {
+                "$ref": "#/$defs/Band"
+              },
+              "emission": {
+                "$ref": "#/$defs/Band"
+              },
+              "photons": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "acquisition_mode": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "Band": {
+      "type": "object",
+      "required": [
+        "unit"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "center": {
+          "type": "number"
+        },
+        "width": {
+          "type": "number"
+        },
+        "min": {
+          "type": "number"
+        },
+        "max": {
+          "type": "number"
+        },
+        "unit": {
+          "type": "string"
+        }
+      },
+      "anyOf": [
+        {
+          "required": [
+            "center"
+          ]
+        },
+        {
+          "required": [
+            "min",
+            "max"
+          ]
+        }
+      ]
+    },
+    "Reference": {
+      "oneOf": [
+        {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9._-]+$"
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "ref"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "type": "string"
+            },
+            "ref": {
+              "type": "string"
+            },
+            "path": {
+              "$ref": "#/$defs/Path"
+            }
+          }
+        }
+      ]
+    },
+    "Path": {
+      "type": "object",
+      "required": [
+        "type",
+        "format",
+        "href"
+      ],
+      "properties": {
+        "type": {
+          "type": "string"
+        },
+        "format": {
+          "type": "string"
+        },
+        "href": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

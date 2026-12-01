@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/developmental-stage/schema.json",
+  "$defs": {
+    "developmental_stage": {
+      "description": "Developmental stage per RFC-7 interval.",
+      "type": "object",
+      "required": [
+        "type",
+        "intervals"
+      ],
+      "properties": {
+        "type": {
+          "type": "string"
+        },
+        "intervals": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "interval",
+              "stage"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "interval": {
+                "$ref": "#/$defs/Reference"
+              },
+              "stage": {
+                "$ref": "#/$defs/Term"
+              }
+            }
+          }
+        }
+      }
+    },
+    "Term": {
+      "type": "object",
+      "required": [
+        "name"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "external_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9._]+:.+$"
+        }
+      }
+    },
+    "Reference": {
+      "oneOf": [
+        {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9._-]+$"
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "ref"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "type": "string"
+            },
+            "ref": {
+              "type": "string"
+            },
+            "path": {
+              "$ref": "#/$defs/Path"
+            }
+          }
+        }
+      ]
+    },
+    "Path": {
+      "type": "object",
+      "required": [
+        "type",
+        "format",
+        "href"
+      ],
+      "properties": {
+        "type": {
+          "type": "string"
+        },
+        "format": {
+          "type": "string"
+        },
+        "href": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/omero-rendering/schema.json",
+  "$defs": {
+    "rendering": {
+      "description": "0.5 omero block, unchanged, as a trait.",
+      "type": "object",
+      "required": [
+        "type",
+        "channels"
+      ],
+      "properties": {
+        "type": {
+          "type": "string"
+        },
+        "channels": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "rdefs": {
+          "type": "object"
+        }
+      }
+    },
+    "Path": {
+      "type": "object",
+      "required": [
+        "type",
+        "format",
+        "href"
+      ],
+      "properties": {
+        "type": {
+          "type": "string"
+        },
+        "format": {
+          "type": "string"
+        },
+        "href": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

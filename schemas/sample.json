@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/sample/schema.json",
+  "$defs": {
+    "sample": {
+      "description": "Sample-level facts about the whole image.",
+      "type": "object",
+      "required": [
+        "type"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "type": "string"
+        },
+        "organism": {
+          "$ref": "#/$defs/Term"
+        }
+      }
+    },
+    "Term": {
+      "type": "object",
+      "required": [
+        "name"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "external_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9._]+:.+$"
+        }
+      }
+    }
+  }
+}

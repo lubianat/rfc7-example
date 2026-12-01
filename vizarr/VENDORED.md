@@ -6,4 +6,4 @@ RFC-8 multiscale/collection reading, RFC-7 `coordinates`, `default_rendering`, `
 popover (bioregistry links), label-layer bio, z interval marks. Not an official vizarr release.
 
 Run: `cd vizarr && pnpm install && pnpm dev`, then open
-`http://localhost:5173/?source=<CORS server>/rfc7_7_collection.zarr`.
+`http://localhost:5173/?source=<CORS server>/rfc7_5_collection.zarr`.

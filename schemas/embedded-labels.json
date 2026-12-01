@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/embedded-labels/schema.json",
+  "$defs": {
+    "embedded_labels": {
+      "description": "Segmentations nested inside this image, declared by path.",
+      "type": "object",
+      "required": [
+        "type",
+        "nodes"
+      ],
+      "properties": {
+        "type": {
+          "type": "string"
+        },
+        "nodes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "type",
+              "id",
+              "path"
+            ],
+            "properties": {
+              "type": {
+                "const": "multiscale"
+              },
+              "id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "path": {
+                "$ref": "#/$defs/Path"
+              }
+            }
+          }
+        }
+      }
+    },
+    "Path": {
+      "type": "object",
+      "required": [
+        "type",
+        "format",
+        "href"
+      ],
+      "properties": {
+        "type": {
+          "type": "string"
+        },
+        "format": {
+          "type": "string"
+        },
+        "href": {
+          "type": "string"
+        }
+      }
+    },
+    "labels": {
+      "description": "This multiscale is a label image (stand-in for the deferred labels sub-RFC).",
+      "type": "object",
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "type": "string"
+        },
+        "source": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "type",
+              "ref"
+            ],
+            "properties": {
+              "type": {
+                "const": "multiscale"
+              },
+              "ref": {
+                "type": "string"
+              },
+              "path": {
+                "$ref": "#/$defs/Path"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "label_attributes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "label_value"
+            ],
+            "properties": {
+              "label_value": {
+                "type": "integer"
+              },
+              "color": {
+                "type": "array",
+                "items": {
+                  "type": "integer"
+                },
+                "minItems": 4,
+                "maxItems": 4
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

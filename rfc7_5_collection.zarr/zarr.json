@@ -1,0 +1,167 @@
+{
+  "attributes": {
+    "ome": {
+      "version": "0.x",
+      "extensionManifest": [
+        {
+          "id": "https://example.org/embedded-labels/",
+          "version": "0.1",
+          "name": "embedded-labels",
+          "mustUnderstand": false,
+          "schemas": [
+            {
+              "type": "jsonschema",
+              "url": "https://example.org/embedded-labels/schema.json"
+            }
+          ]
+        },
+        {
+          "id": "https://example.org/omero/",
+          "version": "0.1",
+          "name": "omero",
+          "mustUnderstand": false,
+          "schemas": [
+            {
+              "type": "jsonschema",
+              "url": "https://example.org/omero/schema.json"
+            }
+          ]
+        },
+        {
+          "id": "https://example.org/biochemical-metadata/",
+          "version": "0.1",
+          "name": "biochemical-metadata",
+          "mustUnderstand": false,
+          "schemas": [
+            {
+              "type": "jsonschema",
+              "url": "https://example.org/biochemical-metadata/schema.json"
+            }
+          ]
+        },
+        {
+          "id": "https://example.org/default-rendering/",
+          "version": "0.1",
+          "name": "default-rendering",
+          "mustUnderstand": false,
+          "schemas": [
+            {
+              "type": "jsonschema",
+              "url": "https://example.org/default-rendering/schema.json"
+            }
+          ]
+        },
+        {
+          "id": "https://example.org/sample/",
+          "version": "0.1",
+          "name": "sample",
+          "mustUnderstand": false,
+          "schemas": [
+            {
+              "type": "jsonschema",
+              "url": "https://example.org/sample/schema.json"
+            }
+          ]
+        },
+        {
+          "id": "https://example.org/acquisition/fluorescence/",
+          "version": "0.1",
+          "name": "fluorescence",
+          "mustUnderstand": false,
+          "schemas": [
+            {
+              "type": "jsonschema",
+              "url": "https://example.org/acquisition/fluorescence/schema.json"
+            }
+          ]
+        }
+      ],
+      "type": "collection",
+      "id": "01a2333c-c1fe-753c-b231-ace76e49fc1a",
+      "name": "6001240_labels",
+      "nodes": [
+        {
+          "type": "multiscale",
+          "id": "01a2333c-a57e-7945-82da-fec9a0acb686",
+          "name": "image",
+          "path": {
+            "type": "zarr",
+            "format": "relative",
+            "href": "./image"
+          }
+        },
+        {
+          "type": "multiscale",
+          "id": "01a2333c-b66b-7694-8d9f-a7dcf6d455da",
+          "name": "seg_dapi",
+          "path": {
+            "type": "zarr",
+            "format": "relative",
+            "href": "./seg_dapi"
+          }
+        },
+        {
+          "type": "multiscale",
+          "id": "01a2333c-c1f8-7edd-8b66-96178f643c0f",
+          "name": "seg_laminb1",
+          "path": {
+            "type": "zarr",
+            "format": "relative",
+            "href": "./seg_laminb1"
+          }
+        }
+      ],
+      "traits": [
+        {
+          "type": "scene",
+          "coordinateTransformations": [
+            {
+              "type": "identity",
+              "input": {
+                "type": "coordinate_system",
+                "ref": "01a2333c-b66b-7b07-af73-a3e2cd71ed60",
+                "path": {
+                  "type": "zarr",
+                  "format": "relative",
+                  "href": "./seg_dapi"
+                }
+              },
+              "output": {
+                "type": "coordinate_system",
+                "ref": "01a2333c-a57e-721e-ac44-4a8c010b870a",
+                "path": {
+                  "type": "zarr",
+                  "format": "relative",
+                  "href": "./image"
+                }
+              }
+            },
+            {
+              "type": "identity",
+              "input": {
+                "type": "coordinate_system",
+                "ref": "01a2333c-c1f8-7235-9ed6-419b7e27799b",
+                "path": {
+                  "type": "zarr",
+                  "format": "relative",
+                  "href": "./seg_laminb1"
+                }
+              },
+              "output": {
+                "type": "coordinate_system",
+                "ref": "01a2333c-a57e-721e-ac44-4a8c010b870a",
+                "path": {
+                  "type": "zarr",
+                  "format": "relative",
+                  "href": "./image"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "zarr_format": 3,
+  "node_type": "group"
+}

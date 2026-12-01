@@ -1,0 +1,121 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/default-rendering/schema.json",
+  "$defs": {
+    "default_rendering": {
+      "description": "Default display settings, channels referenced by element_ids UUID.",
+      "type": "object",
+      "required": [
+        "type",
+        "channels"
+      ],
+      "properties": {
+        "type": {
+          "type": "string"
+        },
+        "rdefs": {
+          "type": "object"
+        },
+        "channels": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "channel"
+            ],
+            "properties": {
+              "channel": {
+                "oneOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "object",
+                    "required": [
+                      "type",
+                      "ref"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "type": {
+                        "const": "channel"
+                      },
+                      "ref": {
+                        "type": "string",
+                        "format": "uuid"
+                      },
+                      "path": {
+                        "$ref": "#/$defs/Path"
+                      }
+                    }
+                  }
+                ]
+              },
+              "active": {
+                "type": "boolean"
+              },
+              "coefficient": {
+                "type": "number"
+              },
+              "color": {
+                "type": "string",
+                "pattern": "^[0-9A-Fa-f]{6}$"
+              },
+              "family": {
+                "type": "string"
+              },
+              "inverted": {
+                "type": "boolean"
+              },
+              "label": {
+                "type": "string"
+              },
+              "window": {
+                "type": "object",
+                "required": [
+                  "min",
+                  "max",
+                  "start",
+                  "end"
+                ],
+                "properties": {
+                  "min": {
+                    "type": "number"
+                  },
+                  "max": {
+                    "type": "number"
+                  },
+                  "start": {
+                    "type": "number"
+                  },
+                  "end": {
+                    "type": "number"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Path": {
+      "type": "object",
+      "required": [
+        "type",
+        "format",
+        "href"
+      ],
+      "properties": {
+        "type": {
+          "type": "string"
+        },
+        "format": {
+          "type": "string"
+        },
+        "href": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

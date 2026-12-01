@@ -409,10 +409,10 @@ export function typedEmitter<T>() {
 // biome-ignore lint/suspicious/noExplicitAny: draft RFC-8/RFC-7 JSON, no schema yet
 type Rfc8 = any;
 
-/** Draft RFC-8 multiscale (`ome.type: "multiscale"`, `scales`), possibly with RFC-7 `coordinates`. */
+/** RFC-8 v2 multiscale (`ome.type: "multiscale"`, `data` arrays), possibly with RFC-7 `coordinates`. */
 export function isRfc8Multiscale(attrs: zarr.Attributes): boolean {
   const ome = attrs.ome as Rfc8;
-  return typeof ome === "object" && ome?.type === "multiscale" && Array.isArray(ome.scales);
+  return typeof ome === "object" && ome?.type === "multiscale" && Array.isArray(ome.data);
 }
 
 const href = (p: Rfc8): string => p.href.replace(/^\.\//, "");
@@ -428,51 +428,86 @@ export function rfc8CollectionNodes(attrs: zarr.Attributes): { name?: string; hr
 
 /** Ids of the multiscales a draft RFC-8 segmentation (`labels` trait) was made from; undefined if not one. */
 export function rfc8LabelSources(attrs: zarr.Attributes): string[] | undefined {
-  const t = ((attrs.ome as Rfc8)?.traits ?? []).find((t: Rfc8) => t.type === "labels");
+  const t = ((attrs.ome as Rfc8)?.traits ?? []).find((t: Rfc8) => String(t.type).endsWith("/labels"));
   return t ? (t.source ?? []).map((s: Rfc8) => s.ref) : undefined;
 }
 
-/** RFC-7 biological_metadata for one channel. */
+/** RFC-7 biochemical_metadata for one channel. */
 export type Rfc7Bio = {
   entities: { name: string; role: string; external_id?: string }[];
   relationships?: { subject: string; relation: string; object: string }[];
 };
 
-/** RFC-7 channel: identity (element_ids / element_names) plus optional biological_metadata. */
-export type Rfc7Channel = { id: string; name?: string; bio?: Rfc7Bio; ome?: Record<string, unknown> };
+/** RFC-7 channel: identity (Element id / name) plus optional biochemical_metadata. */
+export type Rfc7Channel = {
+  id: string;
+  name?: string;
+  bio?: Rfc7Bio;
+  acquisition?: Record<string, unknown>; // fluorescence acquisition extension, bands flattened
+  organism?: { name: string; external_id?: string }; // node-level `sample` trait
+};
 
 /** RFC-7 labelled interval on an axis (index space at scale 0, half-open). */
 export type Rfc7Interval = { id?: string; start: number; stop: number; label?: string; bio?: Rfc7Bio };
 
 /**
  * Adapt a draft RFC-8 multiscale to the 0.4/0.5 shape the viewer reads.
- * RFC-7: channel order from `coordinates` element_ids; `default_rendering` -> omero;
- * `biological_metadata` -> per-channel entities/relationships. RFC-8 `labels` trait colors and
+ * RFC-7: channel order from coordinate-system `coordinates` elements; `default_rendering` -> omero;
+ * `biochemical_metadata` -> per-channel entities/relationships. RFC-8 `.../labels` extension trait colors and
  * `embedded_labels` nodes are passed through for the label layers.
  */
+/** Fluorescence entry -> flat fields: excitation {center, unit} -> excitation: "555 nanometer". */
+function flatBands(e: Rfc8): Record<string, unknown> {
+  const band = (b: Rfc8) => `${b.center ?? `${b.min}–${b.max}`}${b.width ? ` ±${b.width / 2}` : ""} ${b.unit}`;
+  return Object.fromEntries(
+    Object.entries(e)
+      .filter(([k]) => k !== "channel")
+      .map(([k, v]) => [k, typeof v === "object" && v && "unit" in v ? band(v) : v]),
+  );
+}
+
 function fromRfc8(ome: Rfc8): zarr.Attributes {
   const traits: Rfc8[] = ome.traits ?? [];
-  const co = (ome.coordinates ?? []).find((c: Rfc8) => c.type === "channel");
-  const ids: string[] = co ? [co.element_ids].flat() : [];
-  const names: string[] = co?.element_names ? [co.element_names].flat() : [];
+  // RFC-7: Coordinates objects live in the coordinate system; channel Elements give ids + names
+  const coords: Rfc8[] = ome.coordinateSystems?.[0]?.coordinates ?? [];
+  const chans: Rfc8[] = coords.flatMap((c) => (c.elements ?? []).filter((e: Rfc8) => e.type === "channel"));
+  const ids: string[] = chans.map((e) => e.id);
+  const names: string[] = chans.every((e) => e.name) ? chans.map((e) => e.name) : [];
+  // RFC-8 reference: short-form id string or {type, ref}
+  const refId = (r: Rfc8): string | undefined => (typeof r === "string" ? r : r?.ref);
   const byChannel = (t: Rfc8) => {
-    const unknown = (t?.channels ?? []).filter((c: Rfc8) => !ids.includes(c.channel?.ref));
-    if (unknown.length) console.warn(`${t.type}: channel refs not in coordinates element_ids`, unknown);
-    return ids.map((id) => (t?.channels ?? []).find((c: Rfc8) => c.channel?.ref === id));
+    const unknown = (t?.channels ?? []).filter((c: Rfc8) => !ids.includes(refId(c.channel) ?? ""));
+    if (unknown.length) console.warn(`${t.type}: channel refs not in coordinates elements`, unknown);
+    return ids.map((id) => (t?.channels ?? []).find((c: Rfc8) => refId(c.channel) === id));
   };
+  // v2: one transform multiscale -> physical (scale, or sequence of scale + translation), and
+  // per-array downsamplingTransformations into level-0 array space; fold back to 0.5 per-level scales
+  const ct = ome.coordinateTransformations?.[0] ?? {};
+  const parts: Rfc8[] = ct.type === "sequence" ? ct.transformations : [ct];
+  const n = ome.coordinateSystems[0].axes.length;
+  const s0: number[] = parts.find((t) => t.type === "scale")?.scale ?? Array(n).fill(1);
+  const t0: number[] = parts.find((t) => t.type === "translation")?.translation ?? Array(n).fill(0);
   const out: Record<string, unknown> = {
     multiscales: [
       {
-        axes: ome.coordinate_systems[0].axes,
-        datasets: ome.scales.map((s: Rfc8) => ({
-          path: href(s.path),
-          coordinateTransformations: s.coordinate_transformations,
-        })),
+        axes: ome.coordinateSystems[0].axes,
+        datasets: ome.data.map((a: Rfc8) => {
+          const ds: Rfc8[] = a.downsamplingTransformations ?? [];
+          const s = ds.find((t) => t.type === "scale")?.scale ?? Array(n).fill(1);
+          const t = ds.find((t) => t.type === "translation")?.translation ?? Array(n).fill(0);
+          return {
+            path: href(a.path),
+            coordinateTransformations: [
+              { type: "scale", scale: s.map((x: number, i: number) => x * s0[i]) },
+              { type: "translation", translation: t.map((x: number, i: number) => t0[i] + x * s0[i]) },
+            ],
+          };
+        }),
       },
     ],
   };
   if (names.length) out.rfc7_names = names;
-  const rendering = traits.find((t) => t.type === "default_rendering");
+  const rendering = traits.find((t) => String(t.type).endsWith("/default_rendering"));
   const rendered = rendering ? byChannel(rendering) : [];
   if (rendering && rendered.every((c) => c?.window && c.color)) {
     out.omero = {
@@ -483,32 +518,33 @@ function fromRfc8(ome: Rfc8): zarr.Attributes {
     // ponytail: partial rendering -> ignore it all and use data-derived defaults
     console.warn("default_rendering does not cover every channel; using defaults", rendering);
   }
-  const bio = traits.find((t) => String(t.type).endsWith("/biological_metadata"));
+  const bio = traits.find((t) => String(t.type).endsWith("/biochemical_metadata"));
   const bios = bio ? byChannel(bio) : [];
-  const omeXml = traits.find((t) => String(t.type).endsWith("/ome_xml_metadata"));
-  const omes = omeXml ? byChannel(omeXml) : [];
+  const fluo = traits.find((t) => String(t.type).endsWith("/fluorescence"));
+  const fluos = fluo ? byChannel(fluo) : [];
+  const sample = traits.find((t) => String(t.type).endsWith("/sample"));
   out.rfc7_channels = ids.map(
     (id, i): Rfc7Channel => ({
       id,
       name: names[i],
       bio: bios[i] && { entities: bios[i].entities ?? [], relationships: bios[i].relationships },
-      ome: omes[i] && Object.fromEntries(Object.entries(omes[i]).filter(([k]) => k !== "channel")),
+      acquisition: fluos[i] && flatBands(fluos[i]),
+      organism: sample?.organism,
     }),
   );
   const intervals: Record<string, Rfc7Interval[]> = {};
-  // biological_metadata entries that point at an interval (e.g. `timelapse`), from any list in the trait
-  const ivBio: Rfc8[] = Object.values(bio ?? {})
-    .flat()
-    .filter((x: Rfc8) => x?.interval?.ref);
-  for (const c of ome.coordinates ?? []) {
-    if (!c.axis || !c.intervals) continue;
-    intervals[c.axis] = c.intervals.map((iv: Rfc8) => {
-      const b = ivBio.find((x: Rfc8) => x.interval.ref === iv.id);
-      return b ? { ...iv, bio: { entities: b.entities ?? [], relationships: b.relationships } } : iv;
+  // developmental_stage trait: one ZFS stage per interval, shown like a biochemical entity
+  const stages: Rfc8[] = traits.find((t) => String(t.type).endsWith("/developmental_stage"))?.intervals ?? [];
+  for (const c of coords) {
+    if (!c.intervals || c.referenced_axes?.length !== 1) continue;
+    intervals[c.referenced_axes[0]] = c.intervals.map((iv: Rfc8) => {
+      const st = stages.find((x: Rfc8) => refId(x.interval) === iv.id)?.stage;
+      const out = { ...iv, label: iv.name };
+      return st ? { ...out, bio: { entities: [{ ...st, role: "developmental_stage" }] } } : out;
     });
   }
   out.rfc7_intervals = intervals;
-  const labels = traits.find((t) => t.type === "labels");
+  const labels = traits.find((t) => String(t.type).endsWith("/labels"));
   if (labels) {
     out.rfc8_label_colors = (labels.label_attributes ?? [])
       .filter((a: Rfc8) => a.color)

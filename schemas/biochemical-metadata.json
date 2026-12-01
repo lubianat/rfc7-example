@@ -1,0 +1,134 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/biochemical-metadata/schema.json",
+  "$defs": {
+    "biochemical_metadata": {
+      "description": "RFC-7 biochemical metadata: entities (signal/target/observed_entity) per channel.",
+      "type": "object",
+      "required": [
+        "type",
+        "channels"
+      ],
+      "properties": {
+        "type": {
+          "type": "string"
+        },
+        "channels": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "channel",
+              "entities"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "channel": {
+                "$ref": "#/$defs/Reference"
+              },
+              "entities": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/Entity"
+                }
+              },
+              "relationships": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/Relationship"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Reference": {
+      "oneOf": [
+        {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9._-]+$"
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "ref"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "type": "string"
+            },
+            "ref": {
+              "type": "string"
+            },
+            "path": {
+              "$ref": "#/$defs/Path"
+            }
+          }
+        }
+      ]
+    },
+    "Path": {
+      "type": "object",
+      "required": [
+        "type",
+        "format",
+        "href"
+      ],
+      "properties": {
+        "type": {
+          "type": "string"
+        },
+        "format": {
+          "type": "string"
+        },
+        "href": {
+          "type": "string"
+        }
+      }
+    },
+    "Entity": {
+      "type": "object",
+      "required": [
+        "name",
+        "role"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "role": {
+          "type": "string"
+        },
+        "external_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9._]+:.+$"
+        }
+      }
+    },
+    "Relationship": {
+      "type": "object",
+      "required": [
+        "subject",
+        "relation",
+        "object"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "subject": {
+          "type": "string"
+        },
+        "relation": {
+          "type": "string"
+        },
+        "object": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

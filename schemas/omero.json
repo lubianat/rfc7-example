@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/omero/schema.json",
+  "$defs": {
+    "rois": {
+      "description": "OMERO ROI/shape ids per label value.",
+      "type": "object",
+      "required": [
+        "type",
+        "labels"
+      ],
+      "properties": {
+        "type": {
+          "type": "string"
+        },
+        "labels": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "label_value",
+              "roi_id",
+              "shape_id"
+            ],
+            "properties": {
+              "label_value": {
+                "type": "integer"
+              },
+              "roi_id": {
+                "type": "integer"
+              },
+              "shape_id": {
+                "type": "integer"
+              }
+            }
+          }
+        }
+      }
+    },
+    "Path": {
+      "type": "object",
+      "required": [
+        "type",
+        "format",
+        "href"
+      ],
+      "properties": {
+        "type": {
+          "type": "string"
+        },
+        "format": {
+          "type": "string"
+        },
+        "href": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

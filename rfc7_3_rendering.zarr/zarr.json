@@ -2,12 +2,63 @@
   "attributes": {
     "ome": {
       "version": "0.x",
-      "type": "multiscale",
-      "id": "01a1366c-2cf5-700a-8cb0-1a92a0b290dc",
-      "name": "image",
-      "coordinate_systems": [
+      "extensionManifest": [
         {
-          "id": "01a1366c-2cf5-7698-85ed-e696167922b3",
+          "id": "https://example.org/default-rendering/",
+          "version": "0.1",
+          "name": "default-rendering",
+          "mustUnderstand": false,
+          "schemas": [
+            {
+              "type": "jsonschema",
+              "url": "https://example.org/default-rendering/schema.json"
+            }
+          ]
+        },
+        {
+          "id": "https://example.org/biochemical-metadata/",
+          "version": "0.1",
+          "name": "biochemical-metadata",
+          "mustUnderstand": false,
+          "schemas": [
+            {
+              "type": "jsonschema",
+              "url": "https://example.org/biochemical-metadata/schema.json"
+            }
+          ]
+        },
+        {
+          "id": "https://example.org/sample/",
+          "version": "0.1",
+          "name": "sample",
+          "mustUnderstand": false,
+          "schemas": [
+            {
+              "type": "jsonschema",
+              "url": "https://example.org/sample/schema.json"
+            }
+          ]
+        },
+        {
+          "id": "https://example.org/acquisition/fluorescence/",
+          "version": "0.1",
+          "name": "fluorescence",
+          "mustUnderstand": false,
+          "schemas": [
+            {
+              "type": "jsonschema",
+              "url": "https://example.org/acquisition/fluorescence/schema.json"
+            }
+          ]
+        }
+      ],
+      "type": "multiscale",
+      "id": "01a2333c-a57e-7945-82da-fec9a0acb686",
+      "name": "image",
+      "coordinateSystems": [
+        {
+          "type": "coordinate_system",
+          "id": "01a2333c-a57e-721e-ac44-4a8c010b870a",
           "name": "physical",
           "axes": [
             {
@@ -29,123 +80,112 @@
               "type": "space",
               "unit": "micrometer"
             }
-          ]
-        }
-      ],
-      "coordinates": [
-        {
-          "id": "01a1366c-874c-7057-909d-aeb9661b224e",
-          "type": "channel",
-          "axis": "c",
-          "element_ids": [
-            "01a1366c-874c-728a-9d88-bda701bd1e89",
-            "01a1366c-874c-728e-9cac-22aee5ffac50"
           ],
-          "element_names": [
-            "laminb1",
-            "dapi"
-          ]
-        },
-        {
-          "id": "01a1366c-874c-73ce-8f30-1272619787d1",
-          "type": "space",
-          "axis": "z",
-          "intervals": [
+          "coordinates": [
             {
-              "id": "01a1366c-874c-747a-b4d7-65bccb2b1611",
-              "start": 100,
-              "stop": 151,
-              "label": "middle of the organoid"
+              "type": "coordinates",
+              "id": "01a23343-1dfe-7329-83b2-58bd4dcf26b0",
+              "name": "channels",
+              "referenced_axes": [
+                "c"
+              ],
+              "elements": [
+                {
+                  "type": "channel",
+                  "id": "01a23343-1dfd-78cc-ae60-1c6ef6a1c6a3",
+                  "name": "LaminB1"
+                },
+                {
+                  "type": "channel",
+                  "id": "01a23343-1dfe-74cf-8077-a6c7e3f44cd5",
+                  "name": "Dapi"
+                }
+              ]
+            },
+            {
+              "type": "coordinates",
+              "id": "01a23343-1dfe-7bc5-82f5-c1ca56446611",
+              "name": "z regions",
+              "referenced_axes": [
+                "z"
+              ],
+              "intervals": [
+                {
+                  "type": "interval",
+                  "id": "01a23343-1dfe-74dd-8ad7-7d430703b9aa",
+                  "start": 100,
+                  "stop": 151,
+                  "name": "middle of the organoid"
+                }
+              ]
             }
           ]
         }
       ],
-      "scales": [
+      "coordinateTransformations": [
         {
-          "id": "01a1366c-2cf5-7f6a-b2d8-07959402adf3",
+          "type": "scale",
+          "scale": [
+            1.0,
+            0.5002025531914894,
+            0.3603981534640209,
+            0.3603981534640209
+          ],
+          "input": "01a2333c-a57e-7945-82da-fec9a0acb686",
+          "output": "01a2333c-a57e-721e-ac44-4a8c010b870a"
+        }
+      ],
+      "data": [
+        {
+          "type": "array",
           "path": {
             "type": "zarr",
             "format": "relative",
             "href": "./0"
-          },
-          "coordinate_transformations": [
-            {
-              "scale": [
-                1.0,
-                0.5002025531914894,
-                0.3603981534640209,
-                0.3603981534640209
-              ],
-              "type": "scale",
-              "input": {
-                "type": "scale",
-                "ref": "01a1366c-2cf5-7f6a-b2d8-07959402adf3"
-              },
-              "output": {
-                "type": "coordinate_system",
-                "ref": "01a1366c-2cf5-7698-85ed-e696167922b3"
-              }
-            }
-          ]
+          }
         },
         {
-          "id": "01a1366c-2cf5-7613-8d8c-7862a6b76976",
+          "type": "array",
           "path": {
             "type": "zarr",
             "format": "relative",
             "href": "./1"
           },
-          "coordinate_transformations": [
+          "downsamplingTransformations": [
             {
+              "type": "scale",
               "scale": [
                 1.0,
-                0.5002025531914894,
-                0.7207963069280418,
-                0.7207963069280418
-              ],
-              "type": "scale",
-              "input": {
-                "type": "scale",
-                "ref": "01a1366c-2cf5-7613-8d8c-7862a6b76976"
-              },
-              "output": {
-                "type": "coordinate_system",
-                "ref": "01a1366c-2cf5-7698-85ed-e696167922b3"
-              }
+                1.0,
+                2.0,
+                2.0
+              ]
             }
           ]
         },
         {
-          "id": "01a1366c-2cf5-716a-aa1b-54e572e6fc96",
+          "type": "array",
           "path": {
             "type": "zarr",
             "format": "relative",
             "href": "./2"
           },
-          "coordinate_transformations": [
+          "downsamplingTransformations": [
             {
+              "type": "scale",
               "scale": [
                 1.0,
-                0.5002025531914894,
-                1.4415926138560835,
-                1.4415926138560835
-              ],
-              "type": "scale",
-              "input": {
-                "type": "scale",
-                "ref": "01a1366c-2cf5-716a-aa1b-54e572e6fc96"
-              },
-              "output": {
-                "type": "coordinate_system",
-                "ref": "01a1366c-2cf5-7698-85ed-e696167922b3"
-              }
+                1.0,
+                4.0,
+                4.0
+              ]
             }
           ]
         }
       ],
       "traits": [
         {
-          "type": "default_rendering",
+          "type": "https://example.org/default-rendering/default_rendering",
           "rdefs": {
             "defaultT": 0,
             "defaultZ": 118,
@@ -153,10 +193,7 @@
           },
           "channels": [
             {
-              "channel": {
-                "type": "channel",
-                "ref": "01a1366c-874c-728a-9d88-bda701bd1e89"
-              },
+              "channel": "01a23343-1dfd-78cc-ae60-1c6ef6a1c6a3",
               "active": true,
               "coefficient": 1.0,
               "color": "0000FF",
@@ -171,10 +208,7 @@
               }
             },
             {
-              "channel": {
-                "type": "channel",
-                "ref": "01a1366c-874c-728e-9cac-22aee5ffac50"
-              },
+              "channel": "01a23343-1dfe-74cf-8077-a6c7e3f44cd5",
               "active": true,
               "coefficient": 1.0,
               "color": "FFFF00",
@@ -191,13 +225,10 @@
           ]
         },
         {
-          "type": "https://example.org/biological-metadata/biological_metadata",
+          "type": "https://example.org/biochemical-metadata/biochemical_metadata",
           "channels": [
             {
-              "channel": {
-                "type": "channel",
-                "ref": "01a1366c-874c-728a-9d88-bda701bd1e89"
-              },
+              "channel": "01a23343-1dfd-78cc-ae60-1c6ef6a1c6a3",
               "entities": [
                 {
                   "name": "Alexa Fluor 555",
@@ -217,7 +248,7 @@
               "relationships": [
                 {
                   "subject": "Alexa Fluor 555",
-                  "relation": "tags",
+                  "relation": "labels",
                   "object": "Lamin B1"
                 },
                 {
@@ -228,10 +259,7 @@
               ]
             },
             {
-              "channel": {
-                "type": "channel",
-                "ref": "01a1366c-874c-728e-9cac-22aee5ffac50"
-              },
+              "channel": "01a23343-1dfe-74cf-8077-a6c7e3f44cd5",
               "entities": [
                 {
                   "name": "DAPI",
@@ -252,7 +280,7 @@
               "relationships": [
                 {
                   "subject": "DAPI",
-                  "relation": "stains",
+                  "relation": "binds",
                   "object": "DNA"
                 },
                 {
@@ -263,13 +291,42 @@
               ]
             }
           ]
-        }
-      ],
-      "extension_manifest": [
+        },
         {
-          "id": "https://example.org/biological-metadata/",
-          "version": "0.1",
-          "schemas": []
+          "type": "https://example.org/sample/sample",
+          "organism": {
+            "name": "Mus musculus",
+            "external_id": "ncbitaxon:10090"
+          }
+        },
+        {
+          "type": "https://example.org/acquisition/fluorescence/fluorescence",
+          "channels": [
+            {
+              "channel": "01a23343-1dfd-78cc-ae60-1c6ef6a1c6a3",
+              "excitation": {
+                "center": 555,
+                "unit": "nanometer"
+              },
+              "emission": {
+                "center": 565,
+                "unit": "nanometer"
+              },
+              "acquisition_mode": "LaserScanningConfocalMicroscopy"
+            },
+            {
+              "channel": "01a23343-1dfe-74cf-8077-a6c7e3f44cd5",
+              "excitation": {
+                "center": 358,
+                "unit": "nanometer"
+              },
+              "emission": {
+                "center": 461,
+                "unit": "nanometer"
+              },
+              "acquisition_mode": "LaserScanningConfocalMicroscopy"
+            }
+          ]
         }
       ]
     }

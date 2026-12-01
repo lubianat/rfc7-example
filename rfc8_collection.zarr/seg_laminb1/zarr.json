@@ -3,11 +3,12 @@
     "ome": {
       "version": "0.x",
       "type": "multiscale",
-      "id": "01a1366c-7a89-76e2-a55b-56d592e26fdc",
+      "id": "01a2333c-c1f8-7edd-8b66-96178f643c0f",
       "name": "seg_laminb1",
-      "coordinate_systems": [
+      "coordinateSystems": [
         {
-          "id": "01a1366c-7a89-7208-9cbc-d90f4d0b7da0",
+          "type": "coordinate_system",
+          "id": "01a2333c-c1f8-7235-9ed6-419b7e27799b",
           "name": "physical",
           "axes": [
             {
@@ -28,93 +29,76 @@
           ]
         }
       ],
-      "scales": [
+      "coordinateTransformations": [
         {
-          "id": "01a1366c-7a89-702d-9c48-e1fc4217f3b9",
+          "type": "scale",
+          "scale": [
+            0.5002025531914894,
+            0.3603981534640209,
+            0.3603981534640209
+          ],
+          "input": "01a2333c-c1f8-7edd-8b66-96178f643c0f",
+          "output": "01a2333c-c1f8-7235-9ed6-419b7e27799b"
+        }
+      ],
+      "data": [
+        {
+          "type": "array",
           "path": {
             "type": "zarr",
             "format": "relative",
             "href": "./s0"
-          },
-          "coordinate_transformations": [
-            {
-              "scale": [
-                0.5002025531914894,
-                0.3603981534640209,
-                0.3603981534640209
-              ],
-              "type": "scale",
-              "input": {
-                "type": "scale",
-                "ref": "01a1366c-7a89-702d-9c48-e1fc4217f3b9"
-              },
-              "output": {
-                "type": "coordinate_system",
-                "ref": "01a1366c-7a89-7208-9cbc-d90f4d0b7da0"
-              }
-            }
-          ]
+          }
         },
         {
-          "id": "01a1366c-7a89-7870-8fba-18096a2126c9",
+          "type": "array",
           "path": {
             "type": "zarr",
             "format": "relative",
             "href": "./s1"
           },
-          "coordinate_transformations": [
+          "downsamplingTransformations": [
             {
-              "scale": [
-                0.5002025531914894,
-                0.7207963069280418,
-                0.7207963069280418
-              ],
               "type": "scale",
-              "input": {
-                "type": "scale",
-                "ref": "01a1366c-7a89-7870-8fba-18096a2126c9"
-              },
-              "output": {
-                "type": "coordinate_system",
-                "ref": "01a1366c-7a89-7208-9cbc-d90f4d0b7da0"
-              }
+              "scale": [
+                1.0,
+                2.0,
+                2.0
+              ]
             }
           ]
         },
         {
-          "id": "01a1366c-7a89-760d-b73f-50c1ed45d5e1",
+          "type": "array",
           "path": {
             "type": "zarr",
             "format": "relative",
             "href": "./s2"
           },
-          "coordinate_transformations": [
+          "downsamplingTransformations": [
             {
-              "scale": [
-                0.5002025531914894,
-                1.4415926138560835,
-                1.4415926138560835
-              ],
               "type": "scale",
-              "input": {
-                "type": "scale",
-                "ref": "01a1366c-7a89-760d-b73f-50c1ed45d5e1"
-              },
-              "output": {
-                "type": "coordinate_system",
-                "ref": "01a1366c-7a89-7208-9cbc-d90f4d0b7da0"
-              }
+              "scale": [
+                1.0,
+                4.0,
+                4.0
+              ]
             }
           ]
         }
       ],
       "traits": [
         {
-          "type": "labels",
+          "type": "https://example.org/embedded-labels/labels",
           "source": [
             {
               "type": "multiscale",
-              "ref": "01a1366c-2cf5-700a-8cb0-1a92a0b290dc"
+              "ref": "01a2333c-a57e-7945-82da-fec9a0acb686",
+              "path": {
+                "type": "zarr",
+                "format": "relative",
+                "href": "../image"
+              }
             }
           ],
           "label_attributes": [
@@ -156,6 +140,20 @@
             },
             {
               "label_value": 13
+            }
+          ]
+        }
+      ],
+      "extensionManifest": [
+        {
+          "id": "https://example.org/embedded-labels/",
+          "version": "0.1",
+          "name": "embedded-labels",
+          "mustUnderstand": false,
+          "schemas": [
+            {
+              "type": "jsonschema",
+              "url": "https://example.org/embedded-labels/schema.json"
             }
           ]
         }
