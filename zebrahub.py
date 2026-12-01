@@ -30,9 +30,9 @@ STAGES = [  # (start hpf, ZFS label, ZFS id)
 ]
 CHANNEL_BIO = {
     "entities": [
-        {"name": "mCherry", "role": "signal"},
-        {"name": "H2A.Z", "role": "target", "external_id": "uniprot:Q71PD7"},  # h2az2a (h2afva)
-        {"name": "nucleus", "role": "observed_entity", "external_id": "go:0005634"},
+        {"name": "mCherry", "role": "signal", "external_ids": ["fpbase:ZERB6"]},
+        {"name": "H2A.Z", "role": "target", "external_ids": ["uniprot:Q71PD7"]},  # h2az2a (h2afva)
+        {"name": "nucleus", "role": "observed_entity", "external_ids": ["go:0005634"]},
     ],
     "relationships": [
         {"subject": "mCherry", "relation": "labels", "object": "H2A.Z"},
@@ -63,9 +63,9 @@ def main() -> None:
         {"type": BIO + "biochemical_metadata",
          "channels": [{"channel": ch, **CHANNEL_BIO}]},
         {"type": STAGE + "developmental_stage",
-         "intervals": [{"interval": iv["id"], "stage": {"name": label, "external_id": zfs}}
+         "intervals": [{"interval": iv["id"], "stage": {"name": label, "external_ids": [zfs]}}
                        for iv, (_, label, zfs) in zip(intervals, STAGES)]},
-        {"type": SAMPLE + "sample", "organism": {"name": "Danio rerio", "external_id": "ncbitaxon:7955"}},
+        {"type": SAMPLE + "sample", "organism": {"name": "Danio rerio", "external_ids": ["ncbitaxon:7955"]}},
     ])
     doc["coordinateSystems"][0]["coordinates"] = [
         {"type": "coordinates", "id": uuid7(), "name": "channels", "referenced_axes": ["c"],

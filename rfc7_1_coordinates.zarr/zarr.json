@@ -34,7 +34,7 @@
           "coordinates": [
             {
               "type": "coordinates",
-              "id": "01a23343-1d42-7cb7-912e-08a7d976ee0c",
+              "id": "01a233f0-3a65-7168-955a-9a32e975b201",
               "name": "channels",
               "referenced_axes": [
                 "c"
@@ -42,19 +42,19 @@
               "elements": [
                 {
                   "type": "channel",
-                  "id": "01a23343-1d42-74b9-a827-043aa0d49748",
+                  "id": "01a233f0-3a65-77db-9dd0-628c5a9644e2",
                   "name": "LaminB1"
                 },
                 {
                   "type": "channel",
-                  "id": "01a23343-1d42-7566-8715-468085794b98",
+                  "id": "01a233f0-3a65-7c9d-885a-d58cd208f12b",
                   "name": "Dapi"
                 }
               ]
             },
             {
               "type": "coordinates",
-              "id": "01a23343-1d42-797a-9dd4-e03f5288f8da",
+              "id": "01a233f0-3a65-7324-af34-6b78a1803874",
               "name": "z regions",
               "referenced_axes": [
                 "z"
@@ -62,7 +62,7 @@
               "intervals": [
                 {
                   "type": "interval",
-                  "id": "01a23343-1d42-733a-ad96-8ac50b717c4f",
+                  "id": "01a233f0-3a65-7be2-bfc5-8f26c7c22944",
                   "start": 100,
                   "stop": 151,
                   "name": "middle of the organoid"

@@ -104,9 +104,20 @@
         "role": {
           "type": "string"
         },
-        "external_id": {
-          "type": "string",
-          "pattern": "^[A-Za-z0-9._]+:.+$"
+        "external_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "anyOf": [
+              {
+                "pattern": "^[A-Za-z0-9._]+:[^/].*$"
+              },
+              {
+                "format": "uri",
+                "pattern": "^[a-z][a-z0-9+.-]*://"
+              }
+            ]
+          }
         }
       }
     },

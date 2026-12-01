@@ -434,7 +434,7 @@ export function rfc8LabelSources(attrs: zarr.Attributes): string[] | undefined {
 
 /** RFC-7 biochemical_metadata for one channel. */
 export type Rfc7Bio = {
-  entities: { name: string; role: string; external_id?: string }[];
+  entities: { name: string; role: string; external_ids?: string[] }[];
   relationships?: { subject: string; relation: string; object: string }[];
 };
 
@@ -444,7 +444,7 @@ export type Rfc7Channel = {
   name?: string;
   bio?: Rfc7Bio;
   acquisition?: Record<string, unknown>; // fluorescence acquisition extension, bands flattened
-  organism?: { name: string; external_id?: string }; // node-level `sample` trait
+  organism?: { name: string; external_ids?: string[] }; // node-level `sample` trait
 };
 
 /** RFC-7 labelled interval on an axis (index space at scale 0, half-open). */
@@ -540,7 +540,14 @@ function fromRfc8(ome: Rfc8): zarr.Attributes {
     intervals[c.referenced_axes[0]] = c.intervals.map((iv: Rfc8) => {
       const st = stages.find((x: Rfc8) => refId(x.interval) === iv.id)?.stage;
       const out = { ...iv, label: iv.name };
-      return st ? { ...out, bio: { entities: [{ ...st, role: "developmental_stage" }] } } : out;
+      return st
+        ? {
+            ...out,
+            bio: {
+              entities: [{ name: st.name, role: "developmental_stage", external_ids: st.external_ids ?? [] }],
+            },
+          }
+        : out;
     });
   }
   out.rfc7_intervals = intervals;

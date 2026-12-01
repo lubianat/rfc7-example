@@ -108,7 +108,7 @@
           "coordinates": [
             {
               "type": "coordinates",
-              "id": "01a23343-1e9d-7539-a1f9-a9055bd7567c",
+              "id": "01a233f0-3ad6-7b49-82d0-fb0ab61401a9",
               "name": "channels",
               "referenced_axes": [
                 "c"
@@ -116,19 +116,19 @@
               "elements": [
                 {
                   "type": "channel",
-                  "id": "01a23343-1e9d-7e32-8d1b-afd00525468b",
+                  "id": "01a233f0-3ad6-785d-856c-6f93ec917f23",
                   "name": "LaminB1"
                 },
                 {
                   "type": "channel",
-                  "id": "01a23343-1e9d-764c-938b-b11e881e0f01",
+                  "id": "01a233f0-3ad6-70d6-8f7d-022fa4f430b3",
                   "name": "Dapi"
                 }
               ]
             },
             {
               "type": "coordinates",
-              "id": "01a23343-1e9d-7460-a625-8b6089809dbe",
+              "id": "01a233f0-3ad6-763b-8c35-2f5d2dac83c0",
               "name": "z regions",
               "referenced_axes": [
                 "z"
@@ -136,7 +136,7 @@
               "intervals": [
                 {
                   "type": "interval",
-                  "id": "01a23343-1e9d-760d-b536-b5b3b6ce8818",
+                  "id": "01a233f0-3ad6-726e-b24d-ab643accbb1a",
                   "start": 100,
                   "stop": 151,
                   "name": "middle of the organoid"
@@ -231,7 +231,7 @@
           },
           "channels": [
             {
-              "channel": "01a23343-1e9d-7e32-8d1b-afd00525468b",
+              "channel": "01a233f0-3ad6-785d-856c-6f93ec917f23",
               "active": true,
               "coefficient": 1.0,
               "color": "0000FF",
@@ -246,7 +246,7 @@
               }
             },
             {
-              "channel": "01a23343-1e9d-764c-938b-b11e881e0f01",
+              "channel": "01a233f0-3ad6-70d6-8f7d-022fa4f430b3",
               "active": true,
               "coefficient": 1.0,
               "color": "FFFF00",
@@ -266,7 +266,7 @@
           "type": "https://example.org/biochemical-metadata/biochemical_metadata",
           "channels": [
             {
-              "channel": "01a23343-1e9d-7e32-8d1b-afd00525468b",
+              "channel": "01a233f0-3ad6-785d-856c-6f93ec917f23",
               "entities": [
                 {
                   "name": "Alexa Fluor 555",
@@ -275,12 +275,16 @@
                 {
                   "name": "Lamin B1",
                   "role": "target",
-                  "external_id": "uniprot:P14733"
+                  "external_ids": [
+                    "uniprot:P14733"
+                  ]
                 },
                 {
                   "name": "nuclear lamina",
                   "role": "observed_entity",
-                  "external_id": "go:0005652"
+                  "external_ids": [
+                    "go:0005652"
+                  ]
                 }
               ],
               "relationships": [
@@ -297,22 +301,28 @@
               ]
             },
             {
-              "channel": "01a23343-1e9d-764c-938b-b11e881e0f01",
+              "channel": "01a233f0-3ad6-70d6-8f7d-022fa4f430b3",
               "entities": [
                 {
                   "name": "DAPI",
                   "role": "signal",
-                  "external_id": "chebi:51231"
+                  "external_ids": [
+                    "chebi:51231"
+                  ]
                 },
                 {
                   "name": "DNA",
                   "role": "target",
-                  "external_id": "chebi:16991"
+                  "external_ids": [
+                    "chebi:16991"
+                  ]
                 },
                 {
                   "name": "nucleus",
                   "role": "observed_entity",
-                  "external_id": "go:0005634"
+                  "external_ids": [
+                    "go:0005634"
+                  ]
                 }
               ],
               "relationships": [
@@ -334,14 +344,16 @@
           "type": "https://example.org/sample/sample",
           "organism": {
             "name": "Mus musculus",
-            "external_id": "ncbitaxon:10090"
+            "external_ids": [
+              "ncbitaxon:10090"
+            ]
           }
         },
         {
           "type": "https://example.org/acquisition/fluorescence/fluorescence",
           "channels": [
             {
-              "channel": "01a23343-1e9d-7e32-8d1b-afd00525468b",
+              "channel": "01a233f0-3ad6-785d-856c-6f93ec917f23",
               "excitation": {
                 "center": 555,
                 "unit": "nanometer"
@@ -353,7 +365,7 @@
               "acquisition_mode": "LaserScanningConfocalMicroscopy"
             },
             {
-              "channel": "01a23343-1e9d-764c-938b-b11e881e0f01",
+              "channel": "01a233f0-3ad6-70d6-8f7d-022fa4f430b3",
               "excitation": {
                 "center": 358,
                 "unit": "nanometer"

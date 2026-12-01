@@ -3,8 +3,13 @@ import { Divider, IconButton, Link, Popover, Typography } from "@mui/material";
 import React from "react";
 import type { Rfc7Channel } from "../../utils";
 
+// CURIE -> bioregistry resolver; full URIs link as-is
+const curieUrl = (x: string) => (/^[a-z][a-z0-9+.-]*:\/\//i.test(x) ? x : `https://bioregistry.io/${x}`);
+
 const describe = (c: Rfc7Channel) =>
-  c.bio?.entities.map((e) => `${e.role}: ${e.name}${e.external_id ? ` (${e.external_id})` : ""}`).join(" · ") || c.name;
+  c.bio?.entities
+    .map((e) => `${e.role}: ${e.name}${e.external_ids?.length ? ` (${e.external_ids.join(", ")})` : ""}`)
+    .join(" · ") || c.name;
 
 /**
  * Channel (or label) name; with RFC-7 metadata it gets a tooltip and opens a popover with the
@@ -56,11 +61,13 @@ export default function Rfc7Label({ label, channel }: { label: string; channel?:
           {channel.bio?.entities.map((e) => (
             <Typography key={`${e.role}-${e.name}`} variant="caption" component="div">
               <b>{e.role}</b>: {e.name}{" "}
-              {e.external_id && (
-                <Link href={`https://bioregistry.io/${e.external_id}`} target="_blank" rel="noopener noreferrer">
-                  {e.external_id}
-                </Link>
-              )}
+              {e.external_ids?.map((x) => (
+                <React.Fragment key={x}>
+                  <Link href={curieUrl(x)} target="_blank" rel="noopener noreferrer">
+                    {x}
+                  </Link>{" "}
+                </React.Fragment>
+              ))}
             </Typography>
           ))}
           {channel.bio?.relationships?.map((r) => (
@@ -71,15 +78,11 @@ export default function Rfc7Label({ label, channel }: { label: string; channel?:
           {channel.organism && (
             <Typography variant="caption" component="div">
               <b>organism</b>: {channel.organism.name}{" "}
-              {channel.organism.external_id && (
-                <Link
-                  href={`https://bioregistry.io/${channel.organism.external_id}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  {channel.organism.external_id}
+              {channel.organism.external_ids?.map((x) => (
+                <Link key={x} href={curieUrl(x)} target="_blank" rel="noopener noreferrer">
+                  {x}{" "}
                 </Link>
-              )}
+              ))}
             </Typography>
           )}
           {channel.acquisition && (
