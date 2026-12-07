@@ -56,9 +56,9 @@ Some fields were filled in **only to demonstrate the format**. They may not matc
 `zebrahub.py` -> `rfc7_zebrahub.zarr`: draft RFC-8 multiscale of Zebrahub **ZSNS001** (z max-projection,
 low-res; H2A.Z-mCherry nuclei, t,c,y,x, 791 frames) with RFC-7 `coordinates` for the channel and a **time
 axis with somite-stage intervals**, `default_rendering`, and `biochemical_metadata` (channel only), a
-placeholder `developmental-stage` extension annotating each interval with a ZFS stage (`zfs:0000023`
-1-4 somites ... `zfs:0000028` 26+ somites), and a placeholder `sample` trait with the organism
-(`ncbitaxon:7955`; the IDR examples carry `ncbitaxon:10090`).
+placeholder `developmental-stage` extension annotating each interval with a ZFS stage (`ZFS:0000023`
+1-4 somites ... `ZFS:0000028` 26+ somites), and a placeholder `sample` trait with the organism
+(`NCBITaxon:7955`; the IDR examples carry `NCBITaxon:10090`).
 
 > ⚠️ **Demo time mapping.** The source has no time unit and its frame -> hpf mapping is unknown. Intervals
 > assume a linear 10.33 hpf (frame 0) -> 24 hpf (last frame) and Kimmel et al. (1995) stage start times.
@@ -70,6 +70,26 @@ al., *Cell* 187, 6742–6759 (2024), https://doi.org/10.1016/j.cell.2024.09.047 
 Build: `uv run --with zarr --with scipy --with jsonschema zebrahub.py`. View:
 [rfc7_zebrahub](http://localhost:5173/?source=http://localhost:8003/rfc7_zebrahub.zarr) (T slider marks
 each stage; the stage name below it opens a popover with its ZFS term).
+
+## Candida albicans U-ExM example
+
+`candida.py` -> `rfc7_candida.zarr`: image 0 of BioImage Archive **S-BIAD1286** (expanded *C. albicans*,
+t,c,z,y,x, 2 channels), resolution levels 2-3 only (31 MB; levels 0-1 are left out). It carries RFC-7
+`coordinates` for the two channels, `default_rendering` (from `omero`), `biochemical_metadata`,
+`fluorescence` (acquisition mode only) and a `sample` trait (`NCBITaxon:5476`).
+
+The image is Fig. 2A of the paper. Channel names are the Zeiss track labels from `omero`:
+`AF5942-T1` is BodipyTR Ceramide (target lipid, `CHEBI:18059`) and `DAPI2-T3` is the DyLight 405
+NHS-ester pan-label (target protein, `CHEBI:36080`). Neither dye has a ChEBI term. No `observed_entity` is
+given: what the stains show (e.g. mitochondria) is the paper's reading of the figure, not a channel fact.
+Excitation and emission bands are
+not given per image, so they are left out. Scales are gel (post-expansion) units, not
+rescaled for the ~4.2x expansion.
+
+Source: https://www.ebi.ac.uk/biostudies/bioimages/studies/S-BIAD1286. Cite Reza et al., *J Cell Sci* 137,
+jcs262046 (2024), https://doi.org/10.1242/jcs.262046 (CC BY 4.0). Build (downloads on first run):
+`uv run --with zarr --with scipy --with jsonschema candida.py`. View:
+[rfc7_candida](http://localhost:5173/?source=http://localhost:8003/rfc7_candida.zarr).
 
 ## Viewer
 
@@ -90,6 +110,7 @@ Then open (ports as above; vite picks the next free port if 5173 is taken):
 - [RFC-7 + bio](http://localhost:5173/?source=http://localhost:8003/rfc7_2_bio.zarr) ([`zarr.json`](rfc7_2_bio.zarr/zarr.json)): channel names from the channel elements, id and biochemical metadata in the popover
 - [RFC-7 multiscale, full mock](http://localhost:5173/?source=http://localhost:8003/rfc7_4_labels.zarr) ([`zarr.json`](rfc7_4_labels.zarr/zarr.json)): + `default_rendering`, fluorescence acquisition, organism and the embedded segmentation as a label layer
 - [RFC-7 + RFC-8, split segmentation](http://localhost:5173/?source=http://localhost:8003/rfc7_5_collection.zarr) ([`zarr.json`](rfc7_5_collection.zarr/zarr.json), nodes: [`image`](rfc7_5_collection.zarr/image/zarr.json), [`seg_dapi`](rfc7_5_collection.zarr/seg_dapi/zarr.json), [`seg_laminb1`](rfc7_5_collection.zarr/seg_laminb1/zarr.json)): collection: image + `seg_dapi` / `seg_laminb1` as label layers
+- [RFC-7 Candida](http://localhost:5173/?source=http://localhost:8003/rfc7_candida.zarr) ([`zarr.json`](rfc7_candida.zarr/zarr.json)): real 3D data, two channels with biochemical metadata from the paper
 - [RFC-7 Zebrahub](http://localhost:5173/?source=http://localhost:8003/rfc7_zebrahub.zarr) ([`zarr.json`](rfc7_zebrahub.zarr/zarr.json)): time intervals as T slider marks, stage popover with ZFS terms
 
 What to look for: channel names with a dotted underline open a popover (click) with the channel

@@ -3,12 +3,12 @@
     "ome": {
       "version": "0.x",
       "type": "multiscale",
-      "id": "01a233f0-4842-74bd-a4ae-9f1a5f6db506",
+      "id": "01a2382a-8440-7792-82bc-93216804a462",
       "name": "ZSNS001 Z max-intensity projection (low-res)",
       "coordinateSystems": [
         {
           "type": "coordinate_system",
-          "id": "01a233f0-4842-7412-bdd3-d6c973c54501",
+          "id": "01a2382a-8440-793c-9f29-5d4deda1fbdd",
           "name": "physical",
           "axes": [
             {
@@ -33,7 +33,7 @@
           "coordinates": [
             {
               "type": "coordinates",
-              "id": "01a233f0-4842-7e09-96b5-ceec0c86810d",
+              "id": "01a2382a-8440-70a0-870f-bb83377c35fb",
               "name": "channels",
               "referenced_axes": [
                 "c"
@@ -41,14 +41,14 @@
               "elements": [
                 {
                   "type": "channel",
-                  "id": "01a233f0-4842-7923-a729-b546c4a23b0b",
+                  "id": "01a2382a-8440-75ff-8dbf-ddf5c10e3ebd",
                   "name": "H2A.Z-mCherry"
                 }
               ]
             },
             {
               "type": "coordinates",
-              "id": "01a233f0-4842-7e6f-9f9f-a1f88cb4c238",
+              "id": "01a2382a-8440-728f-87da-8ff8b0f366bf",
               "name": "somite stages",
               "referenced_axes": [
                 "t"
@@ -56,42 +56,42 @@
               "intervals": [
                 {
                   "type": "interval",
-                  "id": "01a233f0-4842-7ecd-a1cd-3f4b30ee6b29",
+                  "id": "01a2382a-843f-7fb4-9f88-629c5fdf65c0",
                   "name": "segmentation:1-4 somites",
                   "start": 0,
                   "stop": 77
                 },
                 {
                   "type": "interval",
-                  "id": "01a233f0-4842-7daf-906e-f718e3e234b6",
+                  "id": "01a2382a-843f-7ae5-9672-9449d84886a0",
                   "name": "segmentation:5-9 somites",
                   "start": 77,
                   "stop": 212
                 },
                 {
                   "type": "interval",
-                  "id": "01a233f0-4842-71a7-b707-b02cf8ad0bcb",
+                  "id": "01a2382a-843f-7e34-93cf-c25569952e79",
                   "name": "segmentation:10-13 somites",
                   "start": 212,
                   "stop": 328
                 },
                 {
                   "type": "interval",
-                  "id": "01a233f0-4842-7a02-9816-2fc758b4732f",
+                  "id": "01a2382a-8440-7545-b682-1aeae2b239d7",
                   "name": "segmentation:14-19 somites",
                   "start": 328,
                   "stop": 501
                 },
                 {
                   "type": "interval",
-                  "id": "01a233f0-4842-748d-a336-88c3c24013c7",
+                  "id": "01a2382a-8440-7c7a-9449-1803c3cc60d0",
                   "name": "segmentation:20-25 somites",
                   "start": 501,
                   "stop": 674
                 },
                 {
                   "type": "interval",
-                  "id": "01a233f0-4842-7ae2-bf7e-48d9dcfa9200",
+                  "id": "01a2382a-8440-7173-aaf7-c242815082fc",
                   "name": "segmentation:26+ somites",
                   "start": 674,
                   "stop": 791
@@ -110,8 +110,8 @@
             3.512,
             3.512
           ],
-          "input": "01a233f0-4842-74bd-a4ae-9f1a5f6db506",
-          "output": "01a233f0-4842-7412-bdd3-d6c973c54501"
+          "input": "01a2382a-8440-7792-82bc-93216804a462",
+          "output": "01a2382a-8440-793c-9f29-5d4deda1fbdd"
         }
       ],
       "data": [
@@ -206,7 +206,7 @@
           "rdefs": {},
           "channels": [
             {
-              "channel": "01a233f0-4842-7923-a729-b546c4a23b0b",
+              "channel": "01a2382a-8440-75ff-8dbf-ddf5c10e3ebd",
               "active": true,
               "coefficient": 1,
               "color": "FF0000",
@@ -226,7 +226,7 @@
           "type": "https://example.org/biochemical-metadata/biochemical_metadata",
           "channels": [
             {
-              "channel": "01a233f0-4842-7923-a729-b546c4a23b0b",
+              "channel": "01a2382a-8440-75ff-8dbf-ddf5c10e3ebd",
               "entities": [
                 {
                   "name": "mCherry",
@@ -246,7 +246,7 @@
                   "name": "nucleus",
                   "role": "observed_entity",
                   "external_ids": [
-                    "go:0005634"
+                    "GO:0005634"
                   ]
                 }
               ],
@@ -269,58 +269,28 @@
           "type": "https://example.org/developmental-stage/developmental_stage",
           "intervals": [
             {
-              "interval": "01a233f0-4842-7ecd-a1cd-3f4b30ee6b29",
-              "stage": {
-                "name": "segmentation:1-4 somites",
-                "external_ids": [
-                  "zfs:0000023"
-                ]
-              }
+              "interval": "01a2382a-843f-7fb4-9f88-629c5fdf65c0",
+              "stage": "ZFS:0000023"
             },
             {
-              "interval": "01a233f0-4842-7daf-906e-f718e3e234b6",
-              "stage": {
-                "name": "segmentation:5-9 somites",
-                "external_ids": [
-                  "zfs:0000024"
-                ]
-              }
+              "interval": "01a2382a-843f-7ae5-9672-9449d84886a0",
+              "stage": "ZFS:0000024"
             },
             {
-              "interval": "01a233f0-4842-71a7-b707-b02cf8ad0bcb",
-              "stage": {
-                "name": "segmentation:10-13 somites",
-                "external_ids": [
-                  "zfs:0000025"
-                ]
-              }
+              "interval": "01a2382a-843f-7e34-93cf-c25569952e79",
+              "stage": "ZFS:0000025"
             },
             {
-              "interval": "01a233f0-4842-7a02-9816-2fc758b4732f",
-              "stage": {
-                "name": "segmentation:14-19 somites",
-                "external_ids": [
-                  "zfs:0000026"
-                ]
-              }
+              "interval": "01a2382a-8440-7545-b682-1aeae2b239d7",
+              "stage": "ZFS:0000026"
             },
             {
-              "interval": "01a233f0-4842-748d-a336-88c3c24013c7",
-              "stage": {
-                "name": "segmentation:20-25 somites",
-                "external_ids": [
-                  "zfs:0000027"
-                ]
-              }
+              "interval": "01a2382a-8440-7c7a-9449-1803c3cc60d0",
+              "stage": "ZFS:0000027"
             },
             {
-              "interval": "01a233f0-4842-7ae2-bf7e-48d9dcfa9200",
-              "stage": {
-                "name": "segmentation:26+ somites",
-                "external_ids": [
-                  "zfs:0000028"
-                ]
-              }
+              "interval": "01a2382a-8440-7173-aaf7-c242815082fc",
+              "stage": "ZFS:0000028"
             }
           ]
         },
@@ -329,7 +299,7 @@
           "organism": {
             "name": "Danio rerio",
             "external_ids": [
-              "ncbitaxon:7955"
+              "NCBITaxon:7955"
             ]
           }
         }

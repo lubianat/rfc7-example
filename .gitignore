@@ -4,3 +4,5 @@ __pycache__/
 rfc*.zarr/**/c/
 ZSNS001_zmax_lowres_0.5.zarr/
 vizarr/sites/app/.vite/
+S-BIAD1286_0.zarr/
+S-BIAD1286_0.part/

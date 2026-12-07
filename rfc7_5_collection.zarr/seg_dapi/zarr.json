@@ -30,13 +30,13 @@
           "coordinates": [
             {
               "type": "coordinates",
-              "id": "01a233f0-3b31-7f6f-adc8-d717bcd6ca14",
+              "id": "01a2382a-613b-714e-bc3e-228d368c83bb",
               "name": "channels",
               "referenced_axes": [],
               "elements": [
                 {
                   "type": "channel",
-                  "id": "01a233f0-3b31-7ab0-aef3-0adcf1f4149a",
+                  "id": "01a2382a-613b-7daf-a2af-ac3761a516a2",
                   "name": "seg_dapi"
                 }
               ]
@@ -165,13 +165,13 @@
           "type": "https://example.org/biochemical-metadata/biochemical_metadata",
           "channels": [
             {
-              "channel": "01a233f0-3b31-7ab0-aef3-0adcf1f4149a",
+              "channel": "01a2382a-613b-7daf-a2af-ac3761a516a2",
               "entities": [
                 {
                   "name": "nucleus",
                   "role": "observed_entity",
                   "external_ids": [
-                    "go:0005634"
+                    "GO:0005634"
                   ]
                 }
               ]

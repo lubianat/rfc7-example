@@ -21,18 +21,18 @@ STAGE = "https://example.org/developmental-stage/"  # ponytail: placeholder name
 # DEMO: linear 10.33 hpf (frame 0) -> 24 hpf (last frame); Kimmel et al. 1995 stage start times
 HPF0, HPF1 = 10.33, 24.0
 STAGES = [  # (start hpf, ZFS label, ZFS id)
-    (10.33, "segmentation:1-4 somites", "zfs:0000023"),
-    (11.66, "segmentation:5-9 somites", "zfs:0000024"),
-    (14.0, "segmentation:10-13 somites", "zfs:0000025"),
-    (16.0, "segmentation:14-19 somites", "zfs:0000026"),
-    (19.0, "segmentation:20-25 somites", "zfs:0000027"),
-    (22.0, "segmentation:26+ somites", "zfs:0000028"),
+    (10.33, "segmentation:1-4 somites", "ZFS:0000023"),
+    (11.66, "segmentation:5-9 somites", "ZFS:0000024"),
+    (14.0, "segmentation:10-13 somites", "ZFS:0000025"),
+    (16.0, "segmentation:14-19 somites", "ZFS:0000026"),
+    (19.0, "segmentation:20-25 somites", "ZFS:0000027"),
+    (22.0, "segmentation:26+ somites", "ZFS:0000028"),
 ]
 CHANNEL_BIO = {
     "entities": [
         {"name": "mCherry", "role": "signal", "external_ids": ["fpbase:ZERB6"]},
         {"name": "H2A.Z", "role": "target", "external_ids": ["uniprot:Q71PD7"]},  # h2az2a (h2afva)
-        {"name": "nucleus", "role": "observed_entity", "external_ids": ["go:0005634"]},
+        {"name": "nucleus", "role": "observed_entity", "external_ids": ["GO:0005634"]},
     ],
     "relationships": [
         {"subject": "mCherry", "relation": "labels", "object": "H2A.Z"},
@@ -63,9 +63,9 @@ def main() -> None:
         {"type": BIO + "biochemical_metadata",
          "channels": [{"channel": ch, **CHANNEL_BIO}]},
         {"type": STAGE + "developmental_stage",
-         "intervals": [{"interval": iv["id"], "stage": {"name": label, "external_ids": [zfs]}}
+         "intervals": [{"interval": iv["id"], "stage": zfs}
                        for iv, (_, label, zfs) in zip(intervals, STAGES)]},
-        {"type": SAMPLE + "sample", "organism": {"name": "Danio rerio", "external_ids": ["ncbitaxon:7955"]}},
+        {"type": SAMPLE + "sample", "organism": {"name": "Danio rerio", "external_ids": ["NCBITaxon:7955"]}},
     ])
     doc["coordinateSystems"][0]["coordinates"] = [
         {"type": "coordinates", "id": uuid7(), "name": "channels", "referenced_axes": ["c"],

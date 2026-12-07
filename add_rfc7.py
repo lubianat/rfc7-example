@@ -36,9 +36,9 @@ FLUORESCENCE = "https://example.org/acquisition/fluorescence/"  # ponytail: plac
 DEFAULT_RENDERING = "https://example.org/default-rendering/"  # ponytail: placeholder namespace
 BIO_CHANNELS = {
     "Dapi": {
-        "entities": [{"name": "DAPI", "role": "signal", "external_ids": ["chebi:51231"]},
-                     {"name": "DNA", "role": "target", "external_ids": ["chebi:16991"]},
-                     {"name": "nucleus", "role": "observed_entity", "external_ids": ["go:0005634"]}],
+        "entities": [{"name": "DAPI", "role": "signal", "external_ids": ["CHEBI:51231"]},
+                     {"name": "DNA", "role": "target", "external_ids": ["CHEBI:16991"]},
+                     {"name": "nucleus", "role": "observed_entity", "external_ids": ["GO:0005634"]}],
         "relationships": [{"subject": "DAPI", "relation": "binds", "object": "DNA"},
                           {"subject": "DNA", "relation": "located_in", "object": "nucleus"}],
     },
@@ -48,7 +48,7 @@ BIO_CHANNELS = {
         "entities": [{"name": "Alexa Fluor 555", "role": "signal"},
                      {"name": "Lamin B1", "role": "target",
                       "external_ids": ["uniprot:P14733"]},  # mouse LMNB1 (Mus musculus, IDR/paper)
-                     {"name": "nuclear lamina", "role": "observed_entity", "external_ids": ["go:0005652"]}],
+                     {"name": "nuclear lamina", "role": "observed_entity", "external_ids": ["GO:0005652"]}],
         "relationships": [{"subject": "Alexa Fluor 555", "relation": "labels", "object": "Lamin B1"},
                           {"subject": "Lamin B1", "relation": "located_in", "object": "nuclear lamina"}],
     },
@@ -63,9 +63,9 @@ FLUO = {
 # Segmentations (node name -> entities of their single channel): what each one segments
 SEG_BIO = {
     # original manual Nessys segmentation (IDR: segmented channel LaminB1)
-    "default_seg": [{"name": "nucleus", "role": "observed_entity", "external_ids": ["go:0005634"]}],
-    "seg_dapi": [{"name": "nucleus", "role": "observed_entity", "external_ids": ["go:0005634"]}],
-    "seg_laminb1": [{"name": "nuclear lamina", "role": "observed_entity", "external_ids": ["go:0005652"]}],
+    "default_seg": [{"name": "nucleus", "role": "observed_entity", "external_ids": ["GO:0005634"]}],
+    "seg_dapi": [{"name": "nucleus", "role": "observed_entity", "external_ids": ["GO:0005634"]}],
+    "seg_laminb1": [{"name": "nuclear lamina", "role": "observed_entity", "external_ids": ["GO:0005652"]}],
 }
 
 
@@ -134,7 +134,7 @@ def add_coordinates(group: Path, features: set) -> None:
             add_ext(ome, BIO)
             # organism is about the sample, not a channel: node-level trait
             ome["traits"].append({"type": SAMPLE + "sample",
-                                  "organism": {"name": "Mus musculus", "external_ids": ["ncbitaxon:10090"]}})
+                                  "organism": {"name": "Mus musculus", "external_ids": ["NCBITaxon:10090"]}})
             add_ext(ome, SAMPLE)
             ome["traits"].append({  # RFC-7 companion fluorescence acquisition extension
                 "type": FLUORESCENCE + "fluorescence",

@@ -30,13 +30,13 @@
           "coordinates": [
             {
               "type": "coordinates",
-              "id": "01a233f0-3b31-7fe9-944e-a3fcc544e96c",
+              "id": "01a2382a-613c-7a4f-ad22-76bd9ec8b217",
               "name": "channels",
               "referenced_axes": [],
               "elements": [
                 {
                   "type": "channel",
-                  "id": "01a233f0-3b31-77f8-9b68-bc72df9e50fb",
+                  "id": "01a2382a-613c-7558-97b7-fe2a06c91255",
                   "name": "seg_laminb1"
                 }
               ]
@@ -162,13 +162,13 @@
           "type": "https://example.org/biochemical-metadata/biochemical_metadata",
           "channels": [
             {
-              "channel": "01a233f0-3b31-77f8-9b68-bc72df9e50fb",
+              "channel": "01a2382a-613c-7558-97b7-fe2a06c91255",
               "entities": [
                 {
                   "name": "nuclear lamina",
                   "role": "observed_entity",
                   "external_ids": [
-                    "go:0005652"
+                    "GO:0005652"
                   ]
                 }
               ]

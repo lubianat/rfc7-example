@@ -27,37 +27,18 @@
                 "$ref": "#/$defs/Reference"
               },
               "stage": {
-                "$ref": "#/$defs/Term"
+                "type": "string",
+                "anyOf": [
+                  {
+                    "pattern": "^[A-Za-z0-9._]+:[^/].*$"
+                  },
+                  {
+                    "format": "uri",
+                    "pattern": "^[a-z][a-z0-9+.-]*://"
+                  }
+                ]
               }
             }
-          }
-        }
-      }
-    },
-    "Term": {
-      "type": "object",
-      "required": [
-        "name"
-      ],
-      "additionalProperties": false,
-      "properties": {
-        "name": {
-          "type": "string",
-          "minLength": 1
-        },
-        "external_ids": {
-          "type": "array",
-          "items": {
-            "type": "string",
-            "anyOf": [
-              {
-                "pattern": "^[A-Za-z0-9._]+:[^/].*$"
-              },
-              {
-                "format": "uri",
-                "pattern": "^[a-z][a-z0-9+.-]*://"
-              }
-            ]
           }
         }
       }

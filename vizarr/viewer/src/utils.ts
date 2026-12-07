@@ -544,7 +544,7 @@ function fromRfc8(ome: Rfc8): zarr.Attributes {
         ? {
             ...out,
             bio: {
-              entities: [{ name: st.name, role: "developmental_stage", external_ids: st.external_ids ?? [] }],
+              entities: [{ name: iv.name ?? st, role: "developmental_stage", external_ids: [st] }],
             },
           }
         : out;

@@ -84,7 +84,7 @@
           "coordinates": [
             {
               "type": "coordinates",
-              "id": "01a233f0-3ab0-76e2-94b6-46afc4b1d64d",
+              "id": "01a2382a-5edb-72fb-bf5d-caeb6338f83d",
               "name": "channels",
               "referenced_axes": [
                 "c"
@@ -92,19 +92,19 @@
               "elements": [
                 {
                   "type": "channel",
-                  "id": "01a233f0-3ab0-710a-9a0d-003776fddf59",
+                  "id": "01a2382a-5edb-723e-b6d2-8300c645b753",
                   "name": "LaminB1"
                 },
                 {
                   "type": "channel",
-                  "id": "01a233f0-3ab0-71bd-a0ef-2eacc3c785ab",
+                  "id": "01a2382a-5edb-7293-be4b-4823fd7c1596",
                   "name": "Dapi"
                 }
               ]
             },
             {
               "type": "coordinates",
-              "id": "01a233f0-3ab0-77d0-b71a-3efd4eefe107",
+              "id": "01a2382a-5edb-7340-a65b-409c2c5a17ea",
               "name": "z regions",
               "referenced_axes": [
                 "z"
@@ -112,7 +112,7 @@
               "intervals": [
                 {
                   "type": "interval",
-                  "id": "01a233f0-3ab0-7a42-a8bb-17d08c1f157f",
+                  "id": "01a2382a-5edb-7aad-b4ff-ca6396e6cfac",
                   "start": 100,
                   "stop": 151,
                   "name": "middle of the organoid"
@@ -193,7 +193,7 @@
           },
           "channels": [
             {
-              "channel": "01a233f0-3ab0-710a-9a0d-003776fddf59",
+              "channel": "01a2382a-5edb-723e-b6d2-8300c645b753",
               "active": true,
               "coefficient": 1.0,
               "color": "0000FF",
@@ -208,7 +208,7 @@
               }
             },
             {
-              "channel": "01a233f0-3ab0-71bd-a0ef-2eacc3c785ab",
+              "channel": "01a2382a-5edb-7293-be4b-4823fd7c1596",
               "active": true,
               "coefficient": 1.0,
               "color": "FFFF00",
@@ -228,7 +228,7 @@
           "type": "https://example.org/biochemical-metadata/biochemical_metadata",
           "channels": [
             {
-              "channel": "01a233f0-3ab0-710a-9a0d-003776fddf59",
+              "channel": "01a2382a-5edb-723e-b6d2-8300c645b753",
               "entities": [
                 {
                   "name": "Alexa Fluor 555",
@@ -245,7 +245,7 @@
                   "name": "nuclear lamina",
                   "role": "observed_entity",
                   "external_ids": [
-                    "go:0005652"
+                    "GO:0005652"
                   ]
                 }
               ],
@@ -263,27 +263,27 @@
               ]
             },
             {
-              "channel": "01a233f0-3ab0-71bd-a0ef-2eacc3c785ab",
+              "channel": "01a2382a-5edb-7293-be4b-4823fd7c1596",
               "entities": [
                 {
                   "name": "DAPI",
                   "role": "signal",
                   "external_ids": [
-                    "chebi:51231"
+                    "CHEBI:51231"
                   ]
                 },
                 {
                   "name": "DNA",
                   "role": "target",
                   "external_ids": [
-                    "chebi:16991"
+                    "CHEBI:16991"
                   ]
                 },
                 {
                   "name": "nucleus",
                   "role": "observed_entity",
                   "external_ids": [
-                    "go:0005634"
+                    "GO:0005634"
                   ]
                 }
               ],
@@ -307,7 +307,7 @@
           "organism": {
             "name": "Mus musculus",
             "external_ids": [
-              "ncbitaxon:10090"
+              "NCBITaxon:10090"
             ]
           }
         },
@@ -315,7 +315,7 @@
           "type": "https://example.org/acquisition/fluorescence/fluorescence",
           "channels": [
             {
-              "channel": "01a233f0-3ab0-710a-9a0d-003776fddf59",
+              "channel": "01a2382a-5edb-723e-b6d2-8300c645b753",
               "excitation": {
                 "center": 555,
                 "unit": "nanometer"
@@ -327,7 +327,7 @@
               "acquisition_mode": "LaserScanningConfocalMicroscopy"
             },
             {
-              "channel": "01a233f0-3ab0-71bd-a0ef-2eacc3c785ab",
+              "channel": "01a2382a-5edb-7293-be4b-4823fd7c1596",
               "excitation": {
                 "center": 358,
                 "unit": "nanometer"
