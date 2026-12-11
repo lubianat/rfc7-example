@@ -1,0 +1,141 @@
+{
+  "attributes": {
+    "ome": {
+      "version": "0.x",
+      "type": "multiscale",
+      "id": "01a26663-392e-78d0-bc7e-e717e7eefb47",
+      "name": "image",
+      "coordinateSystems": [
+        {
+          "type": "coordinate_system",
+          "id": "01a26663-392e-7b68-be08-33cbe954db37",
+          "name": "physical",
+          "axes": [
+            {
+              "name": "c",
+              "type": "channel"
+            },
+            {
+              "name": "z",
+              "type": "space",
+              "unit": "micrometer"
+            },
+            {
+              "name": "y",
+              "type": "space",
+              "unit": "micrometer"
+            },
+            {
+              "name": "x",
+              "type": "space",
+              "unit": "micrometer"
+            }
+          ],
+          "coordinates": [
+            {
+              "type": "coordinates",
+              "id": "01a266b0-a19e-734b-8025-7f811e082fca",
+              "name": "channels",
+              "referenced_axes": [
+                "c"
+              ],
+              "elements": [
+                {
+                  "type": "channel",
+                  "id": "01a266b0-a19e-7c0a-9e0e-af4d2d142a91",
+                  "name": "LaminB1"
+                },
+                {
+                  "type": "channel",
+                  "id": "01a266b0-a19e-732d-9cd4-a51a97d3ace1",
+                  "name": "Dapi"
+                }
+              ]
+            },
+            {
+              "type": "coordinates",
+              "id": "01a266b0-a19e-7964-ba27-20e71e579ee8",
+              "name": "z regions",
+              "referenced_axes": [
+                "z"
+              ],
+              "intervals": [
+                {
+                  "type": "interval",
+                  "id": "01a266b0-a19e-70c1-82ea-5f8b63b18047",
+                  "start": 100,
+                  "stop": 151,
+                  "name": "middle of the organoid"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "coordinateTransformations": [
+        {
+          "type": "scale",
+          "scale": [
+            1.0,
+            0.5002025531914894,
+            0.3603981534640209,
+            0.3603981534640209
+          ],
+          "input": "01a26663-392e-78d0-bc7e-e717e7eefb47",
+          "output": "01a26663-392e-7b68-be08-33cbe954db37"
+        }
+      ],
+      "data": [
+        {
+          "type": "array",
+          "path": {
+            "type": "zarr",
+            "format": "relative",
+            "href": "./0"
+          }
+        },
+        {
+          "type": "array",
+          "path": {
+            "type": "zarr",
+            "format": "relative",
+            "href": "./1"
+          },
+          "downsamplingTransformations": [
+            {
+              "type": "scale",
+              "scale": [
+                1.0,
+                1.0,
+                2.0,
+                2.0
+              ]
+            }
+          ]
+        },
+        {
+          "type": "array",
+          "path": {
+            "type": "zarr",
+            "format": "relative",
+            "href": "./2"
+          },
+          "downsamplingTransformations": [
+            {
+              "type": "scale",
+              "scale": [
+                1.0,
+                1.0,
+                4.0,
+                4.0
+              ]
+            }
+          ]
+        }
+      ],
+      "traits": []
+    }
+  },
+  "zarr_format": 3,
+  "node_type": "group"
+}

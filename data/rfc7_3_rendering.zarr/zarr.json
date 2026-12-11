@@ -1,0 +1,282 @@
+{
+  "attributes": {
+    "ome": {
+      "version": "0.x",
+      "extensionManifest": [
+        {
+          "id": "https://example.org/default-rendering/",
+          "version": "0.1",
+          "name": "default-rendering",
+          "mustUnderstand": false,
+          "schemas": [
+            {
+              "type": "jsonschema",
+              "url": "https://example.org/default-rendering/schema.json"
+            }
+          ]
+        }
+      ],
+      "type": "multiscale",
+      "id": "01a26663-392e-78d0-bc7e-e717e7eefb47",
+      "name": "image",
+      "coordinateSystems": [
+        {
+          "type": "coordinate_system",
+          "id": "01a26663-392e-7b68-be08-33cbe954db37",
+          "name": "physical",
+          "axes": [
+            {
+              "name": "c",
+              "type": "channel"
+            },
+            {
+              "name": "z",
+              "type": "space",
+              "unit": "micrometer"
+            },
+            {
+              "name": "y",
+              "type": "space",
+              "unit": "micrometer"
+            },
+            {
+              "name": "x",
+              "type": "space",
+              "unit": "micrometer"
+            }
+          ],
+          "coordinates": [
+            {
+              "type": "coordinates",
+              "id": "01a266b0-a319-76cd-be55-13f774544aa9",
+              "name": "channels",
+              "referenced_axes": [
+                "c"
+              ],
+              "elements": [
+                {
+                  "type": "channel",
+                  "id": "01a266b0-a319-76fb-8635-d5ee3d759131",
+                  "name": "LaminB1"
+                },
+                {
+                  "type": "channel",
+                  "id": "01a266b0-a319-7bea-a02c-c97ca3e9d140",
+                  "name": "Dapi"
+                }
+              ]
+            },
+            {
+              "type": "coordinates",
+              "id": "01a266b0-a319-7b6a-86a9-7d2094c192ec",
+              "name": "z regions",
+              "referenced_axes": [
+                "z"
+              ],
+              "intervals": [
+                {
+                  "type": "interval",
+                  "id": "01a266b0-a319-7160-8fde-5c4fa35580b6",
+                  "start": 100,
+                  "stop": 151,
+                  "name": "middle of the organoid"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "coordinateTransformations": [
+        {
+          "type": "scale",
+          "scale": [
+            1.0,
+            0.5002025531914894,
+            0.3603981534640209,
+            0.3603981534640209
+          ],
+          "input": "01a26663-392e-78d0-bc7e-e717e7eefb47",
+          "output": "01a26663-392e-7b68-be08-33cbe954db37"
+        }
+      ],
+      "data": [
+        {
+          "type": "array",
+          "path": {
+            "type": "zarr",
+            "format": "relative",
+            "href": "./0"
+          }
+        },
+        {
+          "type": "array",
+          "path": {
+            "type": "zarr",
+            "format": "relative",
+            "href": "./1"
+          },
+          "downsamplingTransformations": [
+            {
+              "type": "scale",
+              "scale": [
+                1.0,
+                1.0,
+                2.0,
+                2.0
+              ]
+            }
+          ]
+        },
+        {
+          "type": "array",
+          "path": {
+            "type": "zarr",
+            "format": "relative",
+            "href": "./2"
+          },
+          "downsamplingTransformations": [
+            {
+              "type": "scale",
+              "scale": [
+                1.0,
+                1.0,
+                4.0,
+                4.0
+              ]
+            }
+          ]
+        }
+      ],
+      "traits": [
+        {
+          "type": "https://example.org/default-rendering/default_rendering",
+          "rdefs": {
+            "defaultT": 0,
+            "defaultZ": 118,
+            "model": "color"
+          },
+          "channels": [
+            {
+              "channel": "01a266b0-a319-76fb-8635-d5ee3d759131",
+              "active": true,
+              "coefficient": 1.0,
+              "color": "0000FF",
+              "family": "linear",
+              "inverted": false,
+              "label": "LaminB1",
+              "window": {
+                "end": 1500.0,
+                "max": 65535.0,
+                "min": 0.0,
+                "start": 0.0
+              }
+            },
+            {
+              "channel": "01a266b0-a319-7bea-a02c-c97ca3e9d140",
+              "active": true,
+              "coefficient": 1.0,
+              "color": "FFFF00",
+              "family": "linear",
+              "inverted": false,
+              "label": "Dapi",
+              "window": {
+                "end": 1500.0,
+                "max": 65535.0,
+                "min": 0.0,
+                "start": 0.0
+              }
+            }
+          ]
+        },
+        {
+          "type": "biochemical_metadata",
+          "channel_info": [
+            {
+              "channel": "01a266b0-a319-76fb-8635-d5ee3d759131",
+              "signal_type": "fluorescence",
+              "labeling": [
+                "antibody"
+              ],
+              "entities": [
+                {
+                  "name": "anti-Lamin B1, Alexa Fluor 555",
+                  "role": "signal"
+                },
+                {
+                  "name": "Lamin B1",
+                  "role": "target",
+                  "external_ids": [
+                    "uniprot:P14733"
+                  ]
+                },
+                {
+                  "name": "nuclear lamina",
+                  "role": "observed-entity",
+                  "external_ids": [
+                    "GO:0005652"
+                  ]
+                }
+              ],
+              "relationships": [
+                {
+                  "subject": "anti-Lamin B1, Alexa Fluor 555",
+                  "relation": "binds",
+                  "object": "Lamin B1"
+                },
+                {
+                  "subject": "Lamin B1",
+                  "relation": "located-in",
+                  "object": "nuclear lamina"
+                }
+              ]
+            },
+            {
+              "channel": "01a266b0-a319-7bea-a02c-c97ca3e9d140",
+              "signal_type": "fluorescence",
+              "labeling": [
+                "dye"
+              ],
+              "entities": [
+                {
+                  "name": "DAPI",
+                  "role": "signal",
+                  "external_ids": [
+                    "CHEBI:51231"
+                  ]
+                },
+                {
+                  "name": "DNA",
+                  "role": "target",
+                  "external_ids": [
+                    "CHEBI:16991"
+                  ]
+                },
+                {
+                  "name": "nucleus",
+                  "role": "observed-entity",
+                  "external_ids": [
+                    "GO:0005634"
+                  ]
+                }
+              ],
+              "relationships": [
+                {
+                  "subject": "DAPI",
+                  "relation": "binds",
+                  "object": "DNA"
+                },
+                {
+                  "subject": "DNA",
+                  "relation": "located-in",
+                  "object": "nucleus"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "zarr_format": 3,
+  "node_type": "group"
+}

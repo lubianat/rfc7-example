@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>RFC-7 worked examples</title>
+<style>body{font-family:system-ui,sans-serif;max-width:60rem;margin:2rem auto;padding:0 1rem}
+td{padding:.3rem .8rem;border-bottom:1px solid #ddd}
+.warn{background:#fff3cd;border:3px solid #d9534f;border-radius:8px;padding:1rem 1.2rem;font-size:1.15rem;margin:1rem 0 1.5rem}small{color:#555}</style></head>
+<body><h1>RFC-7 (Channel-Level Metadata) worked examples</h1>
+<div class="warn"><strong>⚠️ UNSTABLE: the underlying model may change at any time.</strong>
+Everything here (the RFC-8 base, the RFC-7 layout, the trait schemas, the vocabulary and the example files)
+follows drafts under active discussion. Field names, structure and allowed values can change without notice,
+and files written today may stop validating or displaying tomorrow. Do not use this format for real data
+or build tools against it.</div>
+<p>Draft OME-Zarr metadata on an RFC-8 v2 base, not a released spec. View opens the RFC-7 vizarr,
+validate opens the RFC-7 ome-ngff-validator. Code and details: <a href="https://github.com/lubianat/rfc7-example">https://github.com/lubianat/rfc7-example</a>.</p>
+<table><tr><td>RFC-8 base</td><td><a data-v="rfc8_image">view</a> · <a data-c="rfc8_image">validate</a> · <a href="data/rfc8_image.zarr/zarr.json">zarr.json</a></td><td>the image as an RFC-8 multiscale, no RFC-7</td></tr>
+<tr><td>RFC-7 coordinates</td><td><a data-v="rfc7_1_coordinates">view</a> · <a data-c="rfc7_1_coordinates">validate</a> · <a href="data/rfc7_1_coordinates.zarr/zarr.json">zarr.json</a></td><td>channel elements and a z interval, no traits</td></tr>
+<tr><td>RFC-7 + bio</td><td><a data-v="rfc7_2_bio">view</a> · <a data-c="rfc7_2_bio">validate</a> · <a href="data/rfc7_2_bio.zarr/zarr.json">zarr.json</a></td><td>channel names from the channel elements; id and biochemical metadata in the popover</td></tr>
+<tr><td>RFC-7 + rendering</td><td><a data-v="rfc7_3_rendering">view</a> · <a data-c="rfc7_3_rendering">validate</a> · <a href="data/rfc7_3_rendering.zarr/zarr.json">zarr.json</a></td><td>+ default_rendering (colors and windows)</td></tr>
+<tr><td>Candida</td><td><a data-v="rfc7_candida">view</a> · <a data-c="rfc7_candida">validate</a> · <a href="data/rfc7_candida.zarr/zarr.json">zarr.json</a></td><td>real 3D data, two channels with biochemical metadata from the paper</td></tr>
+<tr><td>Zebrahub</td><td><a data-v="rfc7_zebrahub">view</a> · <a data-c="rfc7_zebrahub">validate</a> · <a href="data/rfc7_zebrahub.zarr/zarr.json">zarr.json</a></td><td>implicit channel (no c axis), somite-stage time intervals as T slider marks</td></tr>
+<tr><td>DCA organoid</td><td><a data-v="rfc7_dca">view</a> · <a data-c="rfc7_dca">validate</a> · <a href="data/rfc7_dca.zarr/zarr.json">zarr.json</a></td><td>metadata converted from DCA; statistics and timestamps are in the metadata (validator)</td></tr>
+<tr><td>Color, unknown</td><td><a data-v="rfc7_cmu1_unknown">view</a> · <a data-c="rfc7_cmu1_unknown">validate</a> · <a href="data/rfc7_cmu1_unknown.zarr/zarr.json">zarr.json</a></td><td>H&amp;E as stored by the scanner, ICC profile dropped</td></tr>
+<tr><td>Color, sRGB</td><td><a data-v="rfc7_cmu1_srgb">view</a> · <a data-c="rfc7_cmu1_srgb">validate</a> · <a href="data/rfc7_cmu1_srgb.zarr/zarr.json">zarr.json</a></td><td>the same crop converted to sRGB through the slide&#x27;s ICC profile</td></tr>
+</table>
+<p><small>Data: IDR 6001240 (idr0062, CC BY 4.0); Zebrahub ZSNS001, Lange et al., Cell 2024 (CC BY 4.0);
+S-BIAD1286, Reza et al., J Cell Sci 2024 (CC BY 4.0); LS1 organoid, de Medeiros et al., Nat Commun 2022
+(CC BY 4.0); CMU-1.svs, OpenSlide test data (CC0). Some metadata values are demo placeholders, see the README.</small></p>
+<script>  // absolute ?source= so the page works wherever it is served
+for (const a of document.querySelectorAll("a[data-v], a[data-c]")) {
+  const n = a.dataset.v || a.dataset.c;
+  a.href = (a.dataset.v ? "viewer/" : "validator/") + "?source=" + new URL(`data/${n}.zarr`, location.href);
+}
+</script></body></html>

@@ -1,0 +1,321 @@
+{
+  "attributes": {
+    "ome": {
+      "version": "0.x",
+      "type": "multiscale",
+      "id": "01a266b1-1661-7c9d-a9e6-89ba997b9699",
+      "name": "ZSNS001 Z max-intensity projection (low-res)",
+      "coordinateSystems": [
+        {
+          "type": "coordinate_system",
+          "id": "01a266b1-1661-73c3-99d0-1d6e0a726f8c",
+          "name": "physical",
+          "axes": [
+            {
+              "name": "t",
+              "type": "time"
+            },
+            {
+              "name": "y",
+              "type": "space",
+              "unit": "micrometer"
+            },
+            {
+              "name": "x",
+              "type": "space",
+              "unit": "micrometer"
+            }
+          ],
+          "coordinates": [
+            {
+              "type": "coordinates",
+              "id": "01a266b1-1661-7d3d-9366-5c472183e888",
+              "name": "channel",
+              "referenced_axes": [],
+              "elements": [
+                {
+                  "type": "channel",
+                  "id": "01a266b1-1661-771a-b70c-6c19222b3102",
+                  "name": "H2A.Z-mCherry"
+                }
+              ]
+            },
+            {
+              "type": "coordinates",
+              "id": "01a266b1-1661-78c9-bd67-67d81a8fda8a",
+              "name": "somite stages",
+              "referenced_axes": [
+                "t"
+              ],
+              "intervals": [
+                {
+                  "type": "interval",
+                  "id": "01a266b1-1661-79e1-911c-347a6d342b85",
+                  "name": "segmentation:1-4 somites",
+                  "start": 0,
+                  "stop": 77
+                },
+                {
+                  "type": "interval",
+                  "id": "01a266b1-1661-735d-9dbc-5b23a449a338",
+                  "name": "segmentation:5-9 somites",
+                  "start": 77,
+                  "stop": 212
+                },
+                {
+                  "type": "interval",
+                  "id": "01a266b1-1661-79d4-89b6-17023178f22a",
+                  "name": "segmentation:10-13 somites",
+                  "start": 212,
+                  "stop": 328
+                },
+                {
+                  "type": "interval",
+                  "id": "01a266b1-1661-7254-8470-c438473129f5",
+                  "name": "segmentation:14-19 somites",
+                  "start": 328,
+                  "stop": 501
+                },
+                {
+                  "type": "interval",
+                  "id": "01a266b1-1661-71af-bcd1-592f0426663c",
+                  "name": "segmentation:20-25 somites",
+                  "start": 501,
+                  "stop": 674
+                },
+                {
+                  "type": "interval",
+                  "id": "01a266b1-1661-7bba-a264-0d5de0010b35",
+                  "name": "segmentation:26+ somites",
+                  "start": 674,
+                  "stop": 791
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "coordinateTransformations": [
+        {
+          "type": "scale",
+          "scale": [
+            1.0,
+            3.512,
+            3.512
+          ],
+          "input": "01a266b1-1661-7c9d-a9e6-89ba997b9699",
+          "output": "01a266b1-1661-73c3-99d0-1d6e0a726f8c"
+        }
+      ],
+      "data": [
+        {
+          "type": "array",
+          "path": {
+            "type": "zarr",
+            "format": "relative",
+            "href": "./0"
+          }
+        },
+        {
+          "type": "array",
+          "path": {
+            "type": "zarr",
+            "format": "relative",
+            "href": "./1"
+          },
+          "downsamplingTransformations": [
+            {
+              "type": "scale",
+              "scale": [
+                1.0,
+                2.0,
+                2.0
+              ]
+            }
+          ]
+        },
+        {
+          "type": "array",
+          "path": {
+            "type": "zarr",
+            "format": "relative",
+            "href": "./2"
+          },
+          "downsamplingTransformations": [
+            {
+              "type": "scale",
+              "scale": [
+                1.0,
+                4.0,
+                4.0
+              ]
+            }
+          ]
+        },
+        {
+          "type": "array",
+          "path": {
+            "type": "zarr",
+            "format": "relative",
+            "href": "./3"
+          },
+          "downsamplingTransformations": [
+            {
+              "type": "scale",
+              "scale": [
+                1.0,
+                8.0,
+                8.0
+              ]
+            }
+          ]
+        },
+        {
+          "type": "array",
+          "path": {
+            "type": "zarr",
+            "format": "relative",
+            "href": "./4"
+          },
+          "downsamplingTransformations": [
+            {
+              "type": "scale",
+              "scale": [
+                1.0,
+                16.0,
+                16.0
+              ]
+            }
+          ]
+        }
+      ],
+      "traits": [
+        {
+          "type": "https://example.org/default-rendering/default_rendering",
+          "rdefs": {},
+          "channels": [
+            {
+              "channel": "01a266b1-1661-771a-b70c-6c19222b3102",
+              "active": true,
+              "coefficient": 1,
+              "color": "FF0000",
+              "family": "linear",
+              "inverted": false,
+              "label": "fused",
+              "window": {
+                "min": 0,
+                "max": 375,
+                "start": 0,
+                "end": 75
+              }
+            }
+          ]
+        },
+        {
+          "type": "biochemical_metadata",
+          "channel_info": [
+            {
+              "channel": "01a266b1-1661-771a-b70c-6c19222b3102",
+              "signal_type": "fluorescence",
+              "labeling": [
+                "genetically-encoded"
+              ],
+              "entities": [
+                {
+                  "name": "mCherry",
+                  "role": "signal",
+                  "external_ids": [
+                    "fpbase:ZERB6"
+                  ]
+                },
+                {
+                  "name": "H2A.Z",
+                  "role": "target",
+                  "external_ids": [
+                    "uniprot:Q71PD7"
+                  ]
+                },
+                {
+                  "name": "nucleus",
+                  "role": "observed-entity",
+                  "external_ids": [
+                    "GO:0005634"
+                  ]
+                }
+              ],
+              "relationships": [
+                {
+                  "subject": "mCherry",
+                  "relation": "fused-to",
+                  "object": "H2A.Z"
+                },
+                {
+                  "subject": "H2A.Z",
+                  "relation": "located-in",
+                  "object": "nucleus"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "https://example.org/developmental-stage/developmental_stage",
+          "intervals": [
+            {
+              "interval": "01a266b1-1661-79e1-911c-347a6d342b85",
+              "stage": "ZFS:0000023"
+            },
+            {
+              "interval": "01a266b1-1661-735d-9dbc-5b23a449a338",
+              "stage": "ZFS:0000024"
+            },
+            {
+              "interval": "01a266b1-1661-79d4-89b6-17023178f22a",
+              "stage": "ZFS:0000025"
+            },
+            {
+              "interval": "01a266b1-1661-7254-8470-c438473129f5",
+              "stage": "ZFS:0000026"
+            },
+            {
+              "interval": "01a266b1-1661-71af-bcd1-592f0426663c",
+              "stage": "ZFS:0000027"
+            },
+            {
+              "interval": "01a266b1-1661-7bba-a264-0d5de0010b35",
+              "stage": "ZFS:0000028"
+            }
+          ]
+        }
+      ],
+      "extensionManifest": [
+        {
+          "id": "https://example.org/default-rendering/",
+          "version": "0.1",
+          "name": "default-rendering",
+          "mustUnderstand": false,
+          "schemas": [
+            {
+              "type": "jsonschema",
+              "url": "https://example.org/default-rendering/schema.json"
+            }
+          ]
+        },
+        {
+          "id": "https://example.org/developmental-stage/",
+          "version": "0.1",
+          "name": "developmental-stage",
+          "mustUnderstand": false,
+          "schemas": [
+            {
+              "type": "jsonschema",
+              "url": "https://example.org/developmental-stage/schema.json"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "zarr_format": 3,
+  "node_type": "group"
+}

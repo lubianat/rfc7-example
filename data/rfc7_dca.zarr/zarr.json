@@ -1,0 +1,455 @@
+{
+  "attributes": {
+    "ome": {
+      "version": "0.x",
+      "type": "multiscale",
+      "id": "01a266b0-aeac-7123-93d8-f995f4a8bbc4",
+      "name": "LS1 organoid, deconvolved, z max-projection",
+      "coordinateSystems": [
+        {
+          "type": "coordinate_system",
+          "id": "01a266b0-aeac-7c94-95f4-235816e09313",
+          "name": "physical",
+          "axes": [
+            {
+              "name": "t",
+              "type": "time"
+            },
+            {
+              "name": "c",
+              "type": "channel"
+            },
+            {
+              "name": "z",
+              "type": "space",
+              "unit": "micrometer"
+            },
+            {
+              "name": "y",
+              "type": "space",
+              "unit": "micrometer"
+            },
+            {
+              "name": "x",
+              "type": "space",
+              "unit": "micrometer"
+            }
+          ],
+          "coordinates": [
+            {
+              "type": "coordinates",
+              "id": "01a266b0-ade0-72ca-97c5-b6d01783152b",
+              "name": "channels",
+              "referenced_axes": [
+                "c"
+              ],
+              "elements": [
+                {
+                  "type": "channel",
+                  "id": "01a266b0-ade0-7030-ab4a-64052afbc699",
+                  "name": "mem9"
+                },
+                {
+                  "type": "channel",
+                  "id": "01a266b0-ade0-77cb-9549-746b4b0aa8fe",
+                  "name": "H2B"
+                }
+              ]
+            },
+            {
+              "type": "coordinates",
+              "id": "01a266b0-ade0-7087-a046-085e6ac61db3",
+              "name": "timepoints",
+              "referenced_axes": [
+                "t"
+              ],
+              "elements": [
+                {
+                  "type": "element",
+                  "id": "01a266b0-ade0-73b4-859e-bcc316c953ab",
+                  "name": "t0"
+                },
+                {
+                  "type": "element",
+                  "id": "01a266b0-ade0-759c-922c-3ea2a8890a58",
+                  "name": "t1"
+                },
+                {
+                  "type": "element",
+                  "id": "01a266b0-ade0-752c-a786-9552a85543c7",
+                  "name": "t2"
+                },
+                {
+                  "type": "element",
+                  "id": "01a266b0-ade0-7f2c-a691-1466f0d3bcfc",
+                  "name": "t3"
+                },
+                {
+                  "type": "element",
+                  "id": "01a266b0-ade0-7346-a566-6026d2a4094c",
+                  "name": "t4"
+                }
+              ]
+            },
+            {
+              "type": "coordinates",
+              "id": "01a266b0-ade0-7303-bb08-8ed210b72b84",
+              "name": "channel x timepoint",
+              "referenced_axes": [
+                "c",
+                "t"
+              ]
+            }
+          ]
+        }
+      ],
+      "coordinateTransformations": [
+        {
+          "type": "scale",
+          "scale": [
+            1.0,
+            1.0,
+            2.0,
+            0.26,
+            0.26
+          ],
+          "input": "01a266b0-aeac-7123-93d8-f995f4a8bbc4",
+          "output": "01a266b0-aeac-7c94-95f4-235816e09313"
+        }
+      ],
+      "data": [
+        {
+          "type": "array",
+          "path": {
+            "type": "zarr",
+            "format": "relative",
+            "href": "./0"
+          }
+        },
+        {
+          "type": "array",
+          "path": {
+            "type": "zarr",
+            "format": "relative",
+            "href": "./1"
+          },
+          "downsamplingTransformations": [
+            {
+              "type": "scale",
+              "scale": [
+                1.0,
+                1.0,
+                1.0,
+                2.0051546391752577,
+                2.0
+              ]
+            }
+          ]
+        },
+        {
+          "type": "array",
+          "path": {
+            "type": "zarr",
+            "format": "relative",
+            "href": "./2"
+          },
+          "downsamplingTransformations": [
+            {
+              "type": "scale",
+              "scale": [
+                1.0,
+                1.0,
+                1.0,
+                4.052083333333333,
+                4.0131578947368425
+              ]
+            }
+          ]
+        },
+        {
+          "type": "array",
+          "path": {
+            "type": "zarr",
+            "format": "relative",
+            "href": "./3"
+          },
+          "downsamplingTransformations": [
+            {
+              "type": "scale",
+              "scale": [
+                1.0,
+                1.0,
+                1.0,
+                8.276595744680849,
+                8.026315789473685
+              ]
+            }
+          ]
+        },
+        {
+          "type": "array",
+          "path": {
+            "type": "zarr",
+            "format": "relative",
+            "href": "./4"
+          },
+          "downsamplingTransformations": [
+            {
+              "type": "scale",
+              "scale": [
+                1.0,
+                1.0,
+                1.0,
+                16.913043478260867,
+                16.05263157894737
+              ]
+            }
+          ]
+        }
+      ],
+      "traits": [
+        {
+          "type": "https://example.org/default-rendering/default_rendering",
+          "rdefs": {},
+          "channels": [
+            {
+              "channel": "01a266b0-ade0-7030-ab4a-64052afbc699",
+              "color": "FF00FF",
+              "window": {
+                "max": 65535.0,
+                "min": 0.0,
+                "start": 0.0,
+                "end": 27000.0
+              },
+              "label": "mem9",
+              "wavelength_id": "mem9",
+              "active": true
+            },
+            {
+              "channel": "01a266b0-ade0-77cb-9549-746b4b0aa8fe",
+              "color": "00FF00",
+              "window": {
+                "max": 65535.0,
+                "min": 0.0,
+                "start": 0.0,
+                "end": 8000.0
+              },
+              "label": "H2B",
+              "wavelength_id": "H2B",
+              "active": true
+            }
+          ]
+        },
+        {
+          "type": "biochemical_metadata",
+          "channel_info": [
+            {
+              "channel": "01a266b0-ade0-7030-ab4a-64052afbc699",
+              "entities": [
+                {
+                  "name": "mem9-GFP (AcGFP1-Mem-9)",
+                  "role": "signal"
+                },
+                {
+                  "name": "plasma membrane",
+                  "role": "observed-entity",
+                  "external_ids": [
+                    "GO:0005886"
+                  ]
+                }
+              ],
+              "signal_type": "fluorescence",
+              "labeling": [
+                "genetically-encoded"
+              ],
+              "description": "Channel 0 \u2014 plasma membrane marker. mem9-GFP (AcGFP1-Mem-9) acylated membrane-targeting peptide labels the plasma membrane of all cells in mouse intestinal organoids during live light-sheet imaging."
+            },
+            {
+              "channel": "01a266b0-ade0-77cb-9549-746b4b0aa8fe",
+              "entities": [
+                {
+                  "name": "H2B-mCherry",
+                  "role": "signal"
+                },
+                {
+                  "name": "nucleus",
+                  "role": "observed-entity",
+                  "external_ids": [
+                    "GO:0005634"
+                  ]
+                }
+              ],
+              "signal_type": "fluorescence",
+              "labeling": [
+                "genetically-encoded"
+              ],
+              "description": "Channel 1 \u2014 nuclear marker. H2B-mCherry (Histone H2B) labels nuclei of all cells in mouse intestinal organoids and is used for single-cell tracking and lineage tree reconstruction during live light-sheet imaging."
+            }
+          ]
+        },
+        {
+          "type": "https://example.org/stats/normalization",
+          "name": "whole time-lapse, per channel",
+          "coordinates": "01a266b0-ade0-72ca-97c5-b6d01783152b",
+          "values": {
+            "mean": [
+              575.926023142275,
+              6178.562932379964
+            ],
+            "std": [
+              1362.255704603729,
+              15041.732474304708
+            ],
+            "median": [
+              20.0,
+              153.0
+            ],
+            "iqr": [
+              60.0,
+              364.0
+            ],
+            "p5": [
+              0.0,
+              0.0
+            ],
+            "p95": [
+              3774.0,
+              44062.0
+            ],
+            "p95_p5": [
+              3774.0,
+              44062.0
+            ],
+            "p1": [
+              0.0,
+              0.0
+            ],
+            "p99": [
+              6149.760000000009,
+              65535.0
+            ],
+            "p99_p1": [
+              6149.760000000009,
+              65535.0
+            ]
+          }
+        },
+        {
+          "type": "https://example.org/stats/normalization",
+          "name": "per channel and timepoint",
+          "coordinates": {
+            "type": "coordinates",
+            "ref": "01a266b0-ade0-7303-bb08-8ed210b72b84"
+          },
+          "values": {
+            "mean": {
+              "type": "zarr",
+              "format": "relative",
+              "href": "./stats/mean"
+            },
+            "std": {
+              "type": "zarr",
+              "format": "relative",
+              "href": "./stats/std"
+            },
+            "median": {
+              "type": "zarr",
+              "format": "relative",
+              "href": "./stats/median"
+            },
+            "iqr": {
+              "type": "zarr",
+              "format": "relative",
+              "href": "./stats/iqr"
+            },
+            "p5": {
+              "type": "zarr",
+              "format": "relative",
+              "href": "./stats/p5"
+            },
+            "p95": {
+              "type": "zarr",
+              "format": "relative",
+              "href": "./stats/p95"
+            },
+            "p95_p5": {
+              "type": "zarr",
+              "format": "relative",
+              "href": "./stats/p95_p5"
+            },
+            "p1": {
+              "type": "zarr",
+              "format": "relative",
+              "href": "./stats/p1"
+            },
+            "p99": {
+              "type": "zarr",
+              "format": "relative",
+              "href": "./stats/p99"
+            },
+            "p99_p1": {
+              "type": "zarr",
+              "format": "relative",
+              "href": "./stats/p99_p1"
+            }
+          }
+        },
+        {
+          "type": "https://example.org/time/timestamps",
+          "coordinates": "01a266b0-ade0-7087-a046-085e6ac61db3",
+          "unit": "second",
+          "epoch": "1970-01-01T00:00:00Z",
+          "values": {
+            "time": [
+              1477627200.0,
+              1477627800.0,
+              1477628400.0,
+              1477629000.0,
+              1477629600.0
+            ]
+          }
+        }
+      ],
+      "extensionManifest": [
+        {
+          "id": "https://example.org/default-rendering/",
+          "version": "0.1",
+          "name": "default-rendering",
+          "mustUnderstand": false,
+          "schemas": [
+            {
+              "type": "jsonschema",
+              "url": "https://example.org/default-rendering/schema.json"
+            }
+          ]
+        },
+        {
+          "id": "https://example.org/stats/",
+          "version": "0.1",
+          "name": "stats",
+          "mustUnderstand": false,
+          "schemas": [
+            {
+              "type": "jsonschema",
+              "url": "https://example.org/stats/schema.json"
+            }
+          ]
+        },
+        {
+          "id": "https://example.org/time/",
+          "version": "0.1",
+          "name": "time",
+          "mustUnderstand": false,
+          "schemas": [
+            {
+              "type": "jsonschema",
+              "url": "https://example.org/time/schema.json"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "zarr_format": 3,
+  "node_type": "group"
+}
