@@ -3,12 +3,12 @@
     "ome": {
       "version": "0.x",
       "type": "multiscale",
-      "id": "01a26663-392e-78d0-bc7e-e717e7eefb47",
+      "id": "01a27ebe-41de-7be2-811b-559e97669ad7",
       "name": "image",
       "coordinateSystems": [
         {
           "type": "coordinate_system",
-          "id": "01a26663-392e-7b68-be08-33cbe954db37",
+          "id": "01a27ebe-41de-7bf0-98e3-ac1a1e65a4d1",
           "name": "physical",
           "axes": [
             {
@@ -34,7 +34,7 @@
           "coordinates": [
             {
               "type": "coordinates",
-              "id": "01a266b0-a279-7572-850e-2b4cbe0c1de8",
+              "id": "01a27ebe-4531-7e84-ac4f-afedb05d95e6",
               "name": "channels",
               "referenced_axes": [
                 "c"
@@ -42,19 +42,19 @@
               "elements": [
                 {
                   "type": "channel",
-                  "id": "01a266b0-a279-7ccd-a5c9-2ada6499d3f9",
+                  "id": "01a27ebe-4531-7d7d-8fca-a19f98344dc8",
                   "name": "LaminB1"
                 },
                 {
                   "type": "channel",
-                  "id": "01a266b0-a279-7f1f-ae90-98ecdd74897f",
+                  "id": "01a27ebe-4531-7391-b641-0ae877ee8ebd",
                   "name": "Dapi"
                 }
               ]
             },
             {
               "type": "coordinates",
-              "id": "01a266b0-a279-7426-805b-5437adb4bcbb",
+              "id": "01a27ebe-4531-7d0e-b513-5009d463da74",
               "name": "z regions",
               "referenced_axes": [
                 "z"
@@ -62,7 +62,7 @@
               "intervals": [
                 {
                   "type": "interval",
-                  "id": "01a266b0-a279-7523-a68a-e312a5f9b526",
+                  "id": "01a27ebe-4531-716a-bbc5-bbafff17c140",
                   "start": 100,
                   "stop": 151,
                   "name": "middle of the organoid"
@@ -81,8 +81,8 @@
             0.3603981534640209,
             0.3603981534640209
           ],
-          "input": "01a26663-392e-78d0-bc7e-e717e7eefb47",
-          "output": "01a26663-392e-7b68-be08-33cbe954db37"
+          "input": "01a27ebe-41de-7be2-811b-559e97669ad7",
+          "output": "01a27ebe-41de-7bf0-98e3-ac1a1e65a4d1"
         }
       ],
       "data": [
@@ -138,7 +138,7 @@
           "type": "biochemical_metadata",
           "channel_info": [
             {
-              "channel": "01a266b0-a279-7ccd-a5c9-2ada6499d3f9",
+              "channel": "01a27ebe-4531-7d7d-8fca-a19f98344dc8",
               "signal_type": "fluorescence",
               "labeling": [
                 "antibody"
@@ -177,7 +177,7 @@
               ]
             },
             {
-              "channel": "01a266b0-a279-7f1f-ae90-98ecdd74897f",
+              "channel": "01a27ebe-4531-7391-b641-0ae877ee8ebd",
               "signal_type": "fluorescence",
               "labeling": [
                 "dye"

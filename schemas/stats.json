@@ -1,9 +1,11 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://example.org/stats/schema.json",
+  "$id": "https://raw.githubusercontent.com/lubianat/rfc7-example/main/schemas/stats.json",
+  "title": "stats",
+  "description": "Mock extension for demonstration, not part of RFC-7: summary statistics per element of an RFC-7 Coordinates object.",
   "$defs": {
     "normalization": {
-      "description": "Placeholder: summary statistics per element of a referenced RFC-7 Coordinates object, inline (element order) or as Zarr arrays shaped like its referenced_axes.",
+      "description": "summary statistics per element of a referenced RFC-7 Coordinates object, inline (element order) or as Zarr arrays shaped like its referenced_axes.",
       "type": "object",
       "required": [
         "type",
@@ -13,7 +15,7 @@
       "additionalProperties": false,
       "properties": {
         "type": {
-          "type": "string"
+          "const": "https://example.org/stats/normalization"
         },
         "name": {
           "type": "string"

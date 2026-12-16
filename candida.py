@@ -1,6 +1,6 @@
 """BIA S-BIAD1286 (C. albicans U-ExM, Reza et al., J Cell Sci 2024, doi:10.1242/jcs.262046, CC BY 4.0)
 image 0 (Fig. 2A), levels 2-3 only -> rfc7_candida.zarr: draft RFC-8 multiscale with RFC-7 `coordinates`
-(channels), `default_rendering` and the built-in `biochemical_metadata` (from the paper).
+(channels) and the built-in `biochemical_metadata` (from the paper).
 
 Run: uv run --with zarr --with scipy --with jsonschema candida.py
 """
@@ -12,8 +12,8 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
-from add_rfc7 import DEFAULT_RENDERING, check_builtin, check_coordinates
-from to_rfc8 import check_extensions, manifest, multiscale, set_ome, uuid7
+from add_rfc7 import check_builtin, check_coordinates
+from to_rfc8 import check_extensions, multiscale, set_ome, uuid7
 
 URL = ("https://livingobjects.ebi.ac.uk/bioimaging-integrator-data/S-BIAD1286/161956ff-9694-4f17-857d-5ae435bd4221/"
        "30143826-57fc-44c1-ae81-4bfa0c537510.ome.zarr/0")
@@ -91,8 +91,6 @@ def main() -> None:
     assert [c["label"] for c in omero["channels"]] == [n for n, _ in CHANNELS], omero["channels"]
     ids = [uuid7() for _ in CHANNELS]
     doc = multiscale(ms, "S-BIAD1286 C. albicans U-ExM", [
-        {"type": DEFAULT_RENDERING + "default_rendering", "rdefs": omero.get("rdefs", {}),
-         "channels": [{"channel": i, **c} for i, c in zip(ids, omero["channels"])]},
         {"type": "biochemical_metadata",
          "channel_info": [{"channel": i, **bio} for i, (_, bio) in zip(ids, CHANNELS)]},
     ])
@@ -100,7 +98,6 @@ def main() -> None:
         {"type": "coordinates", "id": uuid7(), "name": "channels", "referenced_axes": ["c"],
          "elements": [{"type": "channel", "id": i, "name": n} for i, (n, _) in zip(ids, CHANNELS)]},
     ]
-    doc["extensionManifest"] = manifest(DEFAULT_RENDERING)
     set_ome(OUT, doc)
 
 

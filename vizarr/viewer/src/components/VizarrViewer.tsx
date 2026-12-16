@@ -1,7 +1,7 @@
 import { Box, Link, ThemeProvider, Typography } from "@mui/material";
 import type { Layer } from "deck.gl";
 import { type PrimitiveAtom, Provider, atom, useAtomValue, useSetAtom } from "jotai";
-import React, { useId } from "react";
+import React from "react";
 import { getSourceDataError, sourceDataValid, writeUserErrorMessage } from "../error";
 import { ViewStateContext, useViewState } from "../hooks";
 import { createSourceData } from "../io";
@@ -243,7 +243,7 @@ function VizarrViewerComponent({
       )}
       {sourceWarning.length &&
         sourceWarning.map((warning, index) => {
-          return <InfoSnackbar message={warning} key={useId()} />;
+          return <InfoSnackbar message={warning} key={index} />;
         })}
       {redirectObj !== null && (
         <Box

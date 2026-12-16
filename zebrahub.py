@@ -1,7 +1,7 @@
 """Zebrahub ZSNS001 z-max time-lapse -> rfc7_zebrahub.zarr: draft RFC-8 multiscale (t, y, x) with
-RFC-7 `coordinates` (the implicit channel, referenced_axes [], + time intervals = somite stages),
-`default_rendering`, the built-in `biochemical_metadata` and a placeholder `developmental_stage`
-trait (ZFS stage per interval). The source's size-1 c axis is dropped to show the implicit channel.
+RFC-7 `coordinates` (the implicit channel, referenced_axes [], + time intervals = somite stages)
+and the built-in `biochemical_metadata`. mock_zebrahub.zarr adds the mock extensions `developmental_stage` (ZFS stage
+per interval) and `legacy_omero`. The source's size-1 c axis is dropped to show the implicit channel.
 
 Source: ZSNS001_zmax_lowres_0.5.zarr (see its AGENTS.md; Lange et al., Cell 2024, CC BY 4.0).
 The frame -> hpf mapping is UNKNOWN; STAGES below is a rough DEMO mapping (see README).
@@ -14,11 +14,11 @@ from pathlib import Path
 
 import zarr
 
-from add_rfc7 import DEFAULT_RENDERING, check_builtin, check_coordinates
-from to_rfc8 import check_extensions, manifest, multiscale, set_ome, uuid7
+from add_rfc7 import check_builtin, check_coordinates
+from to_rfc8 import check_mock, legacy_omero, mock, multiscale, set_ome, uuid7
 
 SRC = Path("ZSNS001_zmax_lowres_0.5.zarr")
-OUT = Path("rfc7_zebrahub.zarr")
+OUT, MOCK = Path("rfc7_zebrahub.zarr"), Path("mock_zebrahub.zarr")
 STAGE = "https://example.org/developmental-stage/"  # ponytail: placeholder namespace
 # DEMO: linear 10.33 hpf (frame 0) -> 24 hpf (last frame); Kimmel et al. 1995 stage start times
 HPF0, HPF1 = 10.33, 24.0
@@ -71,20 +71,19 @@ def main() -> None:
     omero["channels"][0]["window"] = {"min": 0, "max": 375, "start": 0, "end": 75}
     omero["channels"][0]["color"] = "FF0000"  # mCherry (em ~610 nm)
     doc = multiscale(ms, ms["name"], [
-        {"type": DEFAULT_RENDERING + "default_rendering", "rdefs": omero.get("rdefs", {}),
-         "channels": [{"channel": ch, **omero["channels"][0]}]},
         {"type": "biochemical_metadata", "channel_info": [{"channel": ch, **CHANNEL_BIO}]},
-        {"type": STAGE + "developmental_stage",
-         "intervals": [{"interval": iv["id"], "stage": zfs}
-                       for iv, (_, label, zfs) in zip(intervals, STAGES)]},
     ])
     doc["coordinateSystems"][0]["coordinates"] = [
         {"type": "coordinates", "id": uuid7(), "name": "channel", "referenced_axes": [],  # implicit unary axis
          "elements": [{"type": "channel", "id": ch, "name": "H2A.Z-mCherry"}]},
         {"type": "coordinates", "id": uuid7(), "name": "somite stages", "referenced_axes": ["t"], "intervals": intervals},
     ]
-    doc["extensionManifest"] = manifest(DEFAULT_RENDERING, STAGE)
     set_ome(OUT, doc)
+    mock(OUT, MOCK, [
+        {"type": STAGE + "developmental_stage",
+         "intervals": [{"interval": iv["id"], "stage": zfs} for iv, (*_, zfs) in zip(intervals, STAGES)]},
+        legacy_omero([ch], omero),
+    ])
 
 
 if __name__ == "__main__":
@@ -97,12 +96,13 @@ if __name__ == "__main__":
     ivs = t["intervals"]
     assert ivs[0]["start"] == 0 and ivs[-1]["stop"] == n_t
     assert all(a["stop"] == b["start"] and a["start"] < a["stop"] for a, b in zip(ivs, ivs[1:]))
-    st = next(x for x in ome["traits"] if x["type"] == STAGE + "developmental_stage")
+    mocked = json.loads((MOCK / "zarr.json").read_text())["attributes"]["ome"]
+    st = next(x for x in mocked["traits"] if x["type"] == STAGE + "developmental_stage")
     assert [x["interval"] for x in st["intervals"]] == [iv["id"] for iv in ivs]
     ids = check_coordinates(ome, shape, OUT)
     check_builtin(ome, OUT)
     assert len(shape) == 3 and unary["referenced_axes"] == []  # t, y, x: implicit channel
     assert len(ids) == len(set(ids))
     print([(iv["name"], iv["start"], iv["stop"]) for iv in ivs])
-    check_extensions(OUT)
+    check_mock(OUT, MOCK)
     print("ok")

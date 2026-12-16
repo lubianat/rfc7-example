@@ -1,0 +1,348 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/lubianat/rfc7-example/main/schemas/roi.json",
+  "title": "roi",
+  "description": "Mock extension for demonstration, not part of RFC-7: regions of interest, after the ROI element and shapes of the OME model (2016-06).",
+  "$defs": {
+    "ROI": {
+      "description": "OME ROI: a named region, the union of one or more shapes. Other traits can reference it by id.",
+      "type": "object",
+      "required": [
+        "type",
+        "id",
+        "union"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "https://example.org/roi/ROI"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9._-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string"
+        },
+        "union": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "oneOf": [
+              {
+                "$ref": "#/$defs/Point"
+              },
+              {
+                "$ref": "#/$defs/Line"
+              },
+              {
+                "$ref": "#/$defs/Rectangle"
+              },
+              {
+                "$ref": "#/$defs/Ellipse"
+              },
+              {
+                "$ref": "#/$defs/Polyline"
+              },
+              {
+                "$ref": "#/$defs/Polygon"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "Point": {
+      "description": "OME Point. Coordinates in pixels of the highest-resolution array.",
+      "type": "object",
+      "required": [
+        "type",
+        "x",
+        "y"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "https://example.org/roi/Point"
+        },
+        "x": {
+          "type": "number",
+          "description": "x"
+        },
+        "y": {
+          "type": "number",
+          "description": "y"
+        },
+        "theZ": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Index on the z axis; applies to all of them if absent."
+        },
+        "theT": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Index on the t axis; applies to all of them if absent."
+        },
+        "theC": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Index on the c axis; applies to all of them if absent."
+        },
+        "text": {
+          "type": "string"
+        }
+      }
+    },
+    "Line": {
+      "description": "OME Line. Coordinates in pixels of the highest-resolution array.",
+      "type": "object",
+      "required": [
+        "type",
+        "x1",
+        "y1",
+        "x2",
+        "y2"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "https://example.org/roi/Line"
+        },
+        "x1": {
+          "type": "number",
+          "description": "start x"
+        },
+        "y1": {
+          "type": "number",
+          "description": "start y"
+        },
+        "x2": {
+          "type": "number",
+          "description": "end x"
+        },
+        "y2": {
+          "type": "number",
+          "description": "end y"
+        },
+        "theZ": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Index on the z axis; applies to all of them if absent."
+        },
+        "theT": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Index on the t axis; applies to all of them if absent."
+        },
+        "theC": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Index on the c axis; applies to all of them if absent."
+        },
+        "text": {
+          "type": "string"
+        }
+      }
+    },
+    "Rectangle": {
+      "description": "OME Rectangle. Coordinates in pixels of the highest-resolution array.",
+      "type": "object",
+      "required": [
+        "type",
+        "x",
+        "y",
+        "width",
+        "height"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "https://example.org/roi/Rectangle"
+        },
+        "x": {
+          "type": "number",
+          "description": "left edge"
+        },
+        "y": {
+          "type": "number",
+          "description": "top edge"
+        },
+        "width": {
+          "type": "number",
+          "description": "width",
+          "minimum": 0
+        },
+        "height": {
+          "type": "number",
+          "description": "height",
+          "minimum": 0
+        },
+        "theZ": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Index on the z axis; applies to all of them if absent."
+        },
+        "theT": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Index on the t axis; applies to all of them if absent."
+        },
+        "theC": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Index on the c axis; applies to all of them if absent."
+        },
+        "text": {
+          "type": "string"
+        }
+      }
+    },
+    "Ellipse": {
+      "description": "OME Ellipse. Coordinates in pixels of the highest-resolution array.",
+      "type": "object",
+      "required": [
+        "type",
+        "x",
+        "y",
+        "radiusX",
+        "radiusY"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "https://example.org/roi/Ellipse"
+        },
+        "x": {
+          "type": "number",
+          "description": "center x"
+        },
+        "y": {
+          "type": "number",
+          "description": "center y"
+        },
+        "radiusX": {
+          "type": "number",
+          "description": "horizontal radius",
+          "minimum": 0
+        },
+        "radiusY": {
+          "type": "number",
+          "description": "vertical radius",
+          "minimum": 0
+        },
+        "theZ": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Index on the z axis; applies to all of them if absent."
+        },
+        "theT": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Index on the t axis; applies to all of them if absent."
+        },
+        "theC": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Index on the c axis; applies to all of them if absent."
+        },
+        "text": {
+          "type": "string"
+        }
+      }
+    },
+    "Polyline": {
+      "description": "OME Polyline. Coordinates in pixels of the highest-resolution array.",
+      "type": "object",
+      "required": [
+        "type",
+        "points"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "https://example.org/roi/Polyline"
+        },
+        "points": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "description": "[x, y] pairs"
+        },
+        "theZ": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Index on the z axis; applies to all of them if absent."
+        },
+        "theT": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Index on the t axis; applies to all of them if absent."
+        },
+        "theC": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Index on the c axis; applies to all of them if absent."
+        },
+        "text": {
+          "type": "string"
+        }
+      }
+    },
+    "Polygon": {
+      "description": "OME Polygon. Coordinates in pixels of the highest-resolution array.",
+      "type": "object",
+      "required": [
+        "type",
+        "points"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "https://example.org/roi/Polygon"
+        },
+        "points": {
+          "type": "array",
+          "minItems": 3,
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "description": "[x, y] pairs"
+        },
+        "theZ": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Index on the z axis; applies to all of them if absent."
+        },
+        "theT": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Index on the t axis; applies to all of them if absent."
+        },
+        "theC": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Index on the c axis; applies to all of them if absent."
+        },
+        "text": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

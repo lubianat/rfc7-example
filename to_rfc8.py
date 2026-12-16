@@ -2,10 +2,12 @@
 # dependencies = ["jsonschema"]
 # ///
 """Build an RFC-8 multiscale (RFC-8 v2, 2026-11-17) from 6001240_labels.zarr: a copy of the
-original image with its metadata rewritten; omero rendering kept as an extension trait. The source's
+original image with its metadata rewritten. The source's `omero` rendering is dropped (see `mock` below) and its
 embedded segmentation (labels/) is left out until the labels RFC lands.
 
-Output: rfc8_image.zarr/zarr.json  multiscale (arrays 0, 1, 2) + omero rendering trait
+Also the helpers the other scripts share.
+
+Output: rfc8_image.zarr/zarr.json  multiscale (arrays 0, 1, 2), no traits
 
 Run: uv run to_rfc8.py
 """
@@ -19,37 +21,50 @@ from pathlib import Path
 SRC = Path("6001240_labels.zarr")
 OUT = Path("rfc8_image.zarr")
 VERSION = "0.x"
-# ponytail: placeholder extension namespaces, swap for real URIs
-RENDERING_EXT = "https://example.org/omero-rendering/"
+# ponytail: placeholder extension namespace
+LEGACY_OMERO = "https://example.org/legacy-omero/"
+
+
+def schema(ext: str) -> dict:
+    """The JSON Schema of extension `ext`: schemas/<last id segment>.json, one $defs entry per custom type."""
+    return json.loads((Path("schemas") / (ext.rstrip("/").rsplit("/", 1)[1] + ".json")).read_text())
 
 
 def manifest(*ids: str) -> list:
-    # ponytail: placeholder URLs; the schemas themselves live in ./schemas/<last id segment>.json
-    return [{"id": i, "version": "0.1", "name": i.rstrip("/").rsplit("/", 1)[1], "mustUnderstand": False,
-             "schemas": [{"type": "jsonschema", "url": i + "schema.json"}]} for i in ids]
+    """RFC-8 v2 extension objects. The schema URLs are the files in ./schemas on GitHub."""
+    return [{"id": i, "version": "0.1", "name": s["title"], "description": s["description"], "mustUnderstand": False,
+             "homepage": "https://github.com/lubianat/rfc7-example#two-sets-of-examples",
+             "schemas": [{"type": "jsonschema", "url": s["$id"]}]} for i, s in zip(ids, map(schema, ids))]
 
 
-def add_ext(ome: dict, ext: str) -> None:
-    """List extension `ext` in this document's manifest (once)."""
-    m = ome.setdefault("extensionManifest", [])
-    if all(x["id"] != ext for x in m):
-        m += manifest(ext)
+def legacy_omero(channel_ids: list, omero: dict) -> dict:
+    """MOCK trait: the 0.4/0.5 `omero` block, with each channel referenced by its RFC-7 id."""
+    return {"type": LEGACY_OMERO + "legacy_omero", "rdefs": omero.get("rdefs", {}),
+            "channels": [{"channel": i, **c} for i, c in zip(channel_ids, omero["channels"], strict=True)]}
 
 
-def rollup(root: Path) -> None:
-    """Root manifest lists every extension used in any zarr.json below it (RFC-8 SHOULD)."""
-    doc = json.loads((root / "zarr.json").read_text())
-    ome = doc["attributes"]["ome"]
-    # the root's own entries: only those its own traits use (a copied root may carry a stale rollup)
-    used = [t["type"] for t in ome.get("traits", [])]
-    exts = {m["id"]: m for m in ome.pop("extensionManifest", []) if any(u.startswith(m["id"]) for u in used)}
-    for f in sorted(set(root.rglob("zarr.json")) - {root / "zarr.json"}):
-        for m in json.loads(f.read_text()).get("attributes", {}).get("ome", {}).get("extensionManifest", []):
-            exts.setdefault(m["id"], m)
-    if exts:  # right after version, as in the RFC examples
-        ome = {"version": ome.pop("version"), "extensionManifest": list(exts.values()), **ome}
-    doc["attributes"]["ome"] = ome
-    (root / "zarr.json").write_text(json.dumps(doc, indent=2))
+def mock(src: Path, out: Path, traits: list) -> None:
+    """Copy the RFC-7 example `src` to `out` (same ids) and add mock extension traits for demonstration."""
+    shutil.rmtree(out, ignore_errors=True)
+    shutil.copytree(src, out)
+    ome = json.loads((out / "zarr.json").read_text())["attributes"]["ome"]
+    exts = dict.fromkeys(t["type"].rsplit("/", 1)[0] + "/" for t in traits)
+    ome = {"version": ome.pop("version"), "extensionManifest": manifest(*exts), **ome}
+    ome["name"] += " (mock extensions for demonstration)"
+    ome["traits"] = ome["traits"] + traits
+    set_ome(out, ome)
+
+
+def check_mock(src: Path, out: Path) -> None:
+    """`src` has only RFC-7 built-in traits; `out` is the same document plus valid mock extensions."""
+    a, b = (json.loads((d / "zarr.json").read_text())["attributes"]["ome"] for d in (src, out))
+    assert not list(custom_typed(a)) and "extensionManifest" not in a, src
+    n = len(a["traits"])
+    assert b["traits"][:n] == a["traits"] and b["traits"][n:], out
+    assert all("://" in t["type"] for t in b["traits"][n:]), out
+    same = lambda d: {k: v for k, v in d.items() if k not in ("name", "traits", "extensionManifest")}  # noqa: E731
+    assert same(a) == same(b), out
+    check_extensions(out)
 
 
 def check_extensions(root: Path) -> None:
@@ -66,14 +81,17 @@ def check_extensions(root: Path) -> None:
         assert all(m["schemas"] for m in ome.get("extensionManifest", [])), f
         for t in custom_typed(ome):
             ext = next(i for i in ids if t["type"].startswith(i))  # StopIteration = not in manifest
-            defs = json.loads((Path("schemas") / (ext.rstrip("/").rsplit("/", 1)[1] + ".json")).read_text())["$defs"]
+            jsonschema.Draft202012Validator.check_schema(schema(ext))
+            defs = schema(ext)["$defs"]
+            assert t["type"][len(ext):] in defs, t["type"]  # RFC-8: $defs entry named like the type
             jsonschema.validate(t, {"$ref": f"#/$defs/{t['type'][len(ext):]}", "$defs": defs})
 
 
 def custom_typed(x):
-    """Every object below x whose `type` is a custom (URI) type: traits, paths, any extension point."""
+    """Every object below x whose `type` is a custom (URI) type: traits, paths, any
+    extension point. References ({type, ref}) only name the type, they don't have it."""
     if isinstance(x, dict):
-        if "://" in str(x.get("type", "")):
+        if "://" in str(x.get("type", "")) and "ref" not in x:
             yield x
         for v in x.values():
             yield from custom_typed(v)
@@ -142,10 +160,8 @@ def main() -> None:
     # ponytail: RO-Crate (nested *.zarr/ro-crate-metadata.json) and labels/ are not part of this demo
     shutil.copytree(SRC, OUT, ignore=shutil.ignore_patterns(SRC.name, "labels"))
     src_ome = json.loads((SRC / "zarr.json").read_text())["attributes"]["ome"]
-    img = multiscale(src_ome["multiscales"][0], "image", [{"type": RENDERING_EXT + "rendering", **src_ome["omero"]}])
-    img["extensionManifest"] = manifest(RENDERING_EXT)
+    img = multiscale(src_ome["multiscales"][0], "image", [])
     set_ome(OUT, img)
-    rollup(OUT)  # manifest right after version
 
 
 if __name__ == "__main__":

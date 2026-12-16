@@ -88,6 +88,9 @@
     <p style="background:#fff3cd;border:2px solid #d9534f;border-radius:6px;padding:8px"><strong>⚠️ Unstable:</strong> the draft RFC-8/RFC-7 model may change at any time; passing here means valid against today's drafts only.</p>
     Draft RFC-8 v2 + RFC-7 node: using this repo's <code>schemas/</code> (multiscale, built-in traits, extensions)
     and the RFC-7 rules a schema can't express.
+    {#if omeAttrs.extensionManifest?.length}
+      <p style="background:#e7f0ff;border:2px solid #4a78c4;border-radius:6px;padding:8px"><strong>Mock extensions for demonstration:</strong> {omeAttrs.extensionManifest.map((m) => m.name).join(", ")}. They are not part of RFC-7.</p>
+    {/if}
   {:else}
   Using schema{schemaUrls.length > 1 ? "s" : ""}: 
   {/if}

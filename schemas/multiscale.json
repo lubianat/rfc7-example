@@ -56,8 +56,25 @@
               "required": [
                 "type",
                 "url"
-              ]
+              ],
+              "properties": {
+                "type": {
+                  "enum": [
+                    "linkml",
+                    "jsonschema"
+                  ]
+                },
+                "url": {
+                  "type": "string"
+                }
+              }
             }
+          },
+          "description": {
+            "type": "string"
+          },
+          "homepage": {
+            "type": "string"
           }
         }
       }

@@ -1,9 +1,11 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://example.org/time/schema.json",
+  "$id": "https://raw.githubusercontent.com/lubianat/rfc7-example/main/schemas/time.json",
+  "title": "time",
+  "description": "Mock extension for demonstration, not part of RFC-7: acquisition times per element of an RFC-7 Coordinates object over a time axis.",
   "$defs": {
     "timestamps": {
-      "description": "Placeholder: acquisition time per element of a referenced RFC-7 Coordinates object over a time axis.",
+      "description": "acquisition time per element of a referenced RFC-7 Coordinates object over a time axis.",
       "type": "object",
       "required": [
         "type",
@@ -14,7 +16,7 @@
       "additionalProperties": false,
       "properties": {
         "type": {
-          "type": "string"
+          "const": "https://example.org/time/timestamps"
         },
         "coordinates": {
           "$ref": "#/$defs/Reference"

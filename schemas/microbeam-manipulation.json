@@ -1,0 +1,164 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/lubianat/rfc7-example/main/schemas/microbeam-manipulation.json",
+  "title": "microbeam-manipulation",
+  "description": "Mock extension for demonstration, not part of RFC-7: a light manipulation (ablation, FRAP, uncaging...) and its regions, after MicrobeamManipulation in the OME model (2016-06).",
+  "$defs": {
+    "MicrobeamManipulation": {
+      "description": "OME MicrobeamManipulation: what was done with the beam, and the regions it was applied to. `after` and `before` are not in the OME model: they place the event on the time axis with RFC-7 intervals.",
+      "type": "object",
+      "required": [
+        "type",
+        "id",
+        "roiRefs"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "https://example.org/microbeam-manipulation/MicrobeamManipulation"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9._-]+$"
+        },
+        "manipulationTypes": {
+          "description": "OME `Type`, which is a list.",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "FRAP",
+              "FLIP",
+              "InverseFRAP",
+              "Photoablation",
+              "Photoactivation",
+              "Uncaging",
+              "OpticalTrapping",
+              "Other"
+            ]
+          }
+        },
+        "description": {
+          "type": "string"
+        },
+        "roiRefs": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/ROIRef"
+          }
+        },
+        "lightSourceSettings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/LightSourceSettings"
+          }
+        },
+        "after": {
+          "$ref": "#/$defs/IntervalRef"
+        },
+        "before": {
+          "$ref": "#/$defs/IntervalRef"
+        }
+      }
+    },
+    "LightSourceSettings": {
+      "description": "OME LightSourceSettings, without the reference to an Instrument's light source.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "wavelength": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "wavelengthUnit": {
+          "type": "string",
+          "default": "nanometer"
+        },
+        "attenuation": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
+    },
+    "ROIRef": {
+      "description": "RFC-8 reference to a ROI.",
+      "oneOf": [
+        {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9._-]+$"
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "ref"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "https://example.org/roi/ROI"
+            },
+            "ref": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9._-]+$"
+            },
+            "path": {
+              "$ref": "#/$defs/Path"
+            }
+          }
+        }
+      ]
+    },
+    "IntervalRef": {
+      "description": "RFC-8 reference to an RFC-7 interval.",
+      "oneOf": [
+        {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9._-]+$"
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "ref"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "interval"
+            },
+            "ref": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9._-]+$"
+            },
+            "path": {
+              "$ref": "#/$defs/Path"
+            }
+          }
+        }
+      ]
+    },
+    "Path": {
+      "type": "object",
+      "required": [
+        "type",
+        "format",
+        "href"
+      ],
+      "properties": {
+        "type": {
+          "type": "string"
+        },
+        "format": {
+          "type": "string"
+        },
+        "href": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

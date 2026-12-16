@@ -10,7 +10,7 @@ export const isDraft = (ome) => ome?.type === "multiscale";
 function* customTyped(x) {
   if (Array.isArray(x)) for (const v of x) yield* customTyped(v);
   else if (x && typeof x === "object") {
-    if (String(x.type ?? "").includes("://")) yield x;
+    if (String(x.type ?? "").includes("://") && !("ref" in x)) yield x; // a reference only names the type
     for (const v of Object.values(x)) yield* customTyped(v);
   }
 }
@@ -83,6 +83,8 @@ function rules(ome, shape) {
       }
     }
   }
+
+  for (const t of ome.traits ?? []) if (t.id) declare(t.id, t.type); // traits that others can reference (e.g. ROI)
 
   // Full-form references anywhere in the traits resolve to an object of the same type.
   // ponytail: references with a path (other documents) are not followed

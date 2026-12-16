@@ -5,11 +5,13 @@ multiscale (t, c, z, y, x; 5 timepoints, 2 channels) showing RFC-7 beyond channe
 - `biochemical_metadata` converted from `dca.channels` (RFC-7 "Conversion from existing schemas")
 - Coordinates over ["t"] (`element` type), next to the ["c"] channels, and over ["c", "t"] with no
   listed elements (implied by referenced_axes, addressed only as a whole)
+
+mock_dca.zarr adds mock extensions (RFC-7 defines how they reference coordinates, not their schemas):
+
 - normalization statistics referencing whole Coordinates objects: per channel inline (shorthand
   reference), per channel x timepoint in Zarr arrays ./stats/<stat> of shape [c, t] (full-form reference)
 - timestamps per timepoint, inline
-
-Stats and timestamps traits are placeholders (RFC-7 defines the mechanism, not their schemas).
+- `legacy_omero` rendering
 
 Run: uv run --with zarr --with jsonschema dca.py
 """
@@ -20,11 +22,11 @@ from pathlib import Path
 import numpy as np
 import zarr
 
-from add_rfc7 import DEFAULT_RENDERING, check_builtin, check_coordinates
-from to_rfc8 import check_extensions, manifest, multiscale, path, set_ome, uuid7
+from add_rfc7 import check_builtin, check_coordinates
+from to_rfc8 import check_mock, legacy_omero, mock, multiscale, path, set_ome, uuid7
 
 SRC = Path("001-mini/deconv_mip-z.ome.zarr")
-OUT = Path("rfc7_dca.zarr")
+OUT, MOCK = Path("rfc7_dca.zarr"), Path("mock_dca.zarr")
 STATS = "https://example.org/stats/"  # ponytail: placeholder namespace
 TIME = "https://example.org/time/"  # ponytail: placeholder namespace
 # DCA v0.2 -> biochemical_metadata, per the RFC-7 conversion table
@@ -74,15 +76,13 @@ def main() -> None:
 
     norm = dca["normalization_statistics"]
     keys = list(norm["0"]["dataset_statistics"])
-    stats = zarr.open_group(OUT / "stats", mode="w")
-    for k in keys:
-        stats.create_array(k, data=np.array([[norm[str(c)]["timepoint_statistics"][str(t)][k] for t in range(n_t)]
-                                             for c in range(n_c)], dtype="float64"))
     doc = multiscale(ms, "LS1 organoid, deconvolved, z max-projection", [
-        {"type": DEFAULT_RENDERING + "default_rendering", "rdefs": omero.get("rdefs", {}),
-         "channels": [{"channel": i, **c} for i, c in zip(ch_ids, omero["channels"])]},
         {"type": "biochemical_metadata",
          "channel_info": [{"channel": i, **from_dca(ch)} for i, ch in zip(ch_ids, dca["channels"])]},
+    ])
+    doc["coordinateSystems"][0]["coordinates"] = [chans, times, ct]
+    set_ome(OUT, doc)  # drops the source `dca` attributes
+    mock(OUT, MOCK, [
         {"type": STATS + "normalization", "name": "whole time-lapse, per channel",
          "coordinates": chans["id"],  # shorthand Reference: the field only accepts coordinates
          "values": {k: [norm[str(c)]["dataset_statistics"][k] for c in range(n_c)] for k in keys}},
@@ -91,10 +91,12 @@ def main() -> None:
          "values": {k: path(f"./stats/{k}") for k in keys}},
         {"type": TIME + "timestamps", "coordinates": times["id"], "unit": "second", "epoch": "1970-01-01T00:00:00Z",
          "values": {"time": dca["acquisition"]["timestamps"]}},
+        legacy_omero(ch_ids, omero),
     ])
-    doc["coordinateSystems"][0]["coordinates"] = [chans, times, ct]
-    doc["extensionManifest"] = manifest(DEFAULT_RENDERING, STATS, TIME)
-    set_ome(OUT, doc)  # drops the source `dca` attributes: everything used is now in RFC-7 form
+    stats = zarr.open_group(MOCK / "stats", mode="w")
+    for k in keys:
+        stats.create_array(k, data=np.array([[norm[str(c)]["timepoint_statistics"][str(t)][k] for t in range(n_t)]
+                                             for c in range(n_c)], dtype="float64"))
 
 
 if __name__ == "__main__":
@@ -107,7 +109,8 @@ if __name__ == "__main__":
     coords = {co["id"]: co for co in ome["coordinateSystems"][0]["coordinates"]}
     size = dict(zip([a["name"] for a in ome["coordinateSystems"][0]["axes"]], shape))
     src = json.loads((SRC / "zarr.json").read_text())["attributes"]["dca"]["normalization_statistics"]
-    for t in ome["traits"]:
+    mocked = json.loads((MOCK / "zarr.json").read_text())["attributes"]["ome"]
+    for t in mocked["traits"]:
         if not t["type"].startswith((STATS, TIME)):
             continue
         r = t["coordinates"]
@@ -117,9 +120,9 @@ if __name__ == "__main__":
             if isinstance(v, list):  # inline: one value per element, in element order
                 assert len(v) == len(co["elements"]), (t["name"], k)
             else:  # Zarr array: shape = sizes of referenced_axes; value at [c, t]
-                a = zarr.open_array(OUT / v["href"], mode="r")
+                a = zarr.open_array(MOCK / v["href"], mode="r")
                 assert list(a.shape) == [size[x] for x in co["referenced_axes"]], k
                 assert all(a[c, i] == src[str(c)]["timepoint_statistics"][str(i)][k]
                            for c in range(a.shape[0]) for i in range(a.shape[1])), k
-    check_extensions(OUT)
+    check_mock(OUT, MOCK)
     print("ok")

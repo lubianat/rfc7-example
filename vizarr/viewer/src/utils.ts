@@ -467,7 +467,7 @@ export type Rfc7Interval = { id?: string; start: number; stop: number; label?: s
 
 /**
  * Adapt a draft RFC-8 multiscale to the 0.4/0.5 shape the viewer reads.
- * RFC-7: channel order from coordinate-system `coordinates` elements; `default_rendering` -> omero;
+ * RFC-7: channel order from coordinate-system `coordinates` elements; `legacy_omero` -> omero;
  * `biochemical_metadata` -> per-channel entities/relationships. RFC-8 `.../labels` extension trait colors and
  * `embedded_labels` nodes are passed through for the label layers.
  */
@@ -513,7 +513,7 @@ function fromRfc8(ome: Rfc8): zarr.Attributes {
     ],
   };
   if (names.length) out.rfc7_names = names;
-  const rendering = traits.find((t) => String(t.type).endsWith("/default_rendering"));
+  const rendering = traits.find((t) => String(t.type).endsWith("/legacy_omero"));
   const rendered = rendering ? byChannel(rendering) : [];
   if (rendering && rendered.every((c) => c?.window && c.color)) {
     out.omero = {
@@ -522,7 +522,7 @@ function fromRfc8(ome: Rfc8): zarr.Attributes {
     };
   } else if (rendering) {
     // ponytail: partial rendering -> ignore it all and use data-derived defaults
-    console.warn("default_rendering does not cover every channel; using defaults", rendering);
+    console.warn("legacy_omero does not cover every channel; using defaults", rendering);
   }
   // RFC-7 color_image: R, G, B components as one color image; without other rendering metadata,
   // show them in pure red/green/blue, additive, one shared window (filled in from the dtype in ome.ts)

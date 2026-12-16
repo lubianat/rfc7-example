@@ -402,7 +402,7 @@ export async function loadOmeMultiscales(
     const lowresArray = data.at(-1);
     utils.assert(lowresArray, "Expected at least one resolution in multiscales, found none.");
     const lowresSource = new ZarrPixelSource(lowresArray, { labels: axis_labels, tileSize });
-    meta = await defaultMeta(lowresSource, axis_labels);
+    meta = await defaultMeta(lowresSource, axis_labels, data[0].shape);
   }
   // RFC-7 (via utils.resolveAttrs): element_names when no rendering, bio tooltips
   const rfc7 = attrs as {
@@ -539,11 +539,13 @@ type Meta = {
   defaultSelection: Array<number>;
 };
 
-async function defaultMeta(loader: ZarrPixelSource, axis_labels: string[]): Promise<Meta> {
+/** `fullShape` (level 0): without rendering metadata, start in the middle of z, where 3D data usually has signal. */
+async function defaultMeta(loader: ZarrPixelSource, axis_labels: string[], fullShape?: number[]): Promise<Meta> {
+  const middle = (shape: number[]) => axis_labels.map((a, i) => (fullShape && a === "z" ? shape[i] >> 1 : 0));
   const channel_axis = axis_labels.indexOf("c");
   const channel_count = channel_axis === -1 ? 1 : loader.shape[channel_axis];
   const visibilities = utils.getDefaultVisibilities(channel_count);
-  const contrast_limits = await utils.calcConstrastLimits(loader, channel_axis, visibilities);
+  const contrast_limits = await utils.calcConstrastLimits(loader, channel_axis, visibilities, middle(loader.shape));
   const colors = utils.getDefaultColors(channel_count, visibilities);
   return {
     name: "Image",
@@ -552,7 +554,7 @@ async function defaultMeta(loader: ZarrPixelSource, axis_labels: string[]): Prom
     contrast_limits,
     visibilities,
     channel_axis: axis_labels.includes("c") ? axis_labels.indexOf("c") : null,
-    defaultSelection: axis_labels.map(() => 0),
+    defaultSelection: middle(fullShape ?? loader.shape),
   };
 }
 

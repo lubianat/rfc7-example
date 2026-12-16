@@ -1,9 +1,11 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://example.org/default-rendering/schema.json",
+  "$id": "https://raw.githubusercontent.com/lubianat/rfc7-example/main/schemas/legacy-omero.json",
+  "title": "legacy-omero",
+  "description": "Mock extension for demonstration, not part of RFC-7: the OME-Zarr 0.4/0.5 omero block (colors, contrast windows), channels referenced by RFC-7 id.",
   "$defs": {
-    "default_rendering": {
-      "description": "Default display settings, channels referenced by element_ids UUID.",
+    "legacy_omero": {
+      "description": "the OME-Zarr 0.4/0.5 `omero` block as a trait, channels referenced by RFC-7 id.",
       "type": "object",
       "required": [
         "type",
@@ -11,7 +13,7 @@
       ],
       "properties": {
         "type": {
-          "type": "string"
+          "const": "https://example.org/legacy-omero/legacy_omero"
         },
         "rdefs": {
           "type": "object"

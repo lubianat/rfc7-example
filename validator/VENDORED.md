@@ -9,7 +9,7 @@ Local changes, for the draft RFC-8 v2 / RFC-7 examples in this repo:
   plus the RFC-7 rules a schema can't express: unique ids, element counts against the array shape,
   element types, interval ranges, references resolving to objects of the right type, and the
   `color_image` / `biochemical_metadata` rules. Mirrors the checks in `add_rfc7.py` and `to_rfc8.py`.
-- `src/JsonValidator/index.svelte`: uses it for RFC-8 nodes; "Open in the RFC-7 vizarr" link (localhost:5173 in dev, `../viewer/` when deployed by `deploy_pages.py`).
+- `src/JsonValidator/index.svelte`: uses it for RFC-8 nodes; "Open in the RFC-7 vizarr" link (localhost:5173 in dev, `../viewer/` when deployed by `deploy_pages.py`) and a note listing mock extensions.
 - `src/utils.js`: recognises RFC-8 nodes. `vite.config.js`: port 5174, read access to the repo root.
 
 Other OME-Zarr versions are validated exactly as upstream does. Not an official release.

@@ -3,12 +3,12 @@
     "ome": {
       "version": "0.x",
       "type": "multiscale",
-      "id": "01a266b1-1661-7c9d-a9e6-89ba997b9699",
+      "id": "01a27ebe-7a20-7b5d-a927-a938fb2b21af",
       "name": "ZSNS001 Z max-intensity projection (low-res)",
       "coordinateSystems": [
         {
           "type": "coordinate_system",
-          "id": "01a266b1-1661-73c3-99d0-1d6e0a726f8c",
+          "id": "01a27ebe-7a20-7815-879d-97126357d4cb",
           "name": "physical",
           "axes": [
             {
@@ -29,20 +29,20 @@
           "coordinates": [
             {
               "type": "coordinates",
-              "id": "01a266b1-1661-7d3d-9366-5c472183e888",
+              "id": "01a27ebe-7a21-7a2c-a451-47f0ac36ea59",
               "name": "channel",
               "referenced_axes": [],
               "elements": [
                 {
                   "type": "channel",
-                  "id": "01a266b1-1661-771a-b70c-6c19222b3102",
+                  "id": "01a27ebe-7a20-7bee-b141-a4135aebe0f8",
                   "name": "H2A.Z-mCherry"
                 }
               ]
             },
             {
               "type": "coordinates",
-              "id": "01a266b1-1661-78c9-bd67-67d81a8fda8a",
+              "id": "01a27ebe-7a21-7a0a-8529-dde6b38f540c",
               "name": "somite stages",
               "referenced_axes": [
                 "t"
@@ -50,42 +50,42 @@
               "intervals": [
                 {
                   "type": "interval",
-                  "id": "01a266b1-1661-79e1-911c-347a6d342b85",
+                  "id": "01a27ebe-7a20-7e31-93c0-293291773779",
                   "name": "segmentation:1-4 somites",
                   "start": 0,
                   "stop": 77
                 },
                 {
                   "type": "interval",
-                  "id": "01a266b1-1661-735d-9dbc-5b23a449a338",
+                  "id": "01a27ebe-7a20-7e53-a7f7-44cab5c8cf9b",
                   "name": "segmentation:5-9 somites",
                   "start": 77,
                   "stop": 212
                 },
                 {
                   "type": "interval",
-                  "id": "01a266b1-1661-79d4-89b6-17023178f22a",
+                  "id": "01a27ebe-7a20-7b7f-bedd-1d0520c259ff",
                   "name": "segmentation:10-13 somites",
                   "start": 212,
                   "stop": 328
                 },
                 {
                   "type": "interval",
-                  "id": "01a266b1-1661-7254-8470-c438473129f5",
+                  "id": "01a27ebe-7a20-7628-bb8b-c9a4c7ec5306",
                   "name": "segmentation:14-19 somites",
                   "start": 328,
                   "stop": 501
                 },
                 {
                   "type": "interval",
-                  "id": "01a266b1-1661-71af-bcd1-592f0426663c",
+                  "id": "01a27ebe-7a20-78fd-a570-fea71b58606b",
                   "name": "segmentation:20-25 somites",
                   "start": 501,
                   "stop": 674
                 },
                 {
                   "type": "interval",
-                  "id": "01a266b1-1661-7bba-a264-0d5de0010b35",
+                  "id": "01a27ebe-7a20-70e4-a159-816702f502e3",
                   "name": "segmentation:26+ somites",
                   "start": 674,
                   "stop": 791
@@ -103,8 +103,8 @@
             3.512,
             3.512
           ],
-          "input": "01a266b1-1661-7c9d-a9e6-89ba997b9699",
-          "output": "01a266b1-1661-73c3-99d0-1d6e0a726f8c"
+          "input": "01a27ebe-7a20-7b5d-a927-a938fb2b21af",
+          "output": "01a27ebe-7a20-7815-879d-97126357d4cb"
         }
       ],
       "data": [
@@ -191,31 +191,10 @@
       ],
       "traits": [
         {
-          "type": "https://example.org/default-rendering/default_rendering",
-          "rdefs": {},
-          "channels": [
-            {
-              "channel": "01a266b1-1661-771a-b70c-6c19222b3102",
-              "active": true,
-              "coefficient": 1,
-              "color": "FF0000",
-              "family": "linear",
-              "inverted": false,
-              "label": "fused",
-              "window": {
-                "min": 0,
-                "max": 375,
-                "start": 0,
-                "end": 75
-              }
-            }
-          ]
-        },
-        {
           "type": "biochemical_metadata",
           "channel_info": [
             {
-              "channel": "01a266b1-1661-771a-b70c-6c19222b3102",
+              "channel": "01a27ebe-7a20-7bee-b141-a4135aebe0f8",
               "signal_type": "fluorescence",
               "labeling": [
                 "genetically-encoded"
@@ -255,61 +234,6 @@
                   "object": "nucleus"
                 }
               ]
-            }
-          ]
-        },
-        {
-          "type": "https://example.org/developmental-stage/developmental_stage",
-          "intervals": [
-            {
-              "interval": "01a266b1-1661-79e1-911c-347a6d342b85",
-              "stage": "ZFS:0000023"
-            },
-            {
-              "interval": "01a266b1-1661-735d-9dbc-5b23a449a338",
-              "stage": "ZFS:0000024"
-            },
-            {
-              "interval": "01a266b1-1661-79d4-89b6-17023178f22a",
-              "stage": "ZFS:0000025"
-            },
-            {
-              "interval": "01a266b1-1661-7254-8470-c438473129f5",
-              "stage": "ZFS:0000026"
-            },
-            {
-              "interval": "01a266b1-1661-71af-bcd1-592f0426663c",
-              "stage": "ZFS:0000027"
-            },
-            {
-              "interval": "01a266b1-1661-7bba-a264-0d5de0010b35",
-              "stage": "ZFS:0000028"
-            }
-          ]
-        }
-      ],
-      "extensionManifest": [
-        {
-          "id": "https://example.org/default-rendering/",
-          "version": "0.1",
-          "name": "default-rendering",
-          "mustUnderstand": false,
-          "schemas": [
-            {
-              "type": "jsonschema",
-              "url": "https://example.org/default-rendering/schema.json"
-            }
-          ]
-        },
-        {
-          "id": "https://example.org/developmental-stage/",
-          "version": "0.1",
-          "name": "developmental-stage",
-          "mustUnderstand": false,
-          "schemas": [
-            {
-              "type": "jsonschema",
-              "url": "https://example.org/developmental-stage/schema.json"
             }
           ]
         }

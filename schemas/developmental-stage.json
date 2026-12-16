@@ -1,6 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://example.org/developmental-stage/schema.json",
+  "$id": "https://raw.githubusercontent.com/lubianat/rfc7-example/main/schemas/developmental-stage.json",
+  "title": "developmental-stage",
+  "description": "Mock extension for demonstration, not part of RFC-7: a developmental stage per RFC-7 interval.",
   "$defs": {
     "developmental_stage": {
       "description": "Developmental stage per RFC-7 interval.",
@@ -11,7 +13,7 @@
       ],
       "properties": {
         "type": {
-          "type": "string"
+          "const": "https://example.org/developmental-stage/developmental_stage"
         },
         "intervals": {
           "type": "array",
