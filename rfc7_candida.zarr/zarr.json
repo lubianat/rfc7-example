@@ -5,12 +5,12 @@
     "ome": {
       "version": "0.x",
       "type": "multiscale",
-      "id": "01a251c1-7d7d-7e6a-b19c-6116a9963d1f",
+      "id": "01a2668b-07f6-76d7-af10-59878d664642",
       "name": "S-BIAD1286 C. albicans U-ExM",
       "coordinateSystems": [
         {
           "type": "coordinate_system",
-          "id": "01a251c1-7d7d-74c6-8ffa-e794014a6b46",
+          "id": "01a2668b-07f6-71e6-a8ad-b855994138da",
           "name": "physical",
           "axes": [
             {
@@ -40,7 +40,7 @@
           "coordinates": [
             {
               "type": "coordinates",
-              "id": "01a251c1-7d7d-7ce0-8b28-3e098d1b9c6f",
+              "id": "01a2668b-07f6-711e-961b-ddf40a007f14",
               "name": "channels",
               "referenced_axes": [
                 "c"
@@ -48,12 +48,12 @@
               "elements": [
                 {
                   "type": "channel",
-                  "id": "01a251c1-7d7d-76b3-88e2-575cdf906381",
+                  "id": "01a2668b-07f6-780e-a842-2be0bef5921e",
                   "name": "AF5942-T1"
                 },
                 {
                   "type": "channel",
-                  "id": "01a251c1-7d7d-7543-be17-0ec435422d93",
+                  "id": "01a2668b-07f6-7b04-98cd-21aec2dd9a56",
                   "name": "DAPI2-T3"
                 }
               ]
@@ -71,8 +71,8 @@
             0.14118165784832445,
             0.14118165784832445
           ],
-          "input": "01a251c1-7d7d-7e6a-b19c-6116a9963d1f",
-          "output": "01a251c1-7d7d-74c6-8ffa-e794014a6b46"
+          "input": "01a2668b-07f6-76d7-af10-59878d664642",
+          "output": "01a2668b-07f6-71e6-a8ad-b855994138da"
         }
       ],
       "data": [
@@ -115,7 +115,7 @@
           },
           "channels": [
             {
-              "channel": "01a251c1-7d7d-76b3-88e2-575cdf906381",
+              "channel": "01a2668b-07f6-780e-a842-2be0bef5921e",
               "color": "FF0100",
               "coefficient": 1,
               "active": true,
@@ -130,7 +130,7 @@
               "inverted": false
             },
             {
-              "channel": "01a251c1-7d7d-7543-be17-0ec435422d93",
+              "channel": "01a2668b-07f6-7b04-98cd-21aec2dd9a56",
               "color": "00A1FF",
               "coefficient": 1,
               "active": true,
@@ -147,10 +147,14 @@
           ]
         },
         {
-          "type": "https://example.org/biochemical-metadata/biochemical_metadata",
-          "channels": [
+          "type": "biochemical_metadata",
+          "channel_info": [
             {
-              "channel": "01a251c1-7d7d-76b3-88e2-575cdf906381",
+              "channel": "01a2668b-07f6-780e-a842-2be0bef5921e",
+              "signal_type": "fluorescence",
+              "labeling": [
+                "dye"
+              ],
               "entities": [
                 {
                   "name": "BodipyTR Ceramide",
@@ -173,7 +177,11 @@
               ]
             },
             {
-              "channel": "01a251c1-7d7d-7543-be17-0ec435422d93",
+              "channel": "01a2668b-07f6-7b04-98cd-21aec2dd9a56",
+              "signal_type": "fluorescence",
+              "labeling": [
+                "dye"
+              ],
               "entities": [
                 {
                   "name": "DyLight 405 NHS-ester",
@@ -196,28 +204,6 @@
               ]
             }
           ]
-        },
-        {
-          "type": "https://example.org/acquisition/fluorescence/fluorescence",
-          "channels": [
-            {
-              "channel": "01a251c1-7d7d-76b3-88e2-575cdf906381",
-              "acquisition_mode": "LaserScanningConfocalMicroscopy"
-            },
-            {
-              "channel": "01a251c1-7d7d-7543-be17-0ec435422d93",
-              "acquisition_mode": "LaserScanningConfocalMicroscopy"
-            }
-          ]
-        },
-        {
-          "type": "https://example.org/sample/sample",
-          "organism": {
-            "name": "Candida albicans",
-            "external_ids": [
-              "NCBITaxon:5476"
-            ]
-          }
         }
       ],
       "extensionManifest": [
@@ -230,42 +216,6 @@
             {
               "type": "jsonschema",
               "url": "https://example.org/default-rendering/schema.json"
-            }
-          ]
-        },
-        {
-          "id": "https://example.org/biochemical-metadata/",
-          "version": "0.1",
-          "name": "biochemical-metadata",
-          "mustUnderstand": false,
-          "schemas": [
-            {
-              "type": "jsonschema",
-              "url": "https://example.org/biochemical-metadata/schema.json"
-            }
-          ]
-        },
-        {
-          "id": "https://example.org/acquisition/fluorescence/",
-          "version": "0.1",
-          "name": "fluorescence",
-          "mustUnderstand": false,
-          "schemas": [
-            {
-              "type": "jsonschema",
-              "url": "https://example.org/acquisition/fluorescence/schema.json"
-            }
-          ]
-        },
-        {
-          "id": "https://example.org/sample/",
-          "version": "0.1",
-          "name": "sample",
-          "mustUnderstand": false,
-          "schemas": [
-            {
-              "type": "jsonschema",
-              "url": "https://example.org/sample/schema.json"
             }
           ]
         }

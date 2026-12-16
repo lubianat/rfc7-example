@@ -3,12 +3,12 @@
     "ome": {
       "version": "0.x",
       "type": "multiscale",
-      "id": "01a2333c-a57e-7945-82da-fec9a0acb686",
+      "id": "01a26663-392e-78d0-bc7e-e717e7eefb47",
       "name": "image",
       "coordinateSystems": [
         {
           "type": "coordinate_system",
-          "id": "01a2333c-a57e-721e-ac44-4a8c010b870a",
+          "id": "01a26663-392e-7b68-be08-33cbe954db37",
           "name": "physical",
           "axes": [
             {
@@ -34,7 +34,7 @@
           "coordinates": [
             {
               "type": "coordinates",
-              "id": "01a2382a-5d88-771b-9cad-103c677ef85a",
+              "id": "01a266b0-a19e-734b-8025-7f811e082fca",
               "name": "channels",
               "referenced_axes": [
                 "c"
@@ -42,19 +42,19 @@
               "elements": [
                 {
                   "type": "channel",
-                  "id": "01a2382a-5d88-7f68-85e2-8e4ce97d35a0",
+                  "id": "01a266b0-a19e-7c0a-9e0e-af4d2d142a91",
                   "name": "LaminB1"
                 },
                 {
                   "type": "channel",
-                  "id": "01a2382a-5d88-76b4-84fc-703835310153",
+                  "id": "01a266b0-a19e-732d-9cd4-a51a97d3ace1",
                   "name": "Dapi"
                 }
               ]
             },
             {
               "type": "coordinates",
-              "id": "01a2382a-5d88-772e-855d-2e1c5c8ec562",
+              "id": "01a266b0-a19e-7964-ba27-20e71e579ee8",
               "name": "z regions",
               "referenced_axes": [
                 "z"
@@ -62,7 +62,7 @@
               "intervals": [
                 {
                   "type": "interval",
-                  "id": "01a2382a-5d88-77e1-b2af-5a7813c899fd",
+                  "id": "01a266b0-a19e-70c1-82ea-5f8b63b18047",
                   "start": 100,
                   "stop": 151,
                   "name": "middle of the organoid"
@@ -81,8 +81,8 @@
             0.3603981534640209,
             0.3603981534640209
           ],
-          "input": "01a2333c-a57e-7945-82da-fec9a0acb686",
-          "output": "01a2333c-a57e-721e-ac44-4a8c010b870a"
+          "input": "01a26663-392e-78d0-bc7e-e717e7eefb47",
+          "output": "01a26663-392e-7b68-be08-33cbe954db37"
         }
       ],
       "data": [

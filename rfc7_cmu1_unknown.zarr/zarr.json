@@ -1,0 +1,287 @@
+{
+  "attributes": {
+    "ome": {
+      "version": "0.x",
+      "type": "multiscale",
+      "id": "01a266b1-275b-7f32-99c9-fdee1362f668",
+      "name": "CMU-1 H&E crop, color_space unknown",
+      "coordinateSystems": [
+        {
+          "type": "coordinate_system",
+          "id": "01a266b1-275b-756f-82e8-824fb61bce5c",
+          "name": "physical",
+          "axes": [
+            {
+              "name": "c",
+              "type": "channel"
+            },
+            {
+              "name": "y",
+              "type": "space",
+              "unit": "micrometer"
+            },
+            {
+              "name": "x",
+              "type": "space",
+              "unit": "micrometer"
+            }
+          ],
+          "coordinates": [
+            {
+              "type": "coordinates",
+              "id": "01a266b1-275b-7f12-b269-519dac8984d3",
+              "name": "RGB components",
+              "referenced_axes": [
+                "c"
+              ],
+              "elements": [
+                {
+                  "type": "channel",
+                  "id": "01a266b1-275a-73f3-806e-044a0a0ad39e",
+                  "name": "R"
+                },
+                {
+                  "type": "channel",
+                  "id": "01a266b1-275a-7c43-ac4f-444084691d0b",
+                  "name": "G"
+                },
+                {
+                  "type": "channel",
+                  "id": "01a266b1-275a-7ff4-9539-5e5707eb8ac7",
+                  "name": "B"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "coordinateTransformations": [
+        {
+          "type": "scale",
+          "scale": [
+            1,
+            1.996,
+            1.996
+          ],
+          "input": "01a266b1-275b-7f32-99c9-fdee1362f668",
+          "output": "01a266b1-275b-756f-82e8-824fb61bce5c"
+        }
+      ],
+      "data": [
+        {
+          "type": "array",
+          "path": {
+            "type": "zarr",
+            "format": "relative",
+            "href": "./0"
+          }
+        },
+        {
+          "type": "array",
+          "path": {
+            "type": "zarr",
+            "format": "relative",
+            "href": "./1"
+          },
+          "downsamplingTransformations": [
+            {
+              "type": "scale",
+              "scale": [
+                1.0,
+                2.0,
+                2.0
+              ]
+            }
+          ]
+        },
+        {
+          "type": "array",
+          "path": {
+            "type": "zarr",
+            "format": "relative",
+            "href": "./2"
+          },
+          "downsamplingTransformations": [
+            {
+              "type": "scale",
+              "scale": [
+                1.0,
+                4.0,
+                4.0
+              ]
+            }
+          ]
+        }
+      ],
+      "traits": [
+        {
+          "type": "color_image",
+          "model": "RGB",
+          "components": {
+            "R": "01a266b1-275a-73f3-806e-044a0a0ad39e",
+            "G": "01a266b1-275a-7c43-ac4f-444084691d0b",
+            "B": "01a266b1-275a-7ff4-9539-5e5707eb8ac7"
+          },
+          "color_space": "unknown"
+        },
+        {
+          "type": "biochemical_metadata",
+          "channel_info": [
+            {
+              "channel": "01a266b1-275a-73f3-806e-044a0a0ad39e",
+              "signal_type": "light-modulation",
+              "labeling": [
+                "dye"
+              ],
+              "entities": [
+                {
+                  "name": "hematoxylin",
+                  "role": "signal",
+                  "external_ids": [
+                    "CHEBI:51686"
+                  ]
+                },
+                {
+                  "name": "eosin Y",
+                  "role": "signal",
+                  "external_ids": [
+                    "CHEBI:52053"
+                  ]
+                },
+                {
+                  "name": "nucleus",
+                  "role": "observed-entity",
+                  "external_ids": [
+                    "GO:0005634"
+                  ]
+                },
+                {
+                  "name": "cytoplasm",
+                  "role": "observed-entity",
+                  "external_ids": [
+                    "GO:0005737"
+                  ]
+                }
+              ],
+              "relationships": [
+                {
+                  "subject": "hematoxylin",
+                  "relation": "labels",
+                  "object": "nucleus"
+                },
+                {
+                  "subject": "eosin Y",
+                  "relation": "labels",
+                  "object": "cytoplasm"
+                }
+              ],
+              "description": "H&E brightfield; this channel is one component of the RGB color image."
+            },
+            {
+              "channel": "01a266b1-275a-7c43-ac4f-444084691d0b",
+              "signal_type": "light-modulation",
+              "labeling": [
+                "dye"
+              ],
+              "entities": [
+                {
+                  "name": "hematoxylin",
+                  "role": "signal",
+                  "external_ids": [
+                    "CHEBI:51686"
+                  ]
+                },
+                {
+                  "name": "eosin Y",
+                  "role": "signal",
+                  "external_ids": [
+                    "CHEBI:52053"
+                  ]
+                },
+                {
+                  "name": "nucleus",
+                  "role": "observed-entity",
+                  "external_ids": [
+                    "GO:0005634"
+                  ]
+                },
+                {
+                  "name": "cytoplasm",
+                  "role": "observed-entity",
+                  "external_ids": [
+                    "GO:0005737"
+                  ]
+                }
+              ],
+              "relationships": [
+                {
+                  "subject": "hematoxylin",
+                  "relation": "labels",
+                  "object": "nucleus"
+                },
+                {
+                  "subject": "eosin Y",
+                  "relation": "labels",
+                  "object": "cytoplasm"
+                }
+              ],
+              "description": "H&E brightfield; this channel is one component of the RGB color image."
+            },
+            {
+              "channel": "01a266b1-275a-7ff4-9539-5e5707eb8ac7",
+              "signal_type": "light-modulation",
+              "labeling": [
+                "dye"
+              ],
+              "entities": [
+                {
+                  "name": "hematoxylin",
+                  "role": "signal",
+                  "external_ids": [
+                    "CHEBI:51686"
+                  ]
+                },
+                {
+                  "name": "eosin Y",
+                  "role": "signal",
+                  "external_ids": [
+                    "CHEBI:52053"
+                  ]
+                },
+                {
+                  "name": "nucleus",
+                  "role": "observed-entity",
+                  "external_ids": [
+                    "GO:0005634"
+                  ]
+                },
+                {
+                  "name": "cytoplasm",
+                  "role": "observed-entity",
+                  "external_ids": [
+                    "GO:0005737"
+                  ]
+                }
+              ],
+              "relationships": [
+                {
+                  "subject": "hematoxylin",
+                  "relation": "labels",
+                  "object": "nucleus"
+                },
+                {
+                  "subject": "eosin Y",
+                  "relation": "labels",
+                  "object": "cytoplasm"
+                }
+              ],
+              "description": "H&E brightfield; this channel is one component of the RGB color image."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "zarr_format": 3,
+  "node_type": "group"
+}

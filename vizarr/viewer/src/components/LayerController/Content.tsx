@@ -8,8 +8,9 @@ import AxisSliders from "./AxisSliders";
 import ChannelController from "./ChannelController";
 import Labels from "./Labels";
 import OpacitySlider from "./OpacitySlider";
+import RgbController from "./RgbController";
 
-import { useLayerState } from "../../hooks";
+import { useLayerState, useSourceData } from "../../hooks";
 import { range } from "../../utils";
 
 const Details = styled(AccordionDetails)`
@@ -20,6 +21,7 @@ const Details = styled(AccordionDetails)`
 
 function Content() {
   const [layer] = useLayerState();
+  const [sourceData] = useSourceData();
   const nChannels = layer.layerProps.selections.length;
   return (
     <Details>
@@ -36,20 +38,26 @@ function Content() {
           </Grid>
         </Grid>
         <AxisSliders />
-        <Grid container justifyContent="space-between">
-          <Grid size={{ xs: 3 }}>
-            <Typography variant="caption">channels:</Typography>
-          </Grid>
-          <Grid size={{ xs: 1 }}>
-            <AddChannelButton />
-          </Grid>
-        </Grid>
-        <Divider />
-        <Grid>
-          {range(nChannels).map((i) => (
-            <ChannelController channelIndex={i} key={i} />
-          ))}
-        </Grid>
+        {sourceData.rfc7_color ? (
+          <RgbController />
+        ) : (
+          <>
+            <Grid container justifyContent="space-between">
+              <Grid size={{ xs: 3 }}>
+                <Typography variant="caption">channels:</Typography>
+              </Grid>
+              <Grid size={{ xs: 1 }}>
+                <AddChannelButton />
+              </Grid>
+            </Grid>
+            <Divider />
+            <Grid>
+              {range(nChannels).map((i) => (
+                <ChannelController channelIndex={i} key={i} />
+              ))}
+            </Grid>
+          </>
+        )}
         {layer.labels?.length && (
           <>
             <Grid container justifyContent="space-between">

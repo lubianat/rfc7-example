@@ -434,8 +434,11 @@ export function rfc8LabelSources(attrs: zarr.Attributes): string[] | undefined {
 
 /** RFC-7 biochemical_metadata for one channel. */
 export type Rfc7Bio = {
-  entities: { name: string; role: string; external_ids?: string[] }[];
+  entities: { name: string; role?: string; external_ids?: string[] }[];
   relationships?: { subject: string; relation: string; object: string }[];
+  signal_type?: string;
+  labeling?: string[];
+  description?: string;
 };
 
 /** RFC-7 channel: identity (Element id / name) plus optional biochemical_metadata. */
@@ -443,9 +446,21 @@ export type Rfc7Channel = {
   id: string;
   name?: string;
   bio?: Rfc7Bio;
-  acquisition?: Record<string, unknown>; // fluorescence acquisition extension, bands flattened
-  organism?: { name: string; external_ids?: string[] }; // node-level `sample` trait
 };
+
+/** RFC-7 `color_image`: channel indices of R, G, B and the color space ("unknown" if absent or unrecognised). */
+export type Rfc7Color = {
+  components: [number, number, number];
+  color_space: "srgb" | "srgb-linear" | "unknown";
+  full_range: boolean; // no other rendering metadata: one shared window over the dtype range
+};
+
+/** Full value range of a dtype, the RFC-7 shared window for color components (floats: 0-1). */
+export function dtypeRange(dtype: string): [number, number] {
+  const bits = Number(/^u?int(\d+)$/i.exec(dtype)?.[1]);
+  if (!bits) return [0, 1];
+  return /^uint/i.test(dtype) ? [0, 2 ** bits - 1] : [-(2 ** (bits - 1)), 2 ** (bits - 1) - 1];
+}
 
 /** RFC-7 labelled interval on an axis (index space at scale 0, half-open). */
 export type Rfc7Interval = { id?: string; start: number; stop: number; label?: string; bio?: Rfc7Bio };
@@ -456,16 +471,6 @@ export type Rfc7Interval = { id?: string; start: number; stop: number; label?: s
  * `biochemical_metadata` -> per-channel entities/relationships. RFC-8 `.../labels` extension trait colors and
  * `embedded_labels` nodes are passed through for the label layers.
  */
-/** Fluorescence entry -> flat fields: excitation {center, unit} -> excitation: "555 nanometer". */
-function flatBands(e: Rfc8): Record<string, unknown> {
-  const band = (b: Rfc8) => `${b.center ?? `${b.min}–${b.max}`}${b.width ? ` ±${b.width / 2}` : ""} ${b.unit}`;
-  return Object.fromEntries(
-    Object.entries(e)
-      .filter(([k]) => k !== "channel")
-      .map(([k, v]) => [k, typeof v === "object" && v && "unit" in v ? band(v) : v]),
-  );
-}
-
 function fromRfc8(ome: Rfc8): zarr.Attributes {
   const traits: Rfc8[] = ome.traits ?? [];
   // RFC-7: Coordinates objects live in the coordinate system; channel Elements give ids + names
@@ -476,9 +481,10 @@ function fromRfc8(ome: Rfc8): zarr.Attributes {
   // RFC-8 reference: short-form id string or {type, ref}
   const refId = (r: Rfc8): string | undefined => (typeof r === "string" ? r : r?.ref);
   const byChannel = (t: Rfc8) => {
-    const unknown = (t?.channels ?? []).filter((c: Rfc8) => !ids.includes(refId(c.channel) ?? ""));
+    const entries: Rfc8[] = t?.channel_info ?? t?.channels ?? []; // built-in biochemical_metadata: channel_info
+    const unknown = entries.filter((c: Rfc8) => !ids.includes(refId(c.channel) ?? ""));
     if (unknown.length) console.warn(`${t.type}: channel refs not in coordinates elements`, unknown);
-    return ids.map((id) => (t?.channels ?? []).find((c: Rfc8) => refId(c.channel) === id));
+    return ids.map((id) => entries.find((c: Rfc8) => refId(c.channel) === id));
   };
   // v2: one transform multiscale -> physical (scale, or sequence of scale + translation), and
   // per-array downsamplingTransformations into level-0 array space; fold back to 0.5 per-level scales
@@ -518,18 +524,34 @@ function fromRfc8(ome: Rfc8): zarr.Attributes {
     // ponytail: partial rendering -> ignore it all and use data-derived defaults
     console.warn("default_rendering does not cover every channel; using defaults", rendering);
   }
-  const bio = traits.find((t) => String(t.type).endsWith("/biochemical_metadata"));
+  // RFC-7 color_image: R, G, B components as one color image; without other rendering metadata,
+  // show them in pure red/green/blue, additive, one shared window (filled in from the dtype in ome.ts)
+  const color = traits.find((t) => t.type === "color_image" && t.model === "RGB");
+  const comps = ["R", "G", "B"].map((k) => ids.indexOf(refId(color?.components?.[k]) ?? ""));
+  if (color && comps.every((i) => i >= 0) && new Set(comps).size === 3) {
+    const cs = color.color_space;
+    out.rfc7_color = {
+      components: comps as [number, number, number],
+      color_space: cs === "srgb" || cs === "srgb-linear" ? cs : "unknown",
+      full_range: !out.omero,
+    } satisfies Rfc7Color;
+    out.omero ??= {
+      rdefs: { model: "color" },
+      channels: ids.map((_, i) => ({
+        label: names[i] ?? `${i}`,
+        color: ["FF0000", "00FF00", "0000FF"][comps.indexOf(i)] ?? "FFFFFF",
+        active: comps.includes(i),
+        window: { min: 0, max: 1, start: 0, end: 1 }, // placeholder, replaced by the dtype range
+      })),
+    };
+  }
+  const bio = traits.find((t) => t.type === "biochemical_metadata" || String(t.type).endsWith("/biochemical_metadata"));
   const bios = bio ? byChannel(bio) : [];
-  const fluo = traits.find((t) => String(t.type).endsWith("/fluorescence"));
-  const fluos = fluo ? byChannel(fluo) : [];
-  const sample = traits.find((t) => String(t.type).endsWith("/sample"));
   out.rfc7_channels = ids.map(
     (id, i): Rfc7Channel => ({
       id,
       name: names[i],
-      bio: bios[i] && { entities: bios[i].entities ?? [], relationships: bios[i].relationships },
-      acquisition: fluos[i] && flatBands(fluos[i]),
-      organism: sample?.organism,
+      bio: bios[i] && { ...bios[i], entities: bios[i].entities ?? [] },
     }),
   );
   const intervals: Record<string, Rfc7Interval[]> = {};

@@ -410,7 +410,13 @@ export async function loadOmeMultiscales(
     rfc7_channels?: utils.Rfc7Channel[];
     rfc7_intervals?: Record<string, utils.Rfc7Interval[]>;
     rfc8_labels?: string[];
+    rfc7_color?: utils.Rfc7Color;
   };
+  const color = rfc7.rfc7_color;
+  if (color?.full_range) {
+    // RFC-7 color_image: components are display values, one shared window over the dtype range
+    for (const i of color.components) meta.contrast_limits[i] = utils.dtypeRange(data[0].dtype);
+  }
   if (rfc7.rfc7_names && !utils.isOmeMultiscales(attrs)) {
     meta.names = rfc7.rfc7_names;
     meta.name = undefined; // use the layer name (e.g. collection node name) over "Image"
@@ -443,6 +449,7 @@ export async function loadOmeMultiscales(
     name: meta.name ?? name,
     rfc7: rfc7.rfc7_channels,
     rfc7_intervals: rfc7.rfc7_intervals,
+    rfc7_color: color,
     labels: await Promise.all([
       ...labels.map((name) => loadOmeImageLabel(grp.resolve("labels"), name, selectedCoordinateSystem.name)),
       ...(rfc7.rfc8_labels ?? []).map((href) =>

@@ -1,0 +1,286 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/rfc7-example/multiscale.json",
+  "$comment": "Draft RFC-8 v2 multiscale node with RFC-7 coordinates and built-in traits, as written by this repo. Rules a schema can't express (id uniqueness, references resolving, element counts) are checked by the validator's rfc7.js and add_rfc7.py.",
+  "type": "object",
+  "required": [
+    "version",
+    "type",
+    "id",
+    "coordinateSystems",
+    "coordinateTransformations",
+    "data"
+  ],
+  "properties": {
+    "version": {
+      "type": "string"
+    },
+    "type": {
+      "const": "multiscale"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9._-]+$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "extensionManifest": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "version",
+          "schemas"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "mustUnderstand": {
+            "type": "boolean"
+          },
+          "schemas": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": [
+                "type",
+                "url"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "coordinateSystems": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/coordinate_system"
+      }
+    },
+    "coordinateTransformations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "type",
+          "input",
+          "output"
+        ]
+      }
+    },
+    "data": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "type",
+          "path"
+        ],
+        "properties": {
+          "type": {
+            "const": "array"
+          },
+          "path": {
+            "$ref": "builtin.json#/$defs/Path"
+          },
+          "downsamplingTransformations": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "type"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "traits": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "type"
+        ],
+        "properties": {
+          "type": {
+            "type": "string"
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "biochemical_metadata"
+                }
+              }
+            },
+            "then": {
+              "$ref": "builtin.json#/$defs/biochemical_metadata"
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "color_image"
+                }
+              }
+            },
+            "then": {
+              "$ref": "builtin.json#/$defs/color_image"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "$defs": {
+    "coordinate_system": {
+      "type": "object",
+      "required": [
+        "type",
+        "id",
+        "axes"
+      ],
+      "properties": {
+        "type": {
+          "const": "coordinate_system"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9._-]+$"
+        },
+        "name": {
+          "type": "string"
+        },
+        "axes": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "coordinates": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/coordinates"
+          }
+        }
+      }
+    },
+    "coordinates": {
+      "type": "object",
+      "required": [
+        "type",
+        "id",
+        "referenced_axes"
+      ],
+      "properties": {
+        "type": {
+          "const": "coordinates"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9._-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "referenced_axes": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string"
+          }
+        },
+        "elements": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "type",
+              "id"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "enum": [
+                  "channel",
+                  "element"
+                ]
+              },
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9._-]+$"
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        "intervals": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "type",
+              "id",
+              "start",
+              "stop"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "const": "interval"
+              },
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9._-]+$"
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "start": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "stop": {
+                "type": "integer",
+                "minimum": 1
+              }
+            }
+          }
+        }
+      },
+      "not": {
+        "required": [
+          "elements",
+          "intervals"
+        ]
+      },
+      "description": "elements or intervals, not both; with neither, elements are implied by referenced_axes (no ids)"
+    }
+  }
+}

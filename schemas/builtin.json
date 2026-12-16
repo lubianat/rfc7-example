@@ -1,0 +1,261 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/rfc7-example/builtin.json",
+  "$comment": "RFC-7 built-in traits (draft); validated by add_rfc7.check_builtin, not via extensionManifest",
+  "$defs": {
+    "biochemical_metadata": {
+      "description": "RFC-7 built-in trait: what each channel shows.",
+      "type": "object",
+      "required": [
+        "type",
+        "channel_info"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "biochemical_metadata"
+        },
+        "channel_info": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ChannelInfo"
+          }
+        }
+      }
+    },
+    "ChannelInfo": {
+      "type": "object",
+      "required": [
+        "channel",
+        "entities"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "channel": {
+          "$ref": "#/$defs/Reference"
+        },
+        "entities": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Entity"
+          }
+        },
+        "relationships": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Relationship"
+          }
+        },
+        "signal_type": {
+          "type": "string",
+          "anyOf": [
+            {
+              "enum": [
+                "fluorescence",
+                "luminescence",
+                "light-modulation",
+                "x-ray",
+                "electron",
+                "ion"
+              ]
+            },
+            {
+              "pattern": "^[a-z][a-z0-9+.-]*://"
+            }
+          ]
+        },
+        "labeling": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "anyOf": [
+              {
+                "enum": [
+                  "intrinsic",
+                  "extrinsic",
+                  "genetically-encoded",
+                  "dye",
+                  "antibody",
+                  "affinity-reagent",
+                  "hybridization-probe",
+                  "metabolic",
+                  "predicted"
+                ]
+              },
+              {
+                "pattern": "^[a-z][a-z0-9+.-]*://"
+              }
+            ]
+          }
+        },
+        "description": {
+          "type": "string"
+        }
+      }
+    },
+    "Entity": {
+      "type": "object",
+      "required": [
+        "name"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "role": {
+          "type": "string",
+          "anyOf": [
+            {
+              "enum": [
+                "signal",
+                "target",
+                "observed-entity"
+              ]
+            },
+            {
+              "pattern": "^[a-z][a-z0-9+.-]*://"
+            }
+          ]
+        },
+        "external_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "anyOf": [
+              {
+                "pattern": "^[A-Za-z0-9._]+:[^/].*$"
+              },
+              {
+                "format": "uri",
+                "pattern": "^[a-z][a-z0-9+.-]*://"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "Relationship": {
+      "type": "object",
+      "required": [
+        "subject",
+        "relation",
+        "object"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "subject": {
+          "type": "string"
+        },
+        "relation": {
+          "type": "string",
+          "anyOf": [
+            {
+              "enum": [
+                "binds",
+                "labels",
+                "fused-to",
+                "located-in",
+                "reports-on"
+              ]
+            },
+            {
+              "pattern": "^[a-z][a-z0-9+.-]*://"
+            }
+          ]
+        },
+        "object": {
+          "type": "string"
+        }
+      }
+    },
+    "Reference": {
+      "oneOf": [
+        {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9._-]+$"
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "ref"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "type": "string"
+            },
+            "ref": {
+              "type": "string"
+            },
+            "path": {
+              "$ref": "#/$defs/Path"
+            }
+          }
+        }
+      ]
+    },
+    "Path": {
+      "type": "object",
+      "required": [
+        "type",
+        "format",
+        "href"
+      ],
+      "properties": {
+        "type": {
+          "type": "string"
+        },
+        "format": {
+          "type": "string"
+        },
+        "href": {
+          "type": "string"
+        }
+      }
+    },
+    "color_image": {
+      "description": "RFC-7 built-in trait: three channels form one RGB image. color_space is any string (readers treat unrecognised values as \"unknown\").",
+      "type": "object",
+      "required": [
+        "type",
+        "model",
+        "components"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "color_image"
+        },
+        "model": {
+          "const": "RGB"
+        },
+        "components": {
+          "type": "object",
+          "required": [
+            "R",
+            "G",
+            "B"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "R": {
+              "$ref": "#/$defs/Reference"
+            },
+            "G": {
+              "$ref": "#/$defs/Reference"
+            },
+            "B": {
+              "$ref": "#/$defs/Reference"
+            }
+          }
+        },
+        "color_space": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

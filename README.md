@@ -1,18 +1,46 @@
-# RFC-8 + RFC-7 worked example (IDR image 6001240, idr0062 Blin et al.)
+# RFC-7 (Channel-Level Metadata) worked examples on an RFC-8 base
+
+> [!CAUTION]
+> **UNSTABLE: the underlying model may change at any time.** Everything here (the RFC-8 base, the RFC-7
+> layout, the trait schemas, the vocabulary and the example files) follows drafts under active discussion.
+> Field names, structure and allowed values can change without notice, and files written today may stop
+> validating or displaying tomorrow. Do not use this format for real data or build tools against it.
+
+**Online:** https://tiago.bio.br/rfc7-example/ (viewer, validator and all examples; see [Deploy](#deploy)).
 
 > **Status: initial RFC-7 prototype, built on an imaginary base.** These examples do not follow any
 > released RFC or OME-NGFF spec. The RFC-8 layer follows RFC-8 v2 (2026-11-17, under review):
-> collection/multiscale nodes, `data` arrays with `downsamplingTransformations`, `{type, ref, path}`
-> references, camelCase keys, URI-typed traits with an `extensionManifest`. Labels are deferred to a
-> sub-RFC in v2, so here they are a placeholder `https://example.org/embedded-labels/labels` trait. The RFC-7
-> parts will be rebased on whatever collection + extension mechanism RFC-8 settles on.
+> multiscale nodes, `data` arrays with `downsamplingTransformations`, `{type, ref, path}`
+> references, camelCase keys, URI-typed traits with an `extensionManifest`. The RFC-7
+> parts will be rebased on whatever extension mechanism RFC-8 settles on.
 >
-> The RFC-7 layout follows the Channel-Level Metadata draft: `coordinateSystems[].coordinates` holds Coordinates objects (`referenced_axes` + `elements` or `intervals`), traits reference channels by id string; plus a placeholder `acquisition/fluorescence` trait with demo wavelengths.
+> The RFC-7 layout follows the Channel-Level Metadata draft (D3): `coordinateSystems[].coordinates` holds
+> Coordinates objects (`referenced_axes` + `elements` or `intervals`), and traits reference them by id.
+> `biochemical_metadata` and `color_image` are the RFC's **built-in** traits (validated against `schemas/builtin.json`). Every `https://example.org/...` trait is a **placeholder**
+> extension: `default_rendering` (rendering is deferred to another RFC; kept so the viewer has colors),
+> `developmental_stage`, `normalization` statistics, `timestamps` and
+> `key_value_annotations` (RFC-7 defines how to attach them, not their schemas).
 >
-> Scope within RFC-7: **`coordinates`** (channel/axis references) and **`biochemical_metadata`** are the
-> core. **`default_rendering`** is a stretch goal. The
-> **labels** (`embedded_labels`, segmentations) and the **collection**
-> are not official and not part of RFC-7. They are included only to show the RFC-7 pieces in a realistic context.
+> Not covered yet: references into another document (`path`), labels and collections (waiting for the
+> labels RFC). ICC profiles are deferred in RFC-7, so no example stores one.
+
+## RFC-7 coverage
+
+| RFC-7 feature | Example |
+|---|---|
+| channel elements, `referenced_axes: ["c"]` | `rfc7_1_coordinates`, `rfc7_candida`, `rfc7_dca`, `rfc7_ablation` |
+| implicit unary axis, `referenced_axes: []` | `rfc7_zebrahub` (t, y, x; no `c` axis) |
+| `element` type over `["t"]` | `rfc7_dca` |
+| Coordinates object without listed elements (addressed as a whole) | `rfc7_dca` (`["c", "t"]`) |
+| intervals | `rfc7_1_coordinates` (z), `rfc7_zebrahub` (t, somite stages), `rfc7_ablation` (t, before/after an event) |
+| trait referencing intervals | `rfc7_zebrahub` (`developmental_stage`) |
+| whole Coordinates object, inline values | `rfc7_dca` (per-channel statistics, timestamps) |
+| whole Coordinates object, Zarr array values | `rfc7_dca` (`./stats/<stat>`, shape [c, t]) |
+| full-form Reference `{type, ref}` | `rfc7_dca` (c×t statistics) |
+| `biochemical_metadata`: entities, relationships, `signal_type`, `labeling` | `rfc7_2_bio`, `rfc7_candida`, `rfc7_zebrahub`, `rfc7_dca`, `rfc7_ablation` |
+| `description`; conversion from DCA v0.2 | `rfc7_dca` |
+| `color_image`, `color_space: "unknown"` / `"srgb"` | `rfc7_cmu1_unknown`, `rfc7_cmu1_srgb` |
+| one `biochemical_metadata` entry per color component | `rfc7_cmu1_*` (H&E) |
 
 ## Hydrate
 
@@ -21,44 +49,43 @@ The repo ships the source image (`6001240_labels.zarr`) in full, but only the
 
 ```sh
 uv run to_rfc8.py && uv run --with zarr --with scipy --with jsonschema add_rfc7.py
+uv run --with zarr --with jsonschema dca.py   # source committed in 001-mini/
+uv run --with zarr --with jsonschema --with tifffile --with imagecodecs --with pillow cmu1.py   # downloads CMU-1.svs (177 MB)
+uv run --with zarr --with jsonschema ablation.py   # downloads a 100 MB LIF
 ```
+
+`zebrahub.py` and `candida.py` need their sources (see below).
 
 This rebuilds every output from scratch, so ids (UUIDv7) differ from the committed ones.
 
 ## Examples
 
-- `to_rfc8.py` -> `rfc8_collection.zarr/`: RFC-8 collection with nodes `image/` (with its original
-  segmentation embedded at `image/labels/0`), `seg_dapi/` and `seg_laminb1/` (simple Otsu segmentations).
-  `seg_dapi`/`seg_laminb1` are z,y,x and show the **implicit channel** (`referenced_axes: []`,
-  one channel element); `default_seg` keeps the original size-1 `c` axis (explicit form).
-- `add_rfc7.py` -> five cumulative RFC-7 examples:
+- `to_rfc8.py` -> `rfc8_image.zarr/`: the image as an RFC-8 multiscale (omero rendering kept as a
+  trait; the source's embedded segmentation is left out).
+- `add_rfc7.py` -> three cumulative RFC-7 examples:
 
-| Output | Root | Adds |
-|---|---|---|
-| `rfc7_1_coordinates.zarr` | multiscale | image only: `coordinates` inside the coordinate system (channel elements, z interval); omero rendering dropped |
-| `rfc7_2_bio.zarr` | multiscale | + `biochemical_metadata` extension |
-| `rfc7_3_rendering.zarr` | multiscale | + `default_rendering` (omero rendering, channels by UUID) |
-| `rfc7_4_labels.zarr` | multiscale | + embedded default segmentation (`labels/0`, `embedded_labels` extension, with its `biochemical_metadata`) |
-| `rfc7_5_collection.zarr` | collection | + collection: the image as `image/`, new `seg_dapi/`, `seg_laminb1/` nodes and `scene` |
+| Output | Adds |
+|---|---|
+| `rfc7_1_coordinates.zarr` | `coordinates` inside the coordinate system (channel elements, z interval); omero rendering dropped |
+| `rfc7_2_bio.zarr` | + built-in `biochemical_metadata` |
+| `rfc7_3_rendering.zarr` | + `default_rendering` (omero rendering, channels by UUID) |
 
 ## ⚠️ Demo values, not real metadata
 
 Some fields were filled in **only to demonstrate the format**. They may not match the original acquisition:
 
-- **Channel fluorophores and wavelengths** (`fluorescence` trait excitation/emission):
-  not present in the TIFF metadata. DAPI uses textbook peaks (ex 358 / em 461 nm). The LaminB1 secondary
-  antibody dye is unknown; **Alexa Fluor 555 (ex 555 / em 565 nm) is assumed**. The same assumed dye is the
-  LaminB1 `signal` entity (and its `labels` relationship) in `biochemical_metadata`.
+- **LaminB1 signal entity**: the secondary antibody's dye is not in the source metadata;
+  **"anti-Lamin B1, Alexa Fluor 555" is assumed** (the `signal` entity and its `binds` relationship).
 - All extension namespaces (`https://example.org/...`) are placeholders.
 
 ## Zebrahub time-lapse example
 
 `zebrahub.py` -> `rfc7_zebrahub.zarr`: draft RFC-8 multiscale of Zebrahub **ZSNS001** (z max-projection,
-low-res; H2A.Z-mCherry nuclei, t,c,y,x, 791 frames) with RFC-7 `coordinates` for the channel and a **time
-axis with somite-stage intervals**, `default_rendering`, and `biochemical_metadata` (channel only), a
-placeholder `developmental-stage` extension annotating each interval with a ZFS stage (`ZFS:0000023`
-1-4 somites ... `ZFS:0000028` 26+ somites), and a placeholder `sample` trait with the organism
-(`NCBITaxon:7955`; the IDR examples carry `NCBITaxon:10090`).
+low-res; H2A.Z-mCherry nuclei, 791 frames). The source's size-1 `c` axis is dropped (t, y, x), so the
+single channel is an **implicit unary axis**: a Coordinates object with `referenced_axes: []` and one
+`channel` element, which `default_rendering` and `biochemical_metadata` reference as usual. The **time
+axis has somite-stage intervals**, each annotated by a placeholder `developmental_stage` trait with a ZFS
+stage (`ZFS:0000023` 1-4 somites ... `ZFS:0000028` 26+ somites).
 
 > ⚠️ **Demo time mapping.** The source has no time unit and its frame -> hpf mapping is unknown. Intervals
 > assume a linear 10.33 hpf (frame 0) -> 24 hpf (last frame) and Kimmel et al. (1995) stage start times.
@@ -75,15 +102,13 @@ each stage; the stage name below it opens a popover with its ZFS term).
 
 `candida.py` -> `rfc7_candida.zarr`: image 0 of BioImage Archive **S-BIAD1286** (expanded *C. albicans*,
 t,c,z,y,x, 2 channels), resolution levels 2-3 only (31 MB; levels 0-1 are left out). It carries RFC-7
-`coordinates` for the two channels, `default_rendering` (from `omero`), `biochemical_metadata`,
-`fluorescence` (acquisition mode only) and a `sample` trait (`NCBITaxon:5476`).
+`coordinates` for the two channels, `default_rendering` (from `omero`) and `biochemical_metadata`.
 
 The image is Fig. 2A of the paper. Channel names are the Zeiss track labels from `omero`:
 `AF5942-T1` is BodipyTR Ceramide (target lipid, `CHEBI:18059`) and `DAPI2-T3` is the DyLight 405
-NHS-ester pan-label (target protein, `CHEBI:36080`). Neither dye has a ChEBI term. No `observed_entity` is
+NHS-ester pan-label (target protein, `CHEBI:36080`). Neither dye has a ChEBI term. No `observed-entity` is
 given: what the stains show (e.g. mitochondria) is the paper's reading of the figure, not a channel fact.
-Excitation and emission bands are
-not given per image, so they are left out. Scales are gel (post-expansion) units, not
+Scales are gel (post-expansion) units, not
 rescaled for the ~4.2x expansion.
 
 Source: https://www.ebi.ac.uk/biostudies/bioimages/studies/S-BIAD1286. Cite Reza et al., *J Cell Sci* 137,
@@ -91,31 +116,142 @@ jcs262046 (2024), https://doi.org/10.1242/jcs.262046 (CC BY 4.0). Build (downloa
 `uv run --with zarr --with scipy --with jsonschema candida.py`. View:
 [rfc7_candida](http://localhost:5173/?source=http://localhost:8003/rfc7_candida.zarr).
 
-## Viewer
+## Organoid time-lapse with DCA metadata (beyond channels)
 
-`vizarr/` is a vendored copy of [biongff/vizarr](https://github.com/biongff/vizarr) (MIT, license kept)
-with draft RFC-8/RFC-7 support; see `vizarr/VENDORED.md`.
+`dca.py` -> `rfc7_dca.zarr`: a mouse intestinal organoid (Liberali lab LS1 light-sheet, deconvolved,
+z max-projection; t, c, z, y, x = 5, 2, 1, 389, 610). The source carries Dynamic Cell Atlas (DCA) v0.2
+metadata (`dca` attribute), converted to RFC-7:
 
-### See the metadata in vizarr
+- `dca.channels` -> `biochemical_metadata`, following the RFC's conversion table (`channel_type` ->
+  `signal_type`, `marker_type: endogenous_tag` -> `labeling: ["genetically-encoded"]`, `marker` -> `signal`
+  entity, `biological_target` -> `observed-entity` with a GO term, `description` kept).
+- Three Coordinates objects: `channels` (`["c"]`), `timepoints` (`["t"]`, `element`s) and
+  `channel x timepoint` (`["c", "t"]`, no listed elements: they are implied by `referenced_axes` and only
+  addressed through the Coordinates object, as the c×t statistics do).
+- `dca.normalization_statistics` -> two placeholder `normalization` traits, each referencing a *whole*
+  Coordinates object: per-channel statistics inline (`"coordinates": "<channels id>"`, one value per
+  channel), and per channel×timepoint statistics in Zarr arrays `./stats/<stat>` of shape [2, 5] (full-form
+  `{"type": "coordinates", "ref": ...}`; `mean[c, t]` is the value for that pair).
+- `dca.acquisition.timestamps` -> a placeholder `timestamps` trait on `timepoints` (Unix seconds).
 
-Needs Node.js + pnpm, and hydrated examples (see [Hydrate](#hydrate)).
+The source (`001-mini/deconv_mip-z.ome.zarr`, 2.8 MB) is committed. Cite de Medeiros et al., *Nat Commun*
+(2022), https://doi.org/10.1038/s41467-022-32465-z (dataset license CC BY 4.0, per its DCA metadata). View:
+[rfc7_dca](http://localhost:5173/?source=http://localhost:8003/rfc7_dca.zarr).
+
+## Laser ablation: an event on the time axis
+
+`ablation.py` -> `rfc7_ablation.zarr`: a Ca²⁺ wave in an *Arabidopsis* root (GCaMP3 + transmitted light;
+t, c, y, x = 270, 2, 300, 600) after one cortex cell is destroyed with a laser. It is the Fig. 1D wild type
+of BioImage Archive **S-BIAD1521**. The archive's pages only describe the ablation protocol in prose; the
+per-image timing, laser and target region are in the header of the Leica `.lif` file.
+
+The file holds one FRAP run in three parts. "Pre" (10 frames) and "Pb1" (260 frames) share a pixel grid
+and are joined along `t`. The 5 "Bleach" frames are zoomed in 23x on the target cell, so only their metadata
+is kept. Beyond the channels and their `biochemical_metadata`, the example has two things:
+
+- **Intervals** `pre-ablation` [0, 10) and `post-ablation` [10, 270): plain RFC-7 targets that say where the
+  ablation happened.
+- **One `key_value_annotations` trait** (placeholder): the original LIF metadata flattened to
+  `"Parent|Child #2|Attribute": "value"` pairs, like the `OriginalMetadata` annotations that Bio-Formats writes
+  in OME-XML. The few settings that differ between the three parts are prefixed with the part's name, e.g.
+  `FRAP Bleach Series03|...` for the ablation.
+
+The timing, laser and region of the ablation are in those pairs as Leica wrote them, not interpreted. The `t` axis
+has no unit and scale 1 (frame index), because the ablation leaves a 4.6 s gap in otherwise 0.77 s steps; the
+raw time stamps are in the pairs (`TimeStampList`). Saved presets that mostly repeat the active settings are left
+out; empty `SKIP` in `ablation.py` to include them.
+
+Source: https://www.ebi.ac.uk/biostudies/BioImages/studies/S-BIAD1521 (CC0). Cite Ma et al., *EMBO Rep* 26,
+3187–3203 (2025), https://doi.org/10.1038/s44319-025-00471-z. View:
+[rfc7_ablation](http://localhost:5173/?source=http://localhost:8003/rfc7_ablation.zarr) (opens 30 frames after the
+ablation; the T slider marks where it happened, and the ablated cell is the dark spot on the right).
+
+## Color images: CMU-1 H&E (`color_image`)
+
+`cmu1.py` -> two stores of one 1000 x 1000 crop of **CMU-1.svs** (Aperio H&E, OpenSlide test data,
+CC0), at pyramid level 1 (4x, 1.996 µm/px from the slide's `MPP = 0.4990`), as c, y, x with 3 levels. The
+R, G and B channel elements are grouped by `color_image`. Each component gets the same
+`biochemical_metadata` entry (hematoxylin `CHEBI:51686`, eosin Y `CHEBI:52053`; `light-modulation`, `dye`),
+because RFC-7 says a component's entry describes the whole color image.
+
+| Store | Pixels | `color_space` |
+|---|---|---|
+| `rfc7_cmu1_unknown.zarr` | raw scanner RGB; the slide's ICC profile is dropped, as OME-Zarr conversions do today | `unknown` |
+| `rfc7_cmu1_srgb.zarr` | the same pixels converted through the slide's "ScanScope v1" ICC profile to sRGB at export (LittleCMS via Pillow, relative colorimetric) | `srgb` |
+
+The ICC conversion changes 99.9% of the pixels (`cmu1.py` prints this). In the analysis done while
+drafting the RFC (not reproduced by `cmu1.py`), the median difference over tissue between the first two was
+ΔE₀₀ ≈ 3.2, above the ~2 "visible" threshold for 96% of tissue pixels. That is the color
+calibration lost when a profile is dropped. The profile itself is never stored, because RFC-7 defers ICC.
+Both crops were checked pixel-for-pixel against the ones made during the RFC discussion.
+
+A reader displays both as sRGB. The `srgb` file has been converted and says so; the `unknown` file shows
+the scanner's colors, which are a little off, and admits it doesn't know.
+
+Source: https://openslide.cs.cmu.edu/download/openslide-testdata/Aperio/CMU-1.svs (CC0). View:
+[unknown](http://localhost:5173/?source=http://localhost:8003/rfc7_cmu1_unknown.zarr),
+[srgb](http://localhost:5173/?source=http://localhost:8003/rfc7_cmu1_srgb.zarr).
+
+## Viewer and validator
+
+Two vendored tools read the draft metadata. Both run locally against the same data server:
+
+- `vizarr/`: a copy of [biongff/vizarr](https://github.com/biongff/vizarr) (MIT, license kept)
+  with draft RFC-8/RFC-7 support; see `vizarr/VENDORED.md`.
+- `validator/`: a copy of [ome/ome-ngff-validator](https://github.com/ome/ome-ngff-validator)
+  (BSD-2-Clause, license kept); see `validator/VENDORED.md`. It checks each `zarr.json` against
+  `schemas/multiscale.json` (the RFC-8 node and RFC-7 `coordinates`), `schemas/builtin.json` (built-in
+  traits) and the extension schemas, then applies the RFC-7 rules a schema can't express: unique ids,
+  element counts against the array shape, interval ranges, and references resolving to a channel,
+  element, interval or Coordinates object. Each result page links to the dataset in the vizarr.
+
+### Run
+
+Needs Node.js, pnpm, and hydrated examples (see [Hydrate](#hydrate)).
 
 ```sh
-npx http-server -p 8003 --cors      # terminal 1, in this folder: serves the .zarr examples
-cd vizarr && pnpm install && pnpm dev   # terminal 2: viewer on http://localhost:5173
+npx http-server -p 8003 --cors                  # terminal 1, in this folder: serves the .zarr examples
+cd vizarr && pnpm install && pnpm dev           # terminal 2: viewer on http://localhost:5173
+cd validator && npm install && npm run dev      # terminal 3: validator on http://localhost:5174
 ```
 
-Then open (ports as above; vite picks the next free port if 5173 is taken):
+The links below assume these ports (vite picks the next free port if 5173 is taken; the validator
+always uses 5174 and stops if it is taken).
 
-- [RFC-7 + bio](http://localhost:5173/?source=http://localhost:8003/rfc7_2_bio.zarr) ([`zarr.json`](rfc7_2_bio.zarr/zarr.json)): channel names from the channel elements, id and biochemical metadata in the popover
-- [RFC-7 multiscale, full mock](http://localhost:5173/?source=http://localhost:8003/rfc7_4_labels.zarr) ([`zarr.json`](rfc7_4_labels.zarr/zarr.json)): + `default_rendering`, fluorescence acquisition, organism and the embedded segmentation as a label layer
-- [RFC-7 + RFC-8, split segmentation](http://localhost:5173/?source=http://localhost:8003/rfc7_5_collection.zarr) ([`zarr.json`](rfc7_5_collection.zarr/zarr.json), nodes: [`image`](rfc7_5_collection.zarr/image/zarr.json), [`seg_dapi`](rfc7_5_collection.zarr/seg_dapi/zarr.json), [`seg_laminb1`](rfc7_5_collection.zarr/seg_laminb1/zarr.json)): collection: image + `seg_dapi` / `seg_laminb1` as label layers
-- [RFC-7 Candida](http://localhost:5173/?source=http://localhost:8003/rfc7_candida.zarr) ([`zarr.json`](rfc7_candida.zarr/zarr.json)): real 3D data, two channels with biochemical metadata from the paper
-- [RFC-7 Zebrahub](http://localhost:5173/?source=http://localhost:8003/rfc7_zebrahub.zarr) ([`zarr.json`](rfc7_zebrahub.zarr/zarr.json)): time intervals as T slider marks, stage popover with ZFS terms
+| Example | Online | Local | What to look for |
+|---|---|---|---|
+| RFC-8 base | [view](https://tiago.bio.br/rfc7-example/viewer/?source=https://tiago.bio.br/rfc7-example/data/rfc8_image.zarr) · [validate](https://tiago.bio.br/rfc7-example/validator/?source=https://tiago.bio.br/rfc7-example/data/rfc8_image.zarr) | [view](http://localhost:5173/?source=http://localhost:8003/rfc8_image.zarr) · [validate](http://localhost:5174/?source=http://localhost:8003/rfc8_image.zarr) · [`zarr.json`](rfc8_image.zarr/zarr.json) | the image as an RFC-8 multiscale, no RFC-7 |
+| RFC-7 coordinates | [view](https://tiago.bio.br/rfc7-example/viewer/?source=https://tiago.bio.br/rfc7-example/data/rfc7_1_coordinates.zarr) · [validate](https://tiago.bio.br/rfc7-example/validator/?source=https://tiago.bio.br/rfc7-example/data/rfc7_1_coordinates.zarr) | [view](http://localhost:5173/?source=http://localhost:8003/rfc7_1_coordinates.zarr) · [validate](http://localhost:5174/?source=http://localhost:8003/rfc7_1_coordinates.zarr) · [`zarr.json`](rfc7_1_coordinates.zarr/zarr.json) | channel elements and a z interval, no traits |
+| RFC-7 + bio | [view](https://tiago.bio.br/rfc7-example/viewer/?source=https://tiago.bio.br/rfc7-example/data/rfc7_2_bio.zarr) · [validate](https://tiago.bio.br/rfc7-example/validator/?source=https://tiago.bio.br/rfc7-example/data/rfc7_2_bio.zarr) | [view](http://localhost:5173/?source=http://localhost:8003/rfc7_2_bio.zarr) · [validate](http://localhost:5174/?source=http://localhost:8003/rfc7_2_bio.zarr) · [`zarr.json`](rfc7_2_bio.zarr/zarr.json) | channel names from the channel elements, id and biochemical metadata in the popover |
+| RFC-7 + rendering | [view](https://tiago.bio.br/rfc7-example/viewer/?source=https://tiago.bio.br/rfc7-example/data/rfc7_3_rendering.zarr) · [validate](https://tiago.bio.br/rfc7-example/validator/?source=https://tiago.bio.br/rfc7-example/data/rfc7_3_rendering.zarr) | [view](http://localhost:5173/?source=http://localhost:8003/rfc7_3_rendering.zarr) · [validate](http://localhost:5174/?source=http://localhost:8003/rfc7_3_rendering.zarr) · [`zarr.json`](rfc7_3_rendering.zarr/zarr.json) | + `default_rendering` (colors and windows) |
+| Candida | [view](https://tiago.bio.br/rfc7-example/viewer/?source=https://tiago.bio.br/rfc7-example/data/rfc7_candida.zarr) · [validate](https://tiago.bio.br/rfc7-example/validator/?source=https://tiago.bio.br/rfc7-example/data/rfc7_candida.zarr) | [view](http://localhost:5173/?source=http://localhost:8003/rfc7_candida.zarr) · [validate](http://localhost:5174/?source=http://localhost:8003/rfc7_candida.zarr) · [`zarr.json`](rfc7_candida.zarr/zarr.json) | real 3D data, two channels with biochemical metadata from the paper |
+| Zebrahub | [view](https://tiago.bio.br/rfc7-example/viewer/?source=https://tiago.bio.br/rfc7-example/data/rfc7_zebrahub.zarr) · [validate](https://tiago.bio.br/rfc7-example/validator/?source=https://tiago.bio.br/rfc7-example/data/rfc7_zebrahub.zarr) | [view](http://localhost:5173/?source=http://localhost:8003/rfc7_zebrahub.zarr) · [validate](http://localhost:5174/?source=http://localhost:8003/rfc7_zebrahub.zarr) · [`zarr.json`](rfc7_zebrahub.zarr/zarr.json) | implicit channel (no `c` axis), time intervals as T slider marks, stage popover with ZFS terms |
+| DCA organoid | [view](https://tiago.bio.br/rfc7-example/viewer/?source=https://tiago.bio.br/rfc7-example/data/rfc7_dca.zarr) · [validate](https://tiago.bio.br/rfc7-example/validator/?source=https://tiago.bio.br/rfc7-example/data/rfc7_dca.zarr) | [view](http://localhost:5173/?source=http://localhost:8003/rfc7_dca.zarr) · [validate](http://localhost:5174/?source=http://localhost:8003/rfc7_dca.zarr) · [`zarr.json`](rfc7_dca.zarr/zarr.json) | biochemical metadata converted from DCA, with descriptions; statistics and timestamps are in the metadata only (check them in the validator) |
+| Laser ablation | [view](https://tiago.bio.br/rfc7-example/viewer/?source=https://tiago.bio.br/rfc7-example/data/rfc7_ablation.zarr) · [validate](https://tiago.bio.br/rfc7-example/validator/?source=https://tiago.bio.br/rfc7-example/data/rfc7_ablation.zarr) | [view](http://localhost:5173/?source=http://localhost:8003/rfc7_ablation.zarr) · [validate](http://localhost:5174/?source=http://localhost:8003/rfc7_ablation.zarr) · [`zarr.json`](rfc7_ablation.zarr/zarr.json) | Ca²⁺ wave after the ablation; pre/post intervals on the T slider; the original LIF metadata as key-value pairs (metadata only) |
+| Color, unknown | [view](https://tiago.bio.br/rfc7-example/viewer/?source=https://tiago.bio.br/rfc7-example/data/rfc7_cmu1_unknown.zarr) · [validate](https://tiago.bio.br/rfc7-example/validator/?source=https://tiago.bio.br/rfc7-example/data/rfc7_cmu1_unknown.zarr) | [view](http://localhost:5173/?source=http://localhost:8003/rfc7_cmu1_unknown.zarr) · [validate](http://localhost:5174/?source=http://localhost:8003/rfc7_cmu1_unknown.zarr) · [`zarr.json`](rfc7_cmu1_unknown.zarr/zarr.json) | H&E as stored by the scanner, ICC profile dropped; RGB block labelled "unknown (as sRGB)" |
+| Color, sRGB | [view](https://tiago.bio.br/rfc7-example/viewer/?source=https://tiago.bio.br/rfc7-example/data/rfc7_cmu1_srgb.zarr) · [validate](https://tiago.bio.br/rfc7-example/validator/?source=https://tiago.bio.br/rfc7-example/data/rfc7_cmu1_srgb.zarr) | [view](http://localhost:5173/?source=http://localhost:8003/rfc7_cmu1_srgb.zarr) · [validate](http://localhost:5174/?source=http://localhost:8003/rfc7_cmu1_srgb.zarr) · [`zarr.json`](rfc7_cmu1_srgb.zarr/zarr.json) | the same crop converted through the slide's ICC profile; compare the colors with the previous row |
 
-What to look for: channel names with a dotted underline open a popover (click) with the channel
-element name, id, and biochemical metadata (CURIEs link to bioregistry.io); label names under
-"labels:" do the same for segmentations; the Z slider marks the labelled interval, named below it.
+For a `color_image`, the channel list is replaced by one RGB block:
+- The header names the color space: `sRGB` or `unknown (as sRGB)`. Click it for the `color_image` trait, the component → channel ids and the H&E metadata.
+- One shared window slider sets R, G and B together, with a reset to the full range of the data type.
+- The expander shows the per-component channel rows.
+
+In the viewer, channel names with a dotted underline open a popover (click) with the channel
+element name, id, and biochemical metadata (signal type, labeling, entities, relationships; CURIEs link to bioregistry.io); the Z slider marks the
+labelled interval, named below it.
+
+### Deploy
+
+```sh
+uv run deploy_pages.py
+```
+
+Builds the vizarr (`pnpm build`) and the validator (`vite build --base ./`), copies the ten hydrated
+examples into `data/`, writes a landing page, and force-pushes the result as a single commit to the
+`gh-pages` branch (about 310 MB, replaced on every deploy). GitHub Pages serves that branch at
+https://tiago.bio.br/rfc7-example/. Needs hydrated examples (see [Hydrate](#hydrate)): the chunks are not in `main`, and the
+zebrahub source can't be rebuilt in CI, so the site is built locally. Pages has to be enabled once
+(Settings → Pages → branch `gh-pages`, folder `/`).
 
 ## AI use
 

@@ -8,14 +8,18 @@ const curieUrl = (x: string) => (/^[a-z][a-z0-9+.-]*:\/\//i.test(x) ? x : `https
 
 const describe = (c: Rfc7Channel) =>
   c.bio?.entities
-    .map((e) => `${e.role}: ${e.name}${e.external_ids?.length ? ` (${e.external_ids.join(", ")})` : ""}`)
+    .map((e) => `${e.role ?? "entity"}: ${e.name}${e.external_ids?.length ? ` (${e.external_ids.join(", ")})` : ""}`)
     .join(" · ") || c.name;
 
 /**
  * Channel (or label) name; with RFC-7 metadata it gets a tooltip and opens a popover with the
  * channel identity (element name, id) and biochemical_metadata (CURIEs via bioregistry.io).
  */
-export default function Rfc7Label({ label, channel }: { label: string; channel?: Rfc7Channel }) {
+export default function Rfc7Label({
+  label,
+  channel,
+  extra,
+}: { label: string; channel?: Rfc7Channel; extra?: React.ReactNode }) {
   const [anchorEl, setAnchorEl] = React.useState<HTMLElement | null>(null);
   if (!channel) {
     return (
@@ -46,21 +50,29 @@ export default function Rfc7Label({ label, channel }: { label: string; channel?:
           <Typography variant="caption" component="div">
             <b>{channel.name ?? label}</b>
           </Typography>
-          <Typography variant="caption" component="div" style={{ fontFamily: "monospace", fontSize: "0.65em" }}>
-            {channel.id}
-            <IconButton
-              size="small"
-              title="Copy id"
-              onClick={() => navigator.clipboard?.writeText(channel.id)}
-              style={{ padding: 2 }}
-            >
-              <ContentCopy style={{ fontSize: 12 }} />
-            </IconButton>
-          </Typography>
+          {channel.id && (
+            <Typography variant="caption" component="div" style={{ fontFamily: "monospace", fontSize: "0.65em" }}>
+              {channel.id}
+              <IconButton
+                size="small"
+                title="Copy id"
+                onClick={() => navigator.clipboard?.writeText(channel.id)}
+                style={{ padding: 2 }}
+              >
+                <ContentCopy style={{ fontSize: 12 }} />
+              </IconButton>
+            </Typography>
+          )}
+          {extra}
           {channel.bio && <Divider style={{ margin: "4px 0", borderColor: "#888" }} />}
+          {(channel.bio?.signal_type || channel.bio?.labeling) && (
+            <Typography variant="caption" component="div">
+              {[channel.bio.signal_type, channel.bio.labeling?.join(", ")].filter(Boolean).join(" · ")}
+            </Typography>
+          )}
           {channel.bio?.entities.map((e) => (
             <Typography key={`${e.role}-${e.name}`} variant="caption" component="div">
-              <b>{e.role}</b>: {e.name}{" "}
+              <b>{e.role ?? "entity"}</b>: {e.name}{" "}
               {e.external_ids?.map((x) => (
                 <React.Fragment key={x}>
                   <Link href={curieUrl(x)} target="_blank" rel="noopener noreferrer">
@@ -75,28 +87,10 @@ export default function Rfc7Label({ label, channel }: { label: string; channel?:
               {r.subject} <i>{r.relation}</i> {r.object}
             </Typography>
           ))}
-          {channel.organism && (
-            <Typography variant="caption" component="div">
-              <b>organism</b>: {channel.organism.name}{" "}
-              {channel.organism.external_ids?.map((x) => (
-                <Link key={x} href={curieUrl(x)} target="_blank" rel="noopener noreferrer">
-                  {x}{" "}
-                </Link>
-              ))}
+          {channel.bio?.description && (
+            <Typography variant="caption" component="div" style={{ opacity: 0.7, marginTop: 4 }}>
+              {channel.bio.description}
             </Typography>
-          )}
-          {channel.acquisition && (
-            <>
-              <Divider style={{ margin: "4px 0", borderColor: "#888" }} />
-              <Typography variant="caption" component="div">
-                <b>Acquisition (fluorescence)</b>
-              </Typography>
-              {Object.entries(channel.acquisition).map(([k, v]) => (
-                <Typography key={k} variant="caption" component="div">
-                  {k.replaceAll("_", " ")}: {String(v)}
-                </Typography>
-              ))}
-            </>
           )}
         </div>
       </Popover>
