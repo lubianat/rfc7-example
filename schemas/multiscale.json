@@ -255,49 +255,9 @@
               }
             }
           }
-        },
-        "intervals": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "required": [
-              "type",
-              "id",
-              "start",
-              "stop"
-            ],
-            "additionalProperties": false,
-            "properties": {
-              "type": {
-                "const": "interval"
-              },
-              "id": {
-                "type": "string",
-                "pattern": "^[A-Za-z0-9._-]+$"
-              },
-              "name": {
-                "type": "string",
-                "minLength": 1
-              },
-              "start": {
-                "type": "integer",
-                "minimum": 0
-              },
-              "stop": {
-                "type": "integer",
-                "minimum": 1
-              }
-            }
-          }
         }
       },
-      "not": {
-        "required": [
-          "elements",
-          "intervals"
-        ]
-      },
-      "description": "elements or intervals, not both; with neither, elements are implied by referenced_axes (no ids)"
+      "description": "Without `elements`, they are implied by referenced_axes (no ids). Other fields are allowed."
     }
   }
 }

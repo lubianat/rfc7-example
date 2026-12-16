@@ -14,8 +14,13 @@
 > references, camelCase keys, URI-typed traits with an `extensionManifest`. The RFC-7
 > parts will be rebased on whatever extension mechanism RFC-8 settles on.
 >
-> The RFC-7 layout follows the Channel-Level Metadata draft (D3): `coordinateSystems[].coordinates` holds
-> Coordinates objects (`referenced_axes` + `elements` or `intervals`), and traits reference them by id.
+> The RFC-7 layout follows the Channel-Level Metadata draft of 2026-12-11 (D1): `coordinateSystems[].coordinates` holds
+> Coordinates objects (`referenced_axes`, optionally `elements`), and traits reference them by id. Where that draft
+> contradicts itself, the examples do this:
+>
+> - `referenced_axes`: the tables say axis *names*, the examples use axis *ids*. Here each axis has `id` equal to its `name`.
+> - `color_image.model`: the table says `"multi-channel-RGB"`, the examples say `"RGB"`. Here it is `"multi-channel-RGB"`.
+> - Intervals: the glossary defines them, but no field or reference type does. Here they are a mock extension.
 >
 > Not covered yet: references into another document (`path`), labels and collections (waiting for the
 > labels RFC). ICC profiles are deferred in RFC-7, so no example stores one.
@@ -25,7 +30,7 @@
 | Set | Files | Contains |
 |---|---|---|
 | **RFC-7 proper** | `rfc7_*.zarr` | only what RFC-7 defines: the identifying mechanism (`coordinates`), and the built-in traits `biochemical_metadata` and `color_image` (validated against `schemas/builtin.json`) |
-| **Mock extensions for demonstration** | `mock_*.zarr` | the same documents, with the same ids and pixels, plus made-up `https://example.org/...` traits that are **not part of RFC-7** |
+| **Extended, with mock extensions for demonstration** | `mock_*.zarr` | the same documents, with the same ids and pixels, plus made-up `https://example.org/...` traits that are **not part of RFC-7** |
 
 The mock set shows how other metadata could point to RFC-7 ids. RFC-7 says how to attach such metadata, not what
 it looks like, so these extensions are made up:
@@ -33,7 +38,8 @@ it looks like, so these extensions are made up:
 | Mock extension | What it holds | Example |
 |---|---|---|
 | `legacy_omero` | the OME-Zarr 0.4/0.5 `omero` block (colors, contrast windows), channels referenced by id; rendering is out of scope for RFC-7 | all `mock_*` |
-| `developmental_stage` | a ZFS stage per time interval | `mock_zebrahub` |
+| `intervals` | named index ranges along one axis, e.g. stages of a time-lapse | `mock_zebrahub`, `mock_ablation` |
+| `developmental_stage` | a ZFS stage per interval | `mock_zebrahub` |
 | `normalization` | statistics per channel, and per channel×timepoint | `mock_dca` |
 | `timestamps` | seconds per timepoint | `mock_dca` |
 | `key_value_annotations` | the original vendor metadata as key-value pairs | `mock_ablation` |
@@ -43,6 +49,10 @@ it looks like, so these extensions are made up:
 Each extension follows RFC-8 v2: URI types, an `extensionManifest` entry, and a JSON Schema in `schemas/<name>.json` with
 one `$defs` entry per custom type. The manifest links to that file on GitHub. The builder scripts and the validator
 check every custom object against it.
+
+Examples with the same pixels don't store them twice. `rfc7_1_coordinates`, `rfc7_2_bio` and all `mock_*` hold only a
+`zarr.json` (`mock_dca` also its statistics), whose `data` uses RFC-8 relative paths to the arrays of a sibling, e.g. `../rfc7_ablation.zarr/0`. It is a
+workaround to keep the repo and the site small: these folders only work next to the one they point to.
 
 `rfc8_image.zarr` is the starting point: an RFC-8 multiscale without any RFC-7 or extension metadata. Without
 `legacy_omero`, the viewer picks its own colors and contrast for the RFC-7 set.
@@ -55,7 +65,6 @@ check every custom object against it.
 | implicit unary axis, `referenced_axes: []` | `rfc7_zebrahub` (t, y, x; no `c` axis) |
 | `element` type over `["t"]` | `rfc7_dca` |
 | Coordinates object without listed elements (addressed as a whole) | `rfc7_dca` (`["c", "t"]`) |
-| intervals | `rfc7_1_coordinates` (z), `rfc7_zebrahub` (t, somite stages), `rfc7_ablation` (t, before/after an event) |
 | `biochemical_metadata`: entities, relationships, `signal_type`, `labeling` | `rfc7_2_bio`, `rfc7_candida`, `rfc7_zebrahub`, `rfc7_dca`, `rfc7_ablation` |
 | `description`; conversion from DCA v0.2 | `rfc7_dca` |
 | `color_image`, `color_space: "unknown"` / `"srgb"` | `rfc7_cmu1_unknown`, `rfc7_cmu1_srgb` |
@@ -65,10 +74,9 @@ Some ways of *using* the mechanism need a trait that RFC-7 doesn't define, so on
 
 | RFC-7 feature | Example |
 |---|---|
-| trait referencing intervals | `mock_zebrahub` (`developmental_stage`), `mock_ablation` (`MicrobeamManipulation`) |
 | whole Coordinates object, inline values | `mock_dca` (per-channel statistics, timestamps) |
 | whole Coordinates object, Zarr array values | `mock_dca` (`./stats/<stat>`, shape [c, t]) |
-| full-form Reference `{type, ref}` | `mock_dca` (c×t statistics), `mock_ablation` (intervals, ROI) |
+| full-form Reference `{type, ref}` | `mock_dca` (c×t statistics) |
 
 ## Hydrate
 
@@ -94,7 +102,7 @@ This rebuilds every output from scratch, so ids (UUIDv7) differ from the committ
 
 | Output | Adds |
 |---|---|
-| `rfc7_1_coordinates.zarr` | `coordinates` inside the coordinate system (channel elements, z interval) |
+| `rfc7_1_coordinates.zarr` | `coordinates` inside the coordinate system (channel elements) |
 | `rfc7_2_bio.zarr` | + built-in `biochemical_metadata` |
 | `mock_rendering.zarr` | `rfc7_2_bio` + mock `legacy_omero` (the source's `omero` block, channels by id) |
 
@@ -111,9 +119,9 @@ Some fields were filled in **only to demonstrate the format**. They may not matc
 `zebrahub.py` -> `rfc7_zebrahub.zarr` and `mock_zebrahub.zarr`: draft RFC-8 multiscale of Zebrahub **ZSNS001** (z max-projection,
 low-res; H2A.Z-mCherry nuclei, 791 frames). The source's size-1 `c` axis is dropped (t, y, x), so the
 single channel is an **implicit unary axis**: a Coordinates object with `referenced_axes: []` and one
-`channel` element, which `biochemical_metadata` references as usual. The **time
-axis has somite-stage intervals**. `mock_zebrahub.zarr` annotates each one with a mock `developmental_stage` trait
-that gives its ZFS stage (`ZFS:0000023` 1-4 somites ... `ZFS:0000028` 26+ somites), and adds `legacy_omero`.
+`channel` element, which `biochemical_metadata` references as usual.
+`mock_zebrahub.zarr` adds mock `intervals` along time (somite stages), a mock `developmental_stage` trait
+that gives the ZFS stage of each one (`ZFS:0000023` 1-4 somites ... `ZFS:0000028` 26+ somites), and `legacy_omero`.
 
 > ⚠️ **Demo time mapping.** The source has no time unit and its frame -> hpf mapping is unknown. Intervals
 > assume a linear 10.33 hpf (frame 0) -> 24 hpf (last frame) and Kimmel et al. (1995) stage start times.
@@ -123,9 +131,9 @@ Source: `ZSNS001_zmax_lowres_0.5.zarr` (not committed, 94 MB), derived from
 https://public.czbiohub.org/royerlab/zebrahub/imaging/single-objective/ZSNS001.ome.zarr. Cite Lange et
 al., *Cell* 187, 6742–6759 (2024), https://doi.org/10.1016/j.cell.2024.09.047 (CC BY 4.0).
 Build: `uv run --with zarr --with scipy --with jsonschema zebrahub.py`. View:
-[rfc7_zebrahub](http://localhost:5173/?source=http://localhost:8003/rfc7_zebrahub.zarr) (T slider marks
-each stage), [mock_zebrahub](http://localhost:5173/?source=http://localhost:8003/mock_zebrahub.zarr) (the stage name
-below the slider also opens a popover with its ZFS term).
+[rfc7_zebrahub](http://localhost:5173/?source=http://localhost:8003/rfc7_zebrahub.zarr),
+[mock_zebrahub](http://localhost:5173/?source=http://localhost:8003/mock_zebrahub.zarr) (the T slider marks each stage; the stage
+name below it opens a popover with its ZFS term).
 
 ## Candida albicans U-ExM example
 
@@ -171,7 +179,7 @@ The source (`001-mini/deconv_mip-z.ome.zarr`, 2.8 MB) is committed. Cite de Mede
 [rfc7_dca](http://localhost:5173/?source=http://localhost:8003/rfc7_dca.zarr),
 [mock_dca](http://localhost:5173/?source=http://localhost:8003/mock_dca.zarr).
 
-## Laser ablation: an event on the time axis
+## Laser ablation
 
 `ablation.py` -> `rfc7_ablation.zarr` and `mock_ablation.zarr`: a Ca²⁺ wave in an *Arabidopsis* root (GCaMP3 + transmitted light;
 t, c, y, x = 270, 2, 300, 600) after one cortex cell is destroyed with a laser. It is the Fig. 1D wild type
@@ -182,13 +190,13 @@ The file holds one FRAP run in three parts. "Pre" (10 frames) and "Pb1" (260 fra
 and are joined along `t`. The 5 "Bleach" frames are zoomed in 23x on the target cell, so only their metadata
 is kept.
 
-- `rfc7_ablation.zarr` has the channels, their `biochemical_metadata`, and the **intervals** `pre-ablation` [0, 10)
-  and `post-ablation` [10, 270): plain RFC-7 targets that say where the ablation happened.
-- `mock_ablation.zarr` adds `legacy_omero` and **one `key_value_annotations` trait**: the original LIF metadata flattened to
+- `rfc7_ablation.zarr` has the channels and their `biochemical_metadata`. Nothing in it says when the ablation happened.
+- `mock_ablation.zarr` adds mock `intervals`, `pre-ablation` [0, 10) and `post-ablation` [10, 270).
+- It also has `legacy_omero` and **one `key_value_annotations` trait**: the original LIF metadata flattened to
   `"Parent|Child #2|Attribute": "value"` pairs, like the `OriginalMetadata` annotations that Bio-Formats writes
   in OME-XML. The few settings that differ between the three parts are prefixed with the part's name, e.g.
   `FRAP Bleach Series03|...` for the ablation.
-- `mock_ablation.zarr` also describes the ablation with two extensions based on the OME model. A **`ROI`** holds the ablated
+- Finally, it describes the ablation with two extensions based on the OME model. A **`ROI`** holds the ablated
   ellipse, in pixels as in OME. A **`MicrobeamManipulation`** says it was a `Photoablation` at 800 nm and references the ROI.
   It happened between two stored frames, so it has no time index; `after` and `before` (not in the OME model)
   reference the two intervals instead.
@@ -205,9 +213,9 @@ out; empty `SKIP` in `ablation.py` to include them.
 
 Source: https://www.ebi.ac.uk/biostudies/BioImages/studies/S-BIAD1521 (CC0). Cite Ma et al., *EMBO Rep* 26,
 3187–3203 (2025), https://doi.org/10.1038/s44319-025-00471-z. View:
-[rfc7_ablation](http://localhost:5173/?source=http://localhost:8003/rfc7_ablation.zarr) (the T slider marks where the
-ablation happened), [mock_ablation](http://localhost:5173/?source=http://localhost:8003/mock_ablation.zarr) (opens 30
-frames later, on the Ca²⁺ wave; the ablated cell is the dark spot on the right).
+[rfc7_ablation](http://localhost:5173/?source=http://localhost:8003/rfc7_ablation.zarr),
+[mock_ablation](http://localhost:5173/?source=http://localhost:8003/mock_ablation.zarr) (the T slider marks
+the ablation; opens 30 frames after it, on the Ca²⁺ wave; the ablated cell is the dark spot on the right).
 
 ## Color images: CMU-1 H&E (`color_image`)
 
@@ -266,12 +274,12 @@ always uses 5174 and stops if it is taken).
 | Example | Online | Local | What to look for |
 |---|---|---|---|
 | RFC-8 base | [view](https://tiago.bio.br/rfc7-example/viewer/?source=https://tiago.bio.br/rfc7-example/data/rfc8_image.zarr) · [validate](https://tiago.bio.br/rfc7-example/validator/?source=https://tiago.bio.br/rfc7-example/data/rfc8_image.zarr) | [view](http://localhost:5173/?source=http://localhost:8003/rfc8_image.zarr) · [validate](http://localhost:5174/?source=http://localhost:8003/rfc8_image.zarr) · [`zarr.json`](rfc8_image.zarr/zarr.json) | starting point: the image as an RFC-8 multiscale, before RFC-7 |
-| Coordinates | [view](https://tiago.bio.br/rfc7-example/viewer/?source=https://tiago.bio.br/rfc7-example/data/rfc7_1_coordinates.zarr) · [validate](https://tiago.bio.br/rfc7-example/validator/?source=https://tiago.bio.br/rfc7-example/data/rfc7_1_coordinates.zarr) | [view](http://localhost:5173/?source=http://localhost:8003/rfc7_1_coordinates.zarr) · [validate](http://localhost:5174/?source=http://localhost:8003/rfc7_1_coordinates.zarr) · [`zarr.json`](rfc7_1_coordinates.zarr/zarr.json) | channel elements and a z interval |
+| Coordinates | [view](https://tiago.bio.br/rfc7-example/viewer/?source=https://tiago.bio.br/rfc7-example/data/rfc7_1_coordinates.zarr) · [validate](https://tiago.bio.br/rfc7-example/validator/?source=https://tiago.bio.br/rfc7-example/data/rfc7_1_coordinates.zarr) | [view](http://localhost:5173/?source=http://localhost:8003/rfc7_1_coordinates.zarr) · [validate](http://localhost:5174/?source=http://localhost:8003/rfc7_1_coordinates.zarr) · [`zarr.json`](rfc7_1_coordinates.zarr/zarr.json) | an id for each channel |
 | Biochemical metadata | [view](https://tiago.bio.br/rfc7-example/viewer/?source=https://tiago.bio.br/rfc7-example/data/rfc7_2_bio.zarr) · [validate](https://tiago.bio.br/rfc7-example/validator/?source=https://tiago.bio.br/rfc7-example/data/rfc7_2_bio.zarr) | [view](http://localhost:5173/?source=http://localhost:8003/rfc7_2_bio.zarr) · [validate](http://localhost:5174/?source=http://localhost:8003/rfc7_2_bio.zarr) · [`zarr.json`](rfc7_2_bio.zarr/zarr.json) | click a channel name for its id and biochemical metadata |
 | Candida | [view](https://tiago.bio.br/rfc7-example/viewer/?source=https://tiago.bio.br/rfc7-example/data/rfc7_candida.zarr) · [validate](https://tiago.bio.br/rfc7-example/validator/?source=https://tiago.bio.br/rfc7-example/data/rfc7_candida.zarr) | [view](http://localhost:5173/?source=http://localhost:8003/rfc7_candida.zarr) · [validate](http://localhost:5174/?source=http://localhost:8003/rfc7_candida.zarr) · [`zarr.json`](rfc7_candida.zarr/zarr.json) | real 3D data, two channels with biochemical metadata from the paper |
-| Zebrahub | [view](https://tiago.bio.br/rfc7-example/viewer/?source=https://tiago.bio.br/rfc7-example/data/rfc7_zebrahub.zarr) · [validate](https://tiago.bio.br/rfc7-example/validator/?source=https://tiago.bio.br/rfc7-example/data/rfc7_zebrahub.zarr) | [view](http://localhost:5173/?source=http://localhost:8003/rfc7_zebrahub.zarr) · [validate](http://localhost:5174/?source=http://localhost:8003/rfc7_zebrahub.zarr) · [`zarr.json`](rfc7_zebrahub.zarr/zarr.json) | implicit channel (no `c` axis), somite-stage time intervals as T slider marks |
+| Zebrahub | [view](https://tiago.bio.br/rfc7-example/viewer/?source=https://tiago.bio.br/rfc7-example/data/rfc7_zebrahub.zarr) · [validate](https://tiago.bio.br/rfc7-example/validator/?source=https://tiago.bio.br/rfc7-example/data/rfc7_zebrahub.zarr) | [view](http://localhost:5173/?source=http://localhost:8003/rfc7_zebrahub.zarr) · [validate](http://localhost:5174/?source=http://localhost:8003/rfc7_zebrahub.zarr) · [`zarr.json`](rfc7_zebrahub.zarr/zarr.json) | implicit channel: the image has no `c` axis, but its one channel still gets an id and biochemical metadata |
 | DCA organoid | [view](https://tiago.bio.br/rfc7-example/viewer/?source=https://tiago.bio.br/rfc7-example/data/rfc7_dca.zarr) · [validate](https://tiago.bio.br/rfc7-example/validator/?source=https://tiago.bio.br/rfc7-example/data/rfc7_dca.zarr) | [view](http://localhost:5173/?source=http://localhost:8003/rfc7_dca.zarr) · [validate](http://localhost:5174/?source=http://localhost:8003/rfc7_dca.zarr) · [`zarr.json`](rfc7_dca.zarr/zarr.json) | biochemical metadata converted from DCA; ids for timepoints and channel×timepoint pairs |
-| Laser ablation | [view](https://tiago.bio.br/rfc7-example/viewer/?source=https://tiago.bio.br/rfc7-example/data/rfc7_ablation.zarr) · [validate](https://tiago.bio.br/rfc7-example/validator/?source=https://tiago.bio.br/rfc7-example/data/rfc7_ablation.zarr) | [view](http://localhost:5173/?source=http://localhost:8003/rfc7_ablation.zarr) · [validate](http://localhost:5174/?source=http://localhost:8003/rfc7_ablation.zarr) · [`zarr.json`](rfc7_ablation.zarr/zarr.json) | pre/post-ablation intervals on the T slider |
+| Laser ablation | [view](https://tiago.bio.br/rfc7-example/viewer/?source=https://tiago.bio.br/rfc7-example/data/rfc7_ablation.zarr) · [validate](https://tiago.bio.br/rfc7-example/validator/?source=https://tiago.bio.br/rfc7-example/data/rfc7_ablation.zarr) | [view](http://localhost:5173/?source=http://localhost:8003/rfc7_ablation.zarr) · [validate](http://localhost:5174/?source=http://localhost:8003/rfc7_ablation.zarr) · [`zarr.json`](rfc7_ablation.zarr/zarr.json) | a calcium sensor and transmitted light, with biochemical metadata |
 | Color, unknown | [view](https://tiago.bio.br/rfc7-example/viewer/?source=https://tiago.bio.br/rfc7-example/data/rfc7_cmu1_unknown.zarr) · [validate](https://tiago.bio.br/rfc7-example/validator/?source=https://tiago.bio.br/rfc7-example/data/rfc7_cmu1_unknown.zarr) | [view](http://localhost:5173/?source=http://localhost:8003/rfc7_cmu1_unknown.zarr) · [validate](http://localhost:5174/?source=http://localhost:8003/rfc7_cmu1_unknown.zarr) · [`zarr.json`](rfc7_cmu1_unknown.zarr/zarr.json) | `color_image`: H&E as stored by the scanner, ICC profile dropped |
 | Color, sRGB | [view](https://tiago.bio.br/rfc7-example/viewer/?source=https://tiago.bio.br/rfc7-example/data/rfc7_cmu1_srgb.zarr) · [validate](https://tiago.bio.br/rfc7-example/validator/?source=https://tiago.bio.br/rfc7-example/data/rfc7_cmu1_srgb.zarr) | [view](http://localhost:5173/?source=http://localhost:8003/rfc7_cmu1_srgb.zarr) · [validate](http://localhost:5174/?source=http://localhost:8003/rfc7_cmu1_srgb.zarr) · [`zarr.json`](rfc7_cmu1_srgb.zarr/zarr.json) | `color_image`: the same crop converted to sRGB through the slide's ICC profile |
 
@@ -280,9 +288,9 @@ always uses 5174 and stops if it is taken).
 | Example | Online | Local | What to look for |
 |---|---|---|---|
 | Biochemical metadata + rendering | [view](https://tiago.bio.br/rfc7-example/viewer/?source=https://tiago.bio.br/rfc7-example/data/mock_rendering.zarr) · [validate](https://tiago.bio.br/rfc7-example/validator/?source=https://tiago.bio.br/rfc7-example/data/mock_rendering.zarr) | [view](http://localhost:5173/?source=http://localhost:8003/mock_rendering.zarr) · [validate](http://localhost:5174/?source=http://localhost:8003/mock_rendering.zarr) · [`zarr.json`](mock_rendering.zarr/zarr.json) | `legacy_omero`: the old omero block (colors and windows) |
-| Zebrahub + stages | [view](https://tiago.bio.br/rfc7-example/viewer/?source=https://tiago.bio.br/rfc7-example/data/mock_zebrahub.zarr) · [validate](https://tiago.bio.br/rfc7-example/validator/?source=https://tiago.bio.br/rfc7-example/data/mock_zebrahub.zarr) | [view](http://localhost:5173/?source=http://localhost:8003/mock_zebrahub.zarr) · [validate](http://localhost:5174/?source=http://localhost:8003/mock_zebrahub.zarr) · [`zarr.json`](mock_zebrahub.zarr/zarr.json) | `developmental_stage` on the time intervals (click the stage name), `legacy_omero` |
+| Zebrahub + stages | [view](https://tiago.bio.br/rfc7-example/viewer/?source=https://tiago.bio.br/rfc7-example/data/mock_zebrahub.zarr) · [validate](https://tiago.bio.br/rfc7-example/validator/?source=https://tiago.bio.br/rfc7-example/data/mock_zebrahub.zarr) | [view](http://localhost:5173/?source=http://localhost:8003/mock_zebrahub.zarr) · [validate](http://localhost:5174/?source=http://localhost:8003/mock_zebrahub.zarr) · [`zarr.json`](mock_zebrahub.zarr/zarr.json) | `intervals`: somite stages as T slider marks; `developmental_stage` on each one (click the stage name); `legacy_omero` |
 | DCA organoid + statistics | [view](https://tiago.bio.br/rfc7-example/viewer/?source=https://tiago.bio.br/rfc7-example/data/mock_dca.zarr) · [validate](https://tiago.bio.br/rfc7-example/validator/?source=https://tiago.bio.br/rfc7-example/data/mock_dca.zarr) | [view](http://localhost:5173/?source=http://localhost:8003/mock_dca.zarr) · [validate](http://localhost:5174/?source=http://localhost:8003/mock_dca.zarr) · [`zarr.json`](mock_dca.zarr/zarr.json) | normalization statistics per channel and per channel×timepoint, timestamps, `legacy_omero` |
-| Laser ablation + ROI | [view](https://tiago.bio.br/rfc7-example/viewer/?source=https://tiago.bio.br/rfc7-example/data/mock_ablation.zarr) · [validate](https://tiago.bio.br/rfc7-example/validator/?source=https://tiago.bio.br/rfc7-example/data/mock_ablation.zarr) | [view](http://localhost:5173/?source=http://localhost:8003/mock_ablation.zarr) · [validate](http://localhost:5174/?source=http://localhost:8003/mock_ablation.zarr) · [`zarr.json`](mock_ablation.zarr/zarr.json) | ROI and `MicrobeamManipulation` after the OME model: the ablated ellipse and what was done there; `key_value_annotations`: the original Leica metadata; `legacy_omero` (opens on the Ca²⁺ wave) |
+| Laser ablation + ROI | [view](https://tiago.bio.br/rfc7-example/viewer/?source=https://tiago.bio.br/rfc7-example/data/mock_ablation.zarr) · [validate](https://tiago.bio.br/rfc7-example/validator/?source=https://tiago.bio.br/rfc7-example/data/mock_ablation.zarr) | [view](http://localhost:5173/?source=http://localhost:8003/mock_ablation.zarr) · [validate](http://localhost:5174/?source=http://localhost:8003/mock_ablation.zarr) · [`zarr.json`](mock_ablation.zarr/zarr.json) | `intervals`: before and after the ablation, marked on the T slider; `ROI` and `MicrobeamManipulation` after the OME model: the ablated ellipse and what was done there; `key_value_annotations`: the original Leica metadata; `legacy_omero` (opens on the Ca²⁺ wave) |
 
 For a `color_image`, the channel list is replaced by one RGB block:
 - The header names the color space: `sRGB` or `unknown (as sRGB)`. Click it for the `color_image` trait, the component → channel ids and the H&E metadata.
@@ -290,8 +298,8 @@ For a `color_image`, the channel list is replaced by one RGB block:
 - The expander shows the per-component channel rows.
 
 In the viewer, channel names with a dotted underline open a popover (click) with the channel
-element name, id, and biochemical metadata (signal type, labeling, entities, relationships; CURIEs link to bioregistry.io); the Z slider marks the
-labelled interval, named below it.
+element name, id, and biochemical metadata (signal type, labeling, entities, relationships; CURIEs link to bioregistry.io); the T slider marks mock
+`intervals`, and the current one is named below it.
 
 ### Deploy
 
@@ -301,7 +309,7 @@ uv run deploy_pages.py
 
 Builds the vizarr (`pnpm build`) and the validator (`vite build --base ./`), copies the thirteen hydrated
 examples into `data/`, writes a landing page, and force-pushes the result as a single commit to the
-`gh-pages` branch (about 440 MB of files, replaced on every deploy). GitHub Pages serves that branch at
+`gh-pages` branch (about 210 MB of files, replaced on every deploy). GitHub Pages serves that branch at
 https://tiago.bio.br/rfc7-example/. Needs hydrated examples (see [Hydrate](#hydrate)): the chunks are not in `main`, and the
 zebrahub source can't be rebuilt in CI, so the site is built locally. Pages has to be enabled once
 (Settings → Pages → branch `gh-pages`, folder `/`).

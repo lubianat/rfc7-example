@@ -49,7 +49,9 @@ export async function normalizeStore(source: string | zarr.Readable): Promise<za
         // grab the path and then set the URL to the root
         path = ensureAbsolutePath(url.pathname);
         url.pathname = "/";
-        store = new zarr.FetchStore(url.href);
+        // Sharded arrays are read from the end. By default that needs a HEAD request for the size, but GitHub Pages
+        // answers it with the gzipped size. Same origin only: elsewhere a suffix range needs a CORS preflight.
+        store = new zarr.FetchStore(url.href, { useSuffixRequest: url.origin === window.location.origin });
       }
     }
 
@@ -462,7 +464,7 @@ export function dtypeRange(dtype: string): [number, number] {
   return /^uint/i.test(dtype) ? [0, 2 ** bits - 1] : [-(2 ** (bits - 1)), 2 ** (bits - 1) - 1];
 }
 
-/** RFC-7 labelled interval on an axis (index space at scale 0, half-open). */
+/** Mock `intervals` extension: labelled interval on an axis (index space at scale 0, half-open). */
 export type Rfc7Interval = { id?: string; start: number; stop: number; label?: string; bio?: Rfc7Bio };
 
 /**
@@ -526,7 +528,7 @@ function fromRfc8(ome: Rfc8): zarr.Attributes {
   }
   // RFC-7 color_image: R, G, B components as one color image; without other rendering metadata,
   // show them in pure red/green/blue, additive, one shared window (filled in from the dtype in ome.ts)
-  const color = traits.find((t) => t.type === "color_image" && t.model === "RGB");
+  const color = traits.find((t) => t.type === "color_image" && t.model === "multi-channel-RGB");
   const comps = ["R", "G", "B"].map((k) => ids.indexOf(refId(color?.components?.[k]) ?? ""));
   if (color && comps.every((i) => i >= 0) && new Set(comps).size === 3) {
     const cs = color.color_space;
@@ -557,8 +559,8 @@ function fromRfc8(ome: Rfc8): zarr.Attributes {
   const intervals: Record<string, Rfc7Interval[]> = {};
   // developmental_stage trait: one ZFS stage per interval, shown like a biochemical entity
   const stages: Rfc8[] = traits.find((t) => String(t.type).endsWith("/developmental_stage"))?.intervals ?? [];
-  for (const c of coords) {
-    if (!c.intervals || c.referenced_axes?.length !== 1) continue;
+  for (const c of traits) {
+    if (!String(c.type).endsWith("/intervals")) continue;
     intervals[c.referenced_axes[0]] = c.intervals.map((iv: Rfc8) => {
       const st = stages.find((x: Rfc8) => refId(x.interval) === iv.id)?.stage;
       const out = { ...iv, label: iv.name };

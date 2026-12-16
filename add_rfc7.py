@@ -1,17 +1,15 @@
-"""Copy rfc8_image.zarr into two cumulative examples (EXAMPLES) and add the RFC-7 draft
+"""Two cumulative examples (EXAMPLES) that share the pixels of rfc8_image.zarr and add the RFC-7 draft
 channel/axis reference mechanism (ngff#580): `coordinates` inside the coordinate system, one
-Coordinates object with a `channel` Element per channel (referenced_axes ["c"]). The image also gets a z
-Coordinates object with one interval (Z_INTERVALS) and the built-in biochemical_metadata trait
-(BIO_CHANNELS). MOCK is the last one plus the source's omero rendering as a mock extension.
+Coordinates object with a `channel` Element per channel (referenced_axes ["c"]), then the built-in
+biochemical_metadata trait (BIO_CHANNELS). MOCK is the last one plus the source's omero rendering as a mock extension.
 
 Run after to_rfc8.py: uv run add_rfc7.py  (reuses uuid7 from to_rfc8.py)
 """
 import json
-import shutil
 from collections import Counter
 from pathlib import Path
 
-from to_rfc8 import SRC as SOURCE, check_mock, legacy_omero, mock, uuid7
+from to_rfc8 import SRC as SOURCE, check_mock, legacy_omero, mock, share_pixels, uuid7
 
 SRC = Path("rfc8_image.zarr")
 # Two cumulative examples, all built on the RFC-8 multiscale
@@ -20,10 +18,6 @@ EXAMPLES = {
     Path("rfc7_2_bio.zarr"): {"bio"},
 }
 MOCK = Path("mock_rendering.zarr")  # rfc7_2_bio + legacy_omero
-# Sparse labels on the z axis of the image: index range at scale 0, half-open
-# [start, stop) like Python slices, so planes 100..150 inclusive -> stop 151.
-# ponytail: index space of scale 0; physical-unit intervals if downsampled-z pyramids show up
-Z_INTERVALS = [{"start": 100, "stop": 151, "name": "middle of the organoid"}]
 # Biochemical metadata per channel, keyed by the omero channel label (RFC-7 built-in trait:
 # entities + CURIEs in external_ids, relationships between entity names, signal_type, labeling)
 BUILTIN = json.loads(Path("schemas/builtin.json").read_text())["$defs"]
@@ -78,9 +72,6 @@ def add_coordinates(group: Path, features: set) -> None:
         # element names: human-readable omero labels
         "elements": [{"type": "channel", "id": v, "name": n} for v, n in zip(values, labels)],
     }]
-    cs["coordinates"].append({
-        "type": "coordinates", "id": uuid7(), "name": "z regions", "referenced_axes": ["z"],
-        "intervals": [{"type": "interval", "id": uuid7(), **iv} for iv in Z_INTERVALS]})
     if "bio" in features:
         ome["traits"].append({
             "type": "biochemical_metadata",  # built-in: no extensionManifest entry
@@ -91,15 +82,14 @@ def add_coordinates(group: Path, features: set) -> None:
 
 def main() -> None:
     for out, features in EXAMPLES.items():
-        shutil.rmtree(out, ignore_errors=True)
-        shutil.copytree(SRC, out)
+        share_pixels(SRC, out)
         add_coordinates(out, features)
         print(out, sorted(features))
     mock(out, MOCK, [legacy_omero(channels(load(out)["attributes"]["ome"]), source_omero())])
 
 
 def check_coordinates(ome: dict, shape: list, where) -> list:
-    """RFC-7 Coordinates rules; returns every declared id (coordinates, elements, intervals)."""
+    """RFC-7 Coordinates rules; returns every declared id (coordinates, elements)."""
     cs = ome["coordinateSystems"][0]
     size = {a["name"]: n for a, n in zip(cs["axes"], shape, strict=True)}
     kinds = {a["name"]: a["type"] for a in cs["axes"]}
@@ -107,7 +97,8 @@ def check_coordinates(ome: dict, shape: list, where) -> list:
     for co in cs["coordinates"]:
         ax = co["referenced_axes"]
         assert co["type"] == "coordinates" and len(set(ax)) == len(ax) and set(ax) <= set(size), where
-        assert not ("elements" in co and "intervals" in co), where  # not both; neither = implied elements
+        assert set(co) <= {"type", "id", "name", "referenced_axes", "elements"}, where  # no elements = implied, no ids
+        assert all(a.get("id", a["name"]) == a["name"] for a in cs["axes"]), where  # id = name, see to_rfc8.multiscale
         ids.append(co["id"])
         if "elements" in co:
             n = 1
@@ -117,11 +108,6 @@ def check_coordinates(ome: dict, shape: list, where) -> list:
             kind = "channel" if not ax or [kinds[x] for x in ax] == ["channel"] else "element"
             assert all(set(e) <= {"type", "id", "name"} and e["type"] == kind for e in co["elements"]), where
             ids += [e["id"] for e in co["elements"]]
-        elif "intervals" in co:
-            assert len(ax) == 1, where
-            assert all(set(iv) <= {"type", "id", "name", "start", "stop"} and iv["type"] == "interval"
-                       and 0 <= iv["start"] < iv["stop"] <= size[ax[0]] for iv in co["intervals"]), where
-            ids += [iv["id"] for iv in co["intervals"]]
     if not any(t == "channel" for t in kinds.values()):  # implicit channel: one unary Coordinates
         assert any(co["referenced_axes"] == [] for co in cs["coordinates"]), where
     return ids

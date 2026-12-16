@@ -3,30 +3,34 @@
     "ome": {
       "version": "0.x",
       "type": "multiscale",
-      "id": "01a27ebe-41de-7be2-811b-559e97669ad7",
+      "id": "01a28074-9bd0-7ded-9253-1f6ae651d673",
       "name": "image",
       "coordinateSystems": [
         {
           "type": "coordinate_system",
-          "id": "01a27ebe-41de-7bf0-98e3-ac1a1e65a4d1",
+          "id": "01a28074-9bd1-7afa-8621-155c510658f7",
           "name": "physical",
           "axes": [
             {
               "name": "c",
+              "id": "c",
               "type": "channel"
             },
             {
               "name": "z",
+              "id": "z",
               "type": "space",
               "unit": "micrometer"
             },
             {
               "name": "y",
+              "id": "y",
               "type": "space",
               "unit": "micrometer"
             },
             {
               "name": "x",
+              "id": "x",
               "type": "space",
               "unit": "micrometer"
             }
@@ -42,8 +46,8 @@
             0.3603981534640209,
             0.3603981534640209
           ],
-          "input": "01a27ebe-41de-7be2-811b-559e97669ad7",
-          "output": "01a27ebe-41de-7bf0-98e3-ac1a1e65a4d1"
+          "input": "01a28074-9bd0-7ded-9253-1f6ae651d673",
+          "output": "01a28074-9bd1-7afa-8621-155c510658f7"
         }
       ],
       "data": [

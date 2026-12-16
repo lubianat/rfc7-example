@@ -23,6 +23,7 @@ OUT = Path("rfc8_image.zarr")
 VERSION = "0.x"
 # ponytail: placeholder extension namespace
 LEGACY_OMERO = "https://example.org/legacy-omero/"
+INTERVALS = "https://example.org/intervals/"
 
 
 def schema(ext: str) -> dict:
@@ -43,10 +44,28 @@ def legacy_omero(channel_ids: list, omero: dict) -> dict:
             "channels": [{"channel": i, **c} for i, c in zip(channel_ids, omero["channels"], strict=True)]}
 
 
-def mock(src: Path, out: Path, traits: list) -> None:
-    """Copy the RFC-7 example `src` to `out` (same ids) and add mock extension traits for demonstration."""
+def intervals(axis: str, rows: list) -> dict:
+    """MOCK trait: named index ranges [start, stop) along one axis, rows of (id, name, start, stop). RFC-7 defines the term
+    "interval", but no object for it."""
+    return {"type": INTERVALS + "intervals", "referenced_axes": [axis], "intervals": [
+        {"type": INTERVALS + "interval", "id": i, "name": n, "start": a, "stop": b} for i, n, a, b in rows]}
+
+
+def share_pixels(src: Path, out: Path) -> None:
+    """New example `out` with the metadata of its sibling `src`; `data` points to the arrays of `src` (RFC-8 relative
+    paths with `..`) instead of copying them. The folders have to stay next to each other."""
     shutil.rmtree(out, ignore_errors=True)
-    shutil.copytree(src, out)
+    out.mkdir()
+    doc = json.loads((src / "zarr.json").read_text())
+    for arr in doc["attributes"]["ome"]["data"]:
+        href = arr["path"]["href"]  # already shared: keep pointing to the original
+        arr["path"]["href"] = href if href.startswith("../") else f"../{src.name}/{href.removeprefix('./')}"
+    (out / "zarr.json").write_text(json.dumps(doc, indent=2))
+
+
+def mock(src: Path, out: Path, traits: list) -> None:
+    """The RFC-7 example `src` as `out` (same ids and pixels) with added mock extension traits for demonstration."""
+    share_pixels(src, out)
     ome = json.loads((out / "zarr.json").read_text())["attributes"]["ome"]
     exts = dict.fromkeys(t["type"].rsplit("/", 1)[0] + "/" for t in traits)
     ome = {"version": ome.pop("version"), "extensionManifest": manifest(*exts), **ome}
@@ -62,8 +81,10 @@ def check_mock(src: Path, out: Path) -> None:
     n = len(a["traits"])
     assert b["traits"][:n] == a["traits"] and b["traits"][n:], out
     assert all("://" in t["type"] for t in b["traits"][n:]), out
-    same = lambda d: {k: v for k, v in d.items() if k not in ("name", "traits", "extensionManifest")}  # noqa: E731
+    same = lambda d: {k: v for k, v in d.items() if k not in ("name", "traits", "extensionManifest", "data")}  # noqa: E731
     assert same(a) == same(b), out
+    arrays = lambda d, ome: [(d / x["path"]["href"]).resolve() for x in ome["data"]]  # noqa: E731
+    assert arrays(src, a) == arrays(out, b) and all((p / "zarr.json").exists() for p in arrays(out, b)), out
     check_extensions(out)
 
 
@@ -115,6 +136,8 @@ def path(href: str) -> dict:
 def multiscale(ms: dict, name: str, traits: list, scale_path=lambda i, ds: ds["path"]) -> dict:
     """0.5 multiscales entry -> RFC-8 v2 multiscale node: `data` arrays + one transform to physical."""
     ms_id, cs_id = uuid7(), uuid7()
+    # RFC-7 binds `referenced_axes` to axis names in its tables and to axis ids in its examples: with id = name, both hold
+    axes = [{"name": a["name"], "id": a["name"], **a} for a in ms["axes"]]
 
     def st(ds):  # 0.5 per-level scale/translation (translation defaults to 0)
         t = {x["type"]: x for x in ds["coordinateTransformations"]}
@@ -141,7 +164,7 @@ def multiscale(ms: dict, name: str, traits: list, scale_path=lambda i, ds: ds["p
         "type": "multiscale",
         "id": ms_id,
         "name": name,
-        "coordinateSystems": [{"type": "coordinate_system", "id": cs_id, "name": "physical", "axes": ms["axes"]}],
+        "coordinateSystems": [{"type": "coordinate_system", "id": cs_id, "name": "physical", "axes": axes}],
         "coordinateTransformations": ct,
         "data": data,
         "traits": traits,

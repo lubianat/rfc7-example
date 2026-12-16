@@ -5,7 +5,7 @@
   "description": "Mock extension for demonstration, not part of RFC-7: a light manipulation (ablation, FRAP, uncaging...) and its regions, after MicrobeamManipulation in the OME model (2016-06).",
   "$defs": {
     "MicrobeamManipulation": {
-      "description": "OME MicrobeamManipulation: what was done with the beam, and the regions it was applied to. `after` and `before` are not in the OME model: they place the event on the time axis with RFC-7 intervals.",
+      "description": "OME MicrobeamManipulation: what was done with the beam, and the regions it was applied to. `after` and `before` are not in the OME model: they place the event on the time axis with the mock `intervals` extension.",
       "type": "object",
       "required": [
         "type",
@@ -113,7 +113,7 @@
       ]
     },
     "IntervalRef": {
-      "description": "RFC-8 reference to an RFC-7 interval.",
+      "description": "RFC-8 reference to an interval of the mock `intervals` extension.",
       "oneOf": [
         {
           "type": "string",
@@ -128,7 +128,7 @@
           "additionalProperties": false,
           "properties": {
             "type": {
-              "const": "interval"
+              "const": "https://example.org/intervals/interval"
             },
             "ref": {
               "type": "string",

@@ -4,6 +4,20 @@
       "version": "0.x",
       "extensionManifest": [
         {
+          "id": "https://example.org/intervals/",
+          "version": "0.1",
+          "name": "intervals",
+          "description": "Mock extension for demonstration, not part of RFC-7: named index ranges along one axis (e.g. stages of a time-lapse), which other extensions reference by id.",
+          "mustUnderstand": false,
+          "homepage": "https://github.com/lubianat/rfc7-example#two-sets-of-examples",
+          "schemas": [
+            {
+              "type": "jsonschema",
+              "url": "https://raw.githubusercontent.com/lubianat/rfc7-example/main/schemas/intervals.json"
+            }
+          ]
+        },
+        {
           "id": "https://example.org/legacy-omero/",
           "version": "0.1",
           "name": "legacy-omero",
@@ -61,29 +75,33 @@
         }
       ],
       "type": "multiscale",
-      "id": "01a27ebe-57a8-7b85-b20f-0680d7ca4bd6",
+      "id": "01a28074-aad6-75d0-9cb8-25b093962b91",
       "name": "Ca2+ wave after single-cell laser ablation, Arabidopsis root (WT) (mock extensions for demonstration)",
       "coordinateSystems": [
         {
           "type": "coordinate_system",
-          "id": "01a27ebe-57a8-79d6-9b66-96c2f4584479",
+          "id": "01a28074-aad6-70ac-a49d-5ea1b286f3a5",
           "name": "physical",
           "axes": [
             {
               "name": "t",
+              "id": "t",
               "type": "time"
             },
             {
               "name": "c",
+              "id": "c",
               "type": "channel"
             },
             {
               "name": "y",
+              "id": "y",
               "type": "space",
               "unit": "micrometer"
             },
             {
               "name": "x",
+              "id": "x",
               "type": "space",
               "unit": "micrometer"
             }
@@ -91,7 +109,7 @@
           "coordinates": [
             {
               "type": "coordinates",
-              "id": "01a27ebe-57a8-7d9e-9575-8c0d013cd520",
+              "id": "01a28074-aad7-78a3-87e3-73fe65e7d2ff",
               "name": "channels",
               "referenced_axes": [
                 "c"
@@ -99,37 +117,13 @@
               "elements": [
                 {
                   "type": "channel",
-                  "id": "01a27ebe-57a8-72d2-8048-c9ee3b563d8c",
+                  "id": "01a28074-aad6-7466-a082-81f93f728472",
                   "name": "GCaMP3"
                 },
                 {
                   "type": "channel",
-                  "id": "01a27ebe-57a8-7d09-a52f-bb0381ee4255",
+                  "id": "01a28074-aad6-75b3-9d92-aec459594fce",
                   "name": "Transmitted light"
-                }
-              ]
-            },
-            {
-              "type": "coordinates",
-              "id": "01a27ebe-57a8-7e14-9f0f-13e72c8469bf",
-              "name": "ablation phases",
-              "referenced_axes": [
-                "t"
-              ],
-              "intervals": [
-                {
-                  "type": "interval",
-                  "id": "01a27ebe-57a8-7bed-b0b0-539bbef17253",
-                  "name": "pre-ablation",
-                  "start": 0,
-                  "stop": 10
-                },
-                {
-                  "type": "interval",
-                  "id": "01a27ebe-57a8-7f10-a566-bd8d990f8961",
-                  "name": "post-ablation",
-                  "start": 10,
-                  "stop": 270
                 }
               ]
             }
@@ -145,8 +139,8 @@
             0.4851829431438128,
             0.4851829716193656
           ],
-          "input": "01a27ebe-57a8-7b85-b20f-0680d7ca4bd6",
-          "output": "01a27ebe-57a8-79d6-9b66-96c2f4584479"
+          "input": "01a28074-aad6-75d0-9cb8-25b093962b91",
+          "output": "01a28074-aad6-70ac-a49d-5ea1b286f3a5"
         }
       ],
       "data": [
@@ -155,7 +149,7 @@
           "path": {
             "type": "zarr",
             "format": "relative",
-            "href": "./0"
+            "href": "../rfc7_ablation.zarr/0"
           }
         }
       ],
@@ -164,7 +158,7 @@
           "type": "biochemical_metadata",
           "channel_info": [
             {
-              "channel": "01a27ebe-57a8-72d2-8048-c9ee3b563d8c",
+              "channel": "01a28074-aad6-7466-a082-81f93f728472",
               "signal_type": "fluorescence",
               "labeling": [
                 "genetically-encoded"
@@ -203,7 +197,7 @@
               "description": "UBQ10pro::GCaMP3 in Arabidopsis thaliana Col-0 (wild type)."
             },
             {
-              "channel": "01a27ebe-57a8-7d09-a52f-bb0381ee4255",
+              "channel": "01a28074-aad6-75b3-9d92-aec459594fce",
               "signal_type": "light-modulation",
               "labeling": [
                 "intrinsic"
@@ -221,6 +215,28 @@
           ]
         },
         {
+          "type": "https://example.org/intervals/intervals",
+          "referenced_axes": [
+            "t"
+          ],
+          "intervals": [
+            {
+              "type": "https://example.org/intervals/interval",
+              "id": "01a28074-aad6-7d56-a103-6f00bdaf83bc",
+              "name": "pre-ablation",
+              "start": 0,
+              "stop": 10
+            },
+            {
+              "type": "https://example.org/intervals/interval",
+              "id": "01a28074-aad6-7015-bdea-2132560188ef",
+              "name": "post-ablation",
+              "start": 10,
+              "stop": 270
+            }
+          ]
+        },
+        {
           "type": "https://example.org/legacy-omero/legacy_omero",
           "rdefs": {
             "defaultT": 40,
@@ -228,7 +244,7 @@
           },
           "channels": [
             {
-              "channel": "01a27ebe-57a8-72d2-8048-c9ee3b563d8c",
+              "channel": "01a28074-aad6-7466-a082-81f93f728472",
               "label": "GCaMP3",
               "active": true,
               "color": "00FF00",
@@ -240,7 +256,7 @@
               }
             },
             {
-              "channel": "01a27ebe-57a8-7d09-a52f-bb0381ee4255",
+              "channel": "01a28074-aad6-75b3-9d92-aec459594fce",
               "label": "Transmitted light",
               "active": true,
               "color": "FFFFFF",
@@ -2057,7 +2073,7 @@
         },
         {
           "type": "https://example.org/roi/ROI",
-          "id": "01a27ebe-57a8-7fca-b5da-00d4301550e4",
+          "id": "01a28074-aad6-7b9a-a60f-666dcccfa055",
           "name": "ablated cell",
           "union": [
             {
@@ -2071,7 +2087,7 @@
         },
         {
           "type": "https://example.org/microbeam-manipulation/MicrobeamManipulation",
-          "id": "01a27ebe-57b1-78e3-8185-5ed8d476df88",
+          "id": "01a28074-aae5-7f97-b9d6-2b0f9d1f46c4",
           "manipulationTypes": [
             "Photoablation"
           ],
@@ -2079,7 +2095,7 @@
           "roiRefs": [
             {
               "type": "https://example.org/roi/ROI",
-              "ref": "01a27ebe-57a8-7fca-b5da-00d4301550e4"
+              "ref": "01a28074-aad6-7b9a-a60f-666dcccfa055"
             }
           ],
           "lightSourceSettings": [
@@ -2089,12 +2105,12 @@
             }
           ],
           "after": {
-            "type": "interval",
-            "ref": "01a27ebe-57a8-7bed-b0b0-539bbef17253"
+            "type": "https://example.org/intervals/interval",
+            "ref": "01a28074-aad6-7d56-a103-6f00bdaf83bc"
           },
           "before": {
-            "type": "interval",
-            "ref": "01a27ebe-57a8-7f10-a566-bd8d990f8961"
+            "type": "https://example.org/intervals/interval",
+            "ref": "01a28074-aad6-7015-bdea-2132560188ef"
           }
         }
       ]

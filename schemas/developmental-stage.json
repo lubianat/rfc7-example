@@ -2,10 +2,10 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://raw.githubusercontent.com/lubianat/rfc7-example/main/schemas/developmental-stage.json",
   "title": "developmental-stage",
-  "description": "Mock extension for demonstration, not part of RFC-7: a developmental stage per RFC-7 interval.",
+  "description": "Mock extension for demonstration, not part of RFC-7: a developmental stage per interval of the mock `intervals` extension.",
   "$defs": {
     "developmental_stage": {
-      "description": "Developmental stage per RFC-7 interval.",
+      "description": "Developmental stage per interval of the mock `intervals` extension.",
       "type": "object",
       "required": [
         "type",

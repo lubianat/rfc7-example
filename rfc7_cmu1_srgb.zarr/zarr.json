@@ -3,25 +3,28 @@
     "ome": {
       "version": "0.x",
       "type": "multiscale",
-      "id": "01a266b1-2852-7594-9626-5ef41459ddb4",
+      "id": "01a28074-dd49-7c2b-b1e2-c83d511467c4",
       "name": "CMU-1 H&E crop, color_space srgb",
       "coordinateSystems": [
         {
           "type": "coordinate_system",
-          "id": "01a266b1-2852-77d1-9a87-eb09cf55d892",
+          "id": "01a28074-dd49-792f-9183-a89959413bcc",
           "name": "physical",
           "axes": [
             {
               "name": "c",
+              "id": "c",
               "type": "channel"
             },
             {
               "name": "y",
+              "id": "y",
               "type": "space",
               "unit": "micrometer"
             },
             {
               "name": "x",
+              "id": "x",
               "type": "space",
               "unit": "micrometer"
             }
@@ -29,7 +32,7 @@
           "coordinates": [
             {
               "type": "coordinates",
-              "id": "01a266b1-2852-78e8-b3f4-7344788d2fe8",
+              "id": "01a28074-dd49-7059-a604-67e13afe1bda",
               "name": "RGB components",
               "referenced_axes": [
                 "c"
@@ -37,17 +40,17 @@
               "elements": [
                 {
                   "type": "channel",
-                  "id": "01a266b1-2851-7184-b843-f3905b96b9e0",
+                  "id": "01a28074-dd49-7e47-b79b-95c461bdf115",
                   "name": "R"
                 },
                 {
                   "type": "channel",
-                  "id": "01a266b1-2852-7e59-b66b-47ad141f7887",
+                  "id": "01a28074-dd49-7cb6-b3c2-75916dfc8fc4",
                   "name": "G"
                 },
                 {
                   "type": "channel",
-                  "id": "01a266b1-2852-7c34-868a-623939caef25",
+                  "id": "01a28074-dd49-7974-b955-c3559033b34d",
                   "name": "B"
                 }
               ]
@@ -63,8 +66,8 @@
             1.996,
             1.996
           ],
-          "input": "01a266b1-2852-7594-9626-5ef41459ddb4",
-          "output": "01a266b1-2852-77d1-9a87-eb09cf55d892"
+          "input": "01a28074-dd49-7c2b-b1e2-c83d511467c4",
+          "output": "01a28074-dd49-792f-9183-a89959413bcc"
         }
       ],
       "data": [
@@ -116,11 +119,11 @@
       "traits": [
         {
           "type": "color_image",
-          "model": "RGB",
+          "model": "multi-channel-RGB",
           "components": {
-            "R": "01a266b1-2851-7184-b843-f3905b96b9e0",
-            "G": "01a266b1-2852-7e59-b66b-47ad141f7887",
-            "B": "01a266b1-2852-7c34-868a-623939caef25"
+            "R": "01a28074-dd49-7e47-b79b-95c461bdf115",
+            "G": "01a28074-dd49-7cb6-b3c2-75916dfc8fc4",
+            "B": "01a28074-dd49-7974-b955-c3559033b34d"
           },
           "color_space": "srgb"
         },
@@ -128,7 +131,7 @@
           "type": "biochemical_metadata",
           "channel_info": [
             {
-              "channel": "01a266b1-2851-7184-b843-f3905b96b9e0",
+              "channel": "01a28074-dd49-7e47-b79b-95c461bdf115",
               "signal_type": "light-modulation",
               "labeling": [
                 "dye"
@@ -178,7 +181,7 @@
               "description": "H&E brightfield; this channel is one component of the RGB color image."
             },
             {
-              "channel": "01a266b1-2852-7e59-b66b-47ad141f7887",
+              "channel": "01a28074-dd49-7cb6-b3c2-75916dfc8fc4",
               "signal_type": "light-modulation",
               "labeling": [
                 "dye"
@@ -228,7 +231,7 @@
               "description": "H&E brightfield; this channel is one component of the RGB color image."
             },
             {
-              "channel": "01a266b1-2852-7c34-868a-623939caef25",
+              "channel": "01a28074-dd49-7974-b955-c3559033b34d",
               "signal_type": "light-modulation",
               "labeling": [
                 "dye"

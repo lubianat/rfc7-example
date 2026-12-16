@@ -3,34 +3,39 @@
     "ome": {
       "version": "0.x",
       "type": "multiscale",
-      "id": "01a27ebe-4afe-7370-a601-1857fa037e6a",
+      "id": "01a28074-a0de-788e-8267-5c362290c5e1",
       "name": "LS1 organoid, deconvolved, z max-projection",
       "coordinateSystems": [
         {
           "type": "coordinate_system",
-          "id": "01a27ebe-4afe-73d4-92b7-46e04417c6e1",
+          "id": "01a28074-a0de-7157-83c3-176683a29d04",
           "name": "physical",
           "axes": [
             {
               "name": "t",
+              "id": "t",
               "type": "time"
             },
             {
               "name": "c",
+              "id": "c",
               "type": "channel"
             },
             {
               "name": "z",
+              "id": "z",
               "type": "space",
               "unit": "micrometer"
             },
             {
               "name": "y",
+              "id": "y",
               "type": "space",
               "unit": "micrometer"
             },
             {
               "name": "x",
+              "id": "x",
               "type": "space",
               "unit": "micrometer"
             }
@@ -38,7 +43,7 @@
           "coordinates": [
             {
               "type": "coordinates",
-              "id": "01a27ebe-4afe-72b5-9676-8673cd95d1c6",
+              "id": "01a28074-a0de-7597-b987-c0d1bcc0aae5",
               "name": "channels",
               "referenced_axes": [
                 "c"
@@ -46,19 +51,19 @@
               "elements": [
                 {
                   "type": "channel",
-                  "id": "01a27ebe-4afe-7af4-8f71-e948e3647b48",
+                  "id": "01a28074-a0de-750d-a8ba-95982be2a6dc",
                   "name": "mem9"
                 },
                 {
                   "type": "channel",
-                  "id": "01a27ebe-4afe-7fb5-9f78-081ba8851286",
+                  "id": "01a28074-a0de-7b12-b877-9b0e5a5ce33a",
                   "name": "H2B"
                 }
               ]
             },
             {
               "type": "coordinates",
-              "id": "01a27ebe-4afe-7018-a404-ffac387a88d6",
+              "id": "01a28074-a0de-7d9c-baa3-20904f4882c4",
               "name": "timepoints",
               "referenced_axes": [
                 "t"
@@ -66,34 +71,34 @@
               "elements": [
                 {
                   "type": "element",
-                  "id": "01a27ebe-4afe-7547-ad84-9dc7d5b0078f",
+                  "id": "01a28074-a0de-7f19-ac3d-24eab5da8461",
                   "name": "t0"
                 },
                 {
                   "type": "element",
-                  "id": "01a27ebe-4afe-7998-a7c8-65bf942fe36f",
+                  "id": "01a28074-a0de-7b8a-ab50-b52c197dd1cb",
                   "name": "t1"
                 },
                 {
                   "type": "element",
-                  "id": "01a27ebe-4afe-7715-a155-a1cf040c4c03",
+                  "id": "01a28074-a0de-7b21-a13d-2cf0ea7faa2f",
                   "name": "t2"
                 },
                 {
                   "type": "element",
-                  "id": "01a27ebe-4afe-7c44-a4ed-2f0b5debc0db",
+                  "id": "01a28074-a0de-74b6-80c6-18d5297ad19d",
                   "name": "t3"
                 },
                 {
                   "type": "element",
-                  "id": "01a27ebe-4afe-7d83-ad71-4c307199e4df",
+                  "id": "01a28074-a0de-79f0-914e-50657a96f39e",
                   "name": "t4"
                 }
               ]
             },
             {
               "type": "coordinates",
-              "id": "01a27ebe-4afe-782a-9629-adf977492d9c",
+              "id": "01a28074-a0de-7054-bbc1-3b01c79fd613",
               "name": "channel x timepoint",
               "referenced_axes": [
                 "c",
@@ -113,8 +118,8 @@
             0.26,
             0.26
           ],
-          "input": "01a27ebe-4afe-7370-a601-1857fa037e6a",
-          "output": "01a27ebe-4afe-73d4-92b7-46e04417c6e1"
+          "input": "01a28074-a0de-788e-8267-5c362290c5e1",
+          "output": "01a28074-a0de-7157-83c3-176683a29d04"
         }
       ],
       "data": [
@@ -212,7 +217,7 @@
           "type": "biochemical_metadata",
           "channel_info": [
             {
-              "channel": "01a27ebe-4afe-7af4-8f71-e948e3647b48",
+              "channel": "01a28074-a0de-750d-a8ba-95982be2a6dc",
               "entities": [
                 {
                   "name": "mem9-GFP (AcGFP1-Mem-9)",
@@ -233,7 +238,7 @@
               "description": "Channel 0 \u2014 plasma membrane marker. mem9-GFP (AcGFP1-Mem-9) acylated membrane-targeting peptide labels the plasma membrane of all cells in mouse intestinal organoids during live light-sheet imaging."
             },
             {
-              "channel": "01a27ebe-4afe-7fb5-9f78-081ba8851286",
+              "channel": "01a28074-a0de-7b12-b877-9b0e5a5ce33a",
               "entities": [
                 {
                   "name": "H2B-mCherry",

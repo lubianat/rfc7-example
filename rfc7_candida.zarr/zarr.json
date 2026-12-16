@@ -5,42 +5,47 @@
     "ome": {
       "version": "0.x",
       "type": "multiscale",
-      "id": "01a27ebe-4e9a-73d6-b5f9-87f55b51e6b0",
+      "id": "01a28074-d5ad-7dbe-ba1f-1dd300ae0a90",
       "name": "S-BIAD1286 C. albicans U-ExM",
       "coordinateSystems": [
         {
           "type": "coordinate_system",
-          "id": "01a27ebe-4e9a-7753-beb8-de02cc7a6583",
+          "id": "01a28074-d5ad-79c1-994a-08ecaf2ca3cd",
           "name": "physical",
           "axes": [
             {
               "name": "t",
+              "id": "t",
               "type": "time"
             },
             {
               "name": "c",
+              "id": "c",
               "type": "channel"
             },
             {
-              "unit": "micrometer",
               "name": "z",
+              "id": "z",
+              "unit": "micrometer",
               "type": "space"
             },
             {
-              "unit": "micrometer",
               "name": "y",
+              "id": "y",
+              "unit": "micrometer",
               "type": "space"
             },
             {
-              "unit": "micrometer",
               "name": "x",
+              "id": "x",
+              "unit": "micrometer",
               "type": "space"
             }
           ],
           "coordinates": [
             {
               "type": "coordinates",
-              "id": "01a27ebe-4e9a-7f28-9744-d6a08ca1a711",
+              "id": "01a28074-d5ad-7ca9-9c5f-a784cda0b228",
               "name": "channels",
               "referenced_axes": [
                 "c"
@@ -48,12 +53,12 @@
               "elements": [
                 {
                   "type": "channel",
-                  "id": "01a27ebe-4e9a-76e3-b3c6-a062a7bb1b3b",
+                  "id": "01a28074-d5ad-7932-a924-13573a3cb348",
                   "name": "AF5942-T1"
                 },
                 {
                   "type": "channel",
-                  "id": "01a27ebe-4e9a-75f1-b819-e5f341f615c9",
+                  "id": "01a28074-d5ad-7633-9eef-3e1db4deb5ea",
                   "name": "DAPI2-T3"
                 }
               ]
@@ -71,8 +76,8 @@
             0.14118165784832445,
             0.14118165784832445
           ],
-          "input": "01a27ebe-4e9a-73d6-b5f9-87f55b51e6b0",
-          "output": "01a27ebe-4e9a-7753-beb8-de02cc7a6583"
+          "input": "01a28074-d5ad-7dbe-ba1f-1dd300ae0a90",
+          "output": "01a28074-d5ad-79c1-994a-08ecaf2ca3cd"
         }
       ],
       "data": [
@@ -110,7 +115,7 @@
           "type": "biochemical_metadata",
           "channel_info": [
             {
-              "channel": "01a27ebe-4e9a-76e3-b3c6-a062a7bb1b3b",
+              "channel": "01a28074-d5ad-7932-a924-13573a3cb348",
               "signal_type": "fluorescence",
               "labeling": [
                 "dye"
@@ -137,7 +142,7 @@
               ]
             },
             {
-              "channel": "01a27ebe-4e9a-75f1-b819-e5f341f615c9",
+              "channel": "01a28074-d5ad-7633-9eef-3e1db4deb5ea",
               "signal_type": "fluorescence",
               "labeling": [
                 "dye"

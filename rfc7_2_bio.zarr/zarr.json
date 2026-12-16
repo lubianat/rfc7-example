@@ -3,30 +3,34 @@
     "ome": {
       "version": "0.x",
       "type": "multiscale",
-      "id": "01a27ebe-41de-7be2-811b-559e97669ad7",
+      "id": "01a28074-9bd0-7ded-9253-1f6ae651d673",
       "name": "image",
       "coordinateSystems": [
         {
           "type": "coordinate_system",
-          "id": "01a27ebe-41de-7bf0-98e3-ac1a1e65a4d1",
+          "id": "01a28074-9bd1-7afa-8621-155c510658f7",
           "name": "physical",
           "axes": [
             {
               "name": "c",
+              "id": "c",
               "type": "channel"
             },
             {
               "name": "z",
+              "id": "z",
               "type": "space",
               "unit": "micrometer"
             },
             {
               "name": "y",
+              "id": "y",
               "type": "space",
               "unit": "micrometer"
             },
             {
               "name": "x",
+              "id": "x",
               "type": "space",
               "unit": "micrometer"
             }
@@ -34,7 +38,7 @@
           "coordinates": [
             {
               "type": "coordinates",
-              "id": "01a27ebe-4531-7e84-ac4f-afedb05d95e6",
+              "id": "01a28074-9d40-74f4-a7c2-1ed3cca8f19e",
               "name": "channels",
               "referenced_axes": [
                 "c"
@@ -42,30 +46,13 @@
               "elements": [
                 {
                   "type": "channel",
-                  "id": "01a27ebe-4531-7d7d-8fca-a19f98344dc8",
+                  "id": "01a28074-9d40-782b-9c8a-84abeaaeaea9",
                   "name": "LaminB1"
                 },
                 {
                   "type": "channel",
-                  "id": "01a27ebe-4531-7391-b641-0ae877ee8ebd",
+                  "id": "01a28074-9d40-77fd-97ea-e0edb240de98",
                   "name": "Dapi"
-                }
-              ]
-            },
-            {
-              "type": "coordinates",
-              "id": "01a27ebe-4531-7d0e-b513-5009d463da74",
-              "name": "z regions",
-              "referenced_axes": [
-                "z"
-              ],
-              "intervals": [
-                {
-                  "type": "interval",
-                  "id": "01a27ebe-4531-716a-bbc5-bbafff17c140",
-                  "start": 100,
-                  "stop": 151,
-                  "name": "middle of the organoid"
                 }
               ]
             }
@@ -81,8 +68,8 @@
             0.3603981534640209,
             0.3603981534640209
           ],
-          "input": "01a27ebe-41de-7be2-811b-559e97669ad7",
-          "output": "01a27ebe-41de-7bf0-98e3-ac1a1e65a4d1"
+          "input": "01a28074-9bd0-7ded-9253-1f6ae651d673",
+          "output": "01a28074-9bd1-7afa-8621-155c510658f7"
         }
       ],
       "data": [
@@ -91,7 +78,7 @@
           "path": {
             "type": "zarr",
             "format": "relative",
-            "href": "./0"
+            "href": "../rfc8_image.zarr/0"
           }
         },
         {
@@ -99,7 +86,7 @@
           "path": {
             "type": "zarr",
             "format": "relative",
-            "href": "./1"
+            "href": "../rfc8_image.zarr/1"
           },
           "downsamplingTransformations": [
             {
@@ -118,7 +105,7 @@
           "path": {
             "type": "zarr",
             "format": "relative",
-            "href": "./2"
+            "href": "../rfc8_image.zarr/2"
           },
           "downsamplingTransformations": [
             {
@@ -138,7 +125,7 @@
           "type": "biochemical_metadata",
           "channel_info": [
             {
-              "channel": "01a27ebe-4531-7d7d-8fca-a19f98344dc8",
+              "channel": "01a28074-9d40-782b-9c8a-84abeaaeaea9",
               "signal_type": "fluorescence",
               "labeling": [
                 "antibody"
@@ -177,7 +164,7 @@
               ]
             },
             {
-              "channel": "01a27ebe-4531-7391-b641-0ae877ee8ebd",
+              "channel": "01a28074-9d40-77fd-97ea-e0edb240de98",
               "signal_type": "fluorescence",
               "labeling": [
                 "dye"

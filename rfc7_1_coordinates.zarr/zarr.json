@@ -3,30 +3,34 @@
     "ome": {
       "version": "0.x",
       "type": "multiscale",
-      "id": "01a27ebe-41de-7be2-811b-559e97669ad7",
+      "id": "01a28074-9bd0-7ded-9253-1f6ae651d673",
       "name": "image",
       "coordinateSystems": [
         {
           "type": "coordinate_system",
-          "id": "01a27ebe-41de-7bf0-98e3-ac1a1e65a4d1",
+          "id": "01a28074-9bd1-7afa-8621-155c510658f7",
           "name": "physical",
           "axes": [
             {
               "name": "c",
+              "id": "c",
               "type": "channel"
             },
             {
               "name": "z",
+              "id": "z",
               "type": "space",
               "unit": "micrometer"
             },
             {
               "name": "y",
+              "id": "y",
               "type": "space",
               "unit": "micrometer"
             },
             {
               "name": "x",
+              "id": "x",
               "type": "space",
               "unit": "micrometer"
             }
@@ -34,7 +38,7 @@
           "coordinates": [
             {
               "type": "coordinates",
-              "id": "01a27ebe-444e-71c0-a3cf-d47ccca29243",
+              "id": "01a28074-9d3e-77c6-9e7c-f304d99ff444",
               "name": "channels",
               "referenced_axes": [
                 "c"
@@ -42,30 +46,13 @@
               "elements": [
                 {
                   "type": "channel",
-                  "id": "01a27ebe-444e-7958-b42b-cedc4d4cb464",
+                  "id": "01a28074-9d3e-714a-a864-b141e8e553b4",
                   "name": "LaminB1"
                 },
                 {
                   "type": "channel",
-                  "id": "01a27ebe-444e-7ea9-9f3b-e8c99df83f87",
+                  "id": "01a28074-9d3e-7215-b5b5-737e9c2e15e0",
                   "name": "Dapi"
-                }
-              ]
-            },
-            {
-              "type": "coordinates",
-              "id": "01a27ebe-444e-781f-9ff0-d776c82d0563",
-              "name": "z regions",
-              "referenced_axes": [
-                "z"
-              ],
-              "intervals": [
-                {
-                  "type": "interval",
-                  "id": "01a27ebe-444e-7219-b12d-1845c8e8de4c",
-                  "start": 100,
-                  "stop": 151,
-                  "name": "middle of the organoid"
                 }
               ]
             }
@@ -81,8 +68,8 @@
             0.3603981534640209,
             0.3603981534640209
           ],
-          "input": "01a27ebe-41de-7be2-811b-559e97669ad7",
-          "output": "01a27ebe-41de-7bf0-98e3-ac1a1e65a4d1"
+          "input": "01a28074-9bd0-7ded-9253-1f6ae651d673",
+          "output": "01a28074-9bd1-7afa-8621-155c510658f7"
         }
       ],
       "data": [
@@ -91,7 +78,7 @@
           "path": {
             "type": "zarr",
             "format": "relative",
-            "href": "./0"
+            "href": "../rfc8_image.zarr/0"
           }
         },
         {
@@ -99,7 +86,7 @@
           "path": {
             "type": "zarr",
             "format": "relative",
-            "href": "./1"
+            "href": "../rfc8_image.zarr/1"
           },
           "downsamplingTransformations": [
             {
@@ -118,7 +105,7 @@
           "path": {
             "type": "zarr",
             "format": "relative",
-            "href": "./2"
+            "href": "../rfc8_image.zarr/2"
           },
           "downsamplingTransformations": [
             {

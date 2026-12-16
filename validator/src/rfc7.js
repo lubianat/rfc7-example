@@ -48,8 +48,10 @@ function rules(ome, shape) {
   const [cs, ...others] = ome.coordinateSystems;
   if (others.some((c) => c.coordinates)) errs.push("coordinates MUST only appear in the multiscale's own coordinate system");
   if (cs.axes.length !== shape.length) errs.push(`${cs.axes.length} axes but data[0] has ${shape.length} dimensions`);
-  const size = Object.fromEntries(cs.axes.map((a, i) => [a.name, shape[i]]));
-  const kind = Object.fromEntries(cs.axes.map((a) => [a.name, a.type]));
+  // RFC-7 says referenced_axes holds axis names, but its examples use axis ids: accept both
+  const keyed = (f) => Object.fromEntries(cs.axes.flatMap((a, i) => [[a.name, f(a, i)], [a.id ?? a.name, f(a, i)]]));
+  const size = keyed((_, i) => shape[i]);
+  const kind = keyed((a) => a.type);
   const hasChannelAxis = Object.values(kind).includes("channel");
 
   const declared = new Map(); // id -> type
@@ -64,7 +66,7 @@ function rules(ome, shape) {
     const ax = co.referenced_axes;
     const where = `coordinates "${co.name ?? co.id}"`;
     declare(co.id, "coordinates");
-    for (const a of ax) if (!(a in size)) errs.push(`${where}: no axis named "${a}"`);
+    for (const a of ax) if (!(a in size)) errs.push(`${where}: no axis "${a}"`);
     if (co.elements) {
       const n = ax.reduce((p, a) => p * (size[a] ?? 1), 1);
       if (co.elements.length !== n) errs.push(`${where}: ${co.elements.length} elements, expected ${n}`);
@@ -74,17 +76,18 @@ function rules(ome, shape) {
         const ok = ax.length ? e.type === want : !(e.type === "channel" && hasChannelAxis);
         if (!ok) errs.push(`${where}: element ${e.name ?? e.id} cannot have type "${e.type}"`);
       }
-    } else if (co.intervals) {
-      if (ax.length !== 1) errs.push(`${where}: intervals need exactly one referenced axis`);
-      for (const iv of co.intervals) {
-        declare(iv.id, "interval");
-        if (!(iv.start < iv.stop && iv.stop <= size[ax[0]]))
-          errs.push(`${where}: interval ${iv.name ?? iv.id} [${iv.start}, ${iv.stop}) outside the axis (size ${size[ax[0]]})`);
-      }
     }
   }
 
-  for (const t of ome.traits ?? []) if (t.id) declare(t.id, t.type); // traits that others can reference (e.g. ROI)
+  for (const t of customTyped(ome.traits ?? [])) if (t.id) declare(t.id, t.type); // others can reference these (e.g. ROI)
+  for (const t of ome.traits ?? []) { // mock extension `intervals`
+    if (!t.type.endsWith("/intervals")) continue;
+    const [a] = t.referenced_axes;
+    if (!(a in size)) errs.push(`intervals: no axis "${a}"`);
+    for (const iv of t.intervals)
+      if (!(iv.start < iv.stop && iv.stop <= size[a]))
+        errs.push(`interval ${iv.name ?? iv.id} [${iv.start}, ${iv.stop}) outside axis ${a} (size ${size[a]})`);
+  }
 
   // Full-form references anywhere in the traits resolve to an object of the same type.
   // ponytail: references with a path (other documents) are not followed

@@ -4,10 +4,24 @@
       "version": "0.x",
       "extensionManifest": [
         {
+          "id": "https://example.org/intervals/",
+          "version": "0.1",
+          "name": "intervals",
+          "description": "Mock extension for demonstration, not part of RFC-7: named index ranges along one axis (e.g. stages of a time-lapse), which other extensions reference by id.",
+          "mustUnderstand": false,
+          "homepage": "https://github.com/lubianat/rfc7-example#two-sets-of-examples",
+          "schemas": [
+            {
+              "type": "jsonschema",
+              "url": "https://raw.githubusercontent.com/lubianat/rfc7-example/main/schemas/intervals.json"
+            }
+          ]
+        },
+        {
           "id": "https://example.org/developmental-stage/",
           "version": "0.1",
           "name": "developmental-stage",
-          "description": "Mock extension for demonstration, not part of RFC-7: a developmental stage per RFC-7 interval.",
+          "description": "Mock extension for demonstration, not part of RFC-7: a developmental stage per interval of the mock `intervals` extension.",
           "mustUnderstand": false,
           "homepage": "https://github.com/lubianat/rfc7-example#two-sets-of-examples",
           "schemas": [
@@ -33,25 +47,28 @@
         }
       ],
       "type": "multiscale",
-      "id": "01a27ebe-7a20-7b5d-a927-a938fb2b21af",
+      "id": "01a28074-d3ad-71f0-bb50-96568930e77c",
       "name": "ZSNS001 Z max-intensity projection (low-res) (mock extensions for demonstration)",
       "coordinateSystems": [
         {
           "type": "coordinate_system",
-          "id": "01a27ebe-7a20-7815-879d-97126357d4cb",
+          "id": "01a28074-d3ad-70e3-9d7c-89f69a6e2d2d",
           "name": "physical",
           "axes": [
             {
               "name": "t",
+              "id": "t",
               "type": "time"
             },
             {
               "name": "y",
+              "id": "y",
               "type": "space",
               "unit": "micrometer"
             },
             {
               "name": "x",
+              "id": "x",
               "type": "space",
               "unit": "micrometer"
             }
@@ -59,66 +76,14 @@
           "coordinates": [
             {
               "type": "coordinates",
-              "id": "01a27ebe-7a21-7a2c-a451-47f0ac36ea59",
+              "id": "01a28074-d3ad-7184-9710-2d7b0ae907c1",
               "name": "channel",
               "referenced_axes": [],
               "elements": [
                 {
                   "type": "channel",
-                  "id": "01a27ebe-7a20-7bee-b141-a4135aebe0f8",
+                  "id": "01a28074-d3ad-7625-a392-d8153732a63f",
                   "name": "H2A.Z-mCherry"
-                }
-              ]
-            },
-            {
-              "type": "coordinates",
-              "id": "01a27ebe-7a21-7a0a-8529-dde6b38f540c",
-              "name": "somite stages",
-              "referenced_axes": [
-                "t"
-              ],
-              "intervals": [
-                {
-                  "type": "interval",
-                  "id": "01a27ebe-7a20-7e31-93c0-293291773779",
-                  "name": "segmentation:1-4 somites",
-                  "start": 0,
-                  "stop": 77
-                },
-                {
-                  "type": "interval",
-                  "id": "01a27ebe-7a20-7e53-a7f7-44cab5c8cf9b",
-                  "name": "segmentation:5-9 somites",
-                  "start": 77,
-                  "stop": 212
-                },
-                {
-                  "type": "interval",
-                  "id": "01a27ebe-7a20-7b7f-bedd-1d0520c259ff",
-                  "name": "segmentation:10-13 somites",
-                  "start": 212,
-                  "stop": 328
-                },
-                {
-                  "type": "interval",
-                  "id": "01a27ebe-7a20-7628-bb8b-c9a4c7ec5306",
-                  "name": "segmentation:14-19 somites",
-                  "start": 328,
-                  "stop": 501
-                },
-                {
-                  "type": "interval",
-                  "id": "01a27ebe-7a20-78fd-a570-fea71b58606b",
-                  "name": "segmentation:20-25 somites",
-                  "start": 501,
-                  "stop": 674
-                },
-                {
-                  "type": "interval",
-                  "id": "01a27ebe-7a20-70e4-a159-816702f502e3",
-                  "name": "segmentation:26+ somites",
-                  "start": 674,
-                  "stop": 791
                 }
               ]
             }
@@ -133,8 +98,8 @@
             3.512,
             3.512
           ],
-          "input": "01a27ebe-7a20-7b5d-a927-a938fb2b21af",
-          "output": "01a27ebe-7a20-7815-879d-97126357d4cb"
+          "input": "01a28074-d3ad-71f0-bb50-96568930e77c",
+          "output": "01a28074-d3ad-70e3-9d7c-89f69a6e2d2d"
         }
       ],
       "data": [
@@ -143,7 +108,7 @@
           "path": {
             "type": "zarr",
             "format": "relative",
-            "href": "./0"
+            "href": "../rfc7_zebrahub.zarr/0"
           }
         },
         {
@@ -151,7 +116,7 @@
           "path": {
             "type": "zarr",
             "format": "relative",
-            "href": "./1"
+            "href": "../rfc7_zebrahub.zarr/1"
           },
           "downsamplingTransformations": [
             {
@@ -169,7 +134,7 @@
           "path": {
             "type": "zarr",
             "format": "relative",
-            "href": "./2"
+            "href": "../rfc7_zebrahub.zarr/2"
           },
           "downsamplingTransformations": [
             {
@@ -187,7 +152,7 @@
           "path": {
             "type": "zarr",
             "format": "relative",
-            "href": "./3"
+            "href": "../rfc7_zebrahub.zarr/3"
           },
           "downsamplingTransformations": [
             {
@@ -205,7 +170,7 @@
           "path": {
             "type": "zarr",
             "format": "relative",
-            "href": "./4"
+            "href": "../rfc7_zebrahub.zarr/4"
           },
           "downsamplingTransformations": [
             {
@@ -224,7 +189,7 @@
           "type": "biochemical_metadata",
           "channel_info": [
             {
-              "channel": "01a27ebe-7a20-7bee-b141-a4135aebe0f8",
+              "channel": "01a28074-d3ad-7625-a392-d8153732a63f",
               "signal_type": "fluorescence",
               "labeling": [
                 "genetically-encoded"
@@ -268,30 +233,80 @@
           ]
         },
         {
+          "type": "https://example.org/intervals/intervals",
+          "referenced_axes": [
+            "t"
+          ],
+          "intervals": [
+            {
+              "type": "https://example.org/intervals/interval",
+              "id": "01a28074-d3ac-72db-9143-770e3c58299a",
+              "name": "segmentation:1-4 somites",
+              "start": 0,
+              "stop": 77
+            },
+            {
+              "type": "https://example.org/intervals/interval",
+              "id": "01a28074-d3ac-770b-b57a-7431495411cc",
+              "name": "segmentation:5-9 somites",
+              "start": 77,
+              "stop": 212
+            },
+            {
+              "type": "https://example.org/intervals/interval",
+              "id": "01a28074-d3ac-709b-8a1e-dbeb9141fe69",
+              "name": "segmentation:10-13 somites",
+              "start": 212,
+              "stop": 328
+            },
+            {
+              "type": "https://example.org/intervals/interval",
+              "id": "01a28074-d3ac-78b2-830e-7f0d9bce9575",
+              "name": "segmentation:14-19 somites",
+              "start": 328,
+              "stop": 501
+            },
+            {
+              "type": "https://example.org/intervals/interval",
+              "id": "01a28074-d3ac-7d7f-a693-2324e6602754",
+              "name": "segmentation:20-25 somites",
+              "start": 501,
+              "stop": 674
+            },
+            {
+              "type": "https://example.org/intervals/interval",
+              "id": "01a28074-d3ad-76ad-b438-8f4df68e5ee1",
+              "name": "segmentation:26+ somites",
+              "start": 674,
+              "stop": 791
+            }
+          ]
+        },
+        {
           "type": "https://example.org/developmental-stage/developmental_stage",
           "intervals": [
             {
-              "interval": "01a27ebe-7a20-7e31-93c0-293291773779",
+              "interval": "01a28074-d3ac-72db-9143-770e3c58299a",
               "stage": "ZFS:0000023"
             },
             {
-              "interval": "01a27ebe-7a20-7e53-a7f7-44cab5c8cf9b",
+              "interval": "01a28074-d3ac-770b-b57a-7431495411cc",
               "stage": "ZFS:0000024"
             },
             {
-              "interval": "01a27ebe-7a20-7b7f-bedd-1d0520c259ff",
+              "interval": "01a28074-d3ac-709b-8a1e-dbeb9141fe69",
               "stage": "ZFS:0000025"
             },
             {
-              "interval": "01a27ebe-7a20-7628-bb8b-c9a4c7ec5306",
+              "interval": "01a28074-d3ac-78b2-830e-7f0d9bce9575",
               "stage": "ZFS:0000026"
             },
             {
-              "interval": "01a27ebe-7a20-78fd-a570-fea71b58606b",
+              "interval": "01a28074-d3ac-7d7f-a693-2324e6602754",
               "stage": "ZFS:0000027"
             },
             {
-              "interval": "01a27ebe-7a20-70e4-a159-816702f502e3",
+              "interval": "01a28074-d3ad-76ad-b438-8f4df68e5ee1",
               "stage": "ZFS:0000028"
             }
           ]
@@ -301,7 +316,7 @@
           "rdefs": {},
           "channels": [
             {
-              "channel": "01a27ebe-7a20-7bee-b141-a4135aebe0f8",
+              "channel": "01a28074-d3ad-7625-a392-d8153732a63f",
               "active": true,
               "coefficient": 1,
               "color": "FF0000",

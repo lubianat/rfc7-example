@@ -63,7 +63,7 @@ def write(out: Path, cyx: np.ndarray, color_space: str, um: float) -> None:
           "datasets": [{"path": str(i), "coordinateTransformations": [{"type": "scale", "scale": [1, um * 2**i, um * 2**i]}]}
                        for i in range(N_LEVELS)]}
     doc = multiscale(ms, f"CMU-1 H&E crop, color_space {color_space}", [
-        {"type": "color_image", "model": "RGB", "components": dict(zip("RGB", ids)), "color_space": color_space},
+        {"type": "color_image", "model": "multi-channel-RGB", "components": dict(zip("RGB", ids)), "color_space": color_space},
         {"type": "biochemical_metadata", "channel_info": [{"channel": i, **HE} for i in ids]},
     ])
     doc["coordinateSystems"][0]["coordinates"] = [{

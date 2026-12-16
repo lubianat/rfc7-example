@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/lubianat/rfc7-example/main/schemas/intervals.json",
+  "title": "intervals",
+  "description": "Mock extension for demonstration, not part of RFC-7: named index ranges along one axis (e.g. stages of a time-lapse), which other extensions reference by id.",
+  "$defs": {
+    "intervals": {
+      "description": "Intervals along one axis. They may overlap and leave gaps.",
+      "type": "object",
+      "required": [
+        "type",
+        "referenced_axes",
+        "intervals"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "https://example.org/intervals/intervals"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9._-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "referenced_axes": {
+          "description": "The axis, as in an RFC-7 Coordinates object.",
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        "intervals": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/interval"
+          }
+        }
+      }
+    },
+    "interval": {
+      "description": "A range of indices of the highest-resolution array, start inclusive, stop exclusive.",
+      "type": "object",
+      "required": [
+        "type",
+        "id",
+        "start",
+        "stop"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "https://example.org/intervals/interval"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9._-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "start": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "stop": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    }
+  }
+}

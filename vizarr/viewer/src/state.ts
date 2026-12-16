@@ -88,7 +88,7 @@ export type SourceData = {
   colors: string[];
   names: string[];
   rfc7?: Rfc7Channel[]; // RFC-7 channel ids/names/bio, one per channel
-  rfc7_intervals?: Record<string, Rfc7Interval[]>; // RFC-7 labelled intervals per axis name
+  rfc7_intervals?: Record<string, Rfc7Interval[]>; // mock `intervals` extension, per axis name
   rfc7_color?: Rfc7Color; // RFC-7 color_image: R, G, B channel indices + color space
   contrast_limits: ([min: number, max: number] | undefined)[];
   visibilities: boolean[];

@@ -21,7 +21,7 @@ function AxisSlider({ axisIndex, max }: Props) {
   const [layer, setLayer] = useLayerState();
   const [sourceData] = useSourceData();
   const { axis_labels, rfc7_intervals } = sourceData;
-  // RFC-7 labelled intervals on this axis (half-open [start, stop))
+  // labelled intervals (mock extension) on this axis (half-open [start, stop))
   const intervals = rfc7_intervals?.[axis_labels[axisIndex]] ?? [];
   let axisLabel = axis_labels[axisIndex];
   if (axisLabel === "t" || axisLabel === "z") {

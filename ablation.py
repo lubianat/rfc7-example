@@ -1,7 +1,7 @@
 """BIA S-BIAD1521 (Ma et al., EMBO Rep 2025, doi:10.1038/s44319-025-00471-z, CC0), Fig. 1D wild type:
 Ca2+ wave in an Arabidopsis root (GCaMP3) after single-cell laser ablation -> rfc7_ablation.zarr,
-a draft RFC-8 multiscale (t, c, y, x) with RFC-7 `coordinates` (channels, pre/post-ablation intervals)
-and `biochemical_metadata`. mock_ablation.zarr adds the mock extensions `legacy_omero`, `key_value_annotations` (the
+a draft RFC-8 multiscale (t, c, y, x) with RFC-7 `coordinates` (the two channels)
+and `biochemical_metadata`. mock_ablation.zarr adds the mock extensions `intervals` (before/after the ablation), `legacy_omero`, `key_value_annotations` (the
 Leica metadata flattened to key-value pairs, like the OriginalMetadata that Bio-Formats writes in OME-XML), and `ROI` and
 `MicrobeamManipulation`, after the OME model: the ablated ellipse and what was done there.
 
@@ -25,7 +25,7 @@ import numpy as np
 import zarr
 
 from add_rfc7 import check_builtin, check_coordinates
-from to_rfc8 import check_mock, legacy_omero, mock, multiscale, set_ome, uuid7
+from to_rfc8 import check_mock, INTERVALS, intervals, legacy_omero, mock, multiscale, set_ome, uuid7
 
 URL = "https://www.ebi.ac.uk/biostudies/files/S-BIAD1521/" + urllib.parse.quote(
     "Regional calcium wave hormone responses upon laser ablation in Arabidopsis/Source data. Fig1/"
@@ -175,12 +175,10 @@ def main() -> None:
     doc["coordinateSystems"][0]["coordinates"] = [
         {"type": "coordinates", "id": uuid7(), "name": "channels", "referenced_axes": ["c"],
          "elements": [{"type": "channel", "id": i, "name": name} for i, (name, *_) in zip(ch, CHANNELS)]},
-        {"type": "coordinates", "id": uuid7(), "name": "ablation phases", "referenced_axes": ["t"], "intervals": [
-            {"type": "interval", "id": pre, "name": "pre-ablation", "start": 0, "stop": n_pre},
-            {"type": "interval", "id": post, "name": "post-ablation", "start": n_pre, "stop": n_pre + n_post}]},
     ]
     set_ome(OUT, doc)
     mock(OUT, MOCK, [
+        intervals("t", [(pre, "pre-ablation", 0, n_pre), (post, "post-ablation", n_pre, n_pre + n_post)]),
         legacy_omero(ch, {"rdefs": {"defaultT": n_pre + 30, "model": "color"},
                           "channels": [{"label": name, "active": True, **r} for name, _, r in CHANNELS]}),
         {"type": KEY_VALUE + "key_value_annotations", "name": "LIF metadata",
@@ -191,7 +189,7 @@ def main() -> None:
          "roiRefs": [{"type": ROI + "ROI", "ref": roi}],
          "lightSourceSettings": [{"wavelength": 800, "wavelengthUnit": "nanometer"}],
          # it happened between two stored frames, so it has no time index of its own
-         "after": {"type": "interval", "ref": pre}, "before": {"type": "interval", "ref": post}},
+         "after": {"type": INTERVALS + "interval", "ref": pre}, "before": {"type": INTERVALS + "interval", "ref": post}},
     ])
 
 
@@ -205,12 +203,12 @@ def check() -> None:
     assert len(ids) == len(set(ids))
     check_builtin(ome, OUT)
     check_mock(OUT, MOCK)
-    _, _, kv, roi, beam = json.loads((MOCK / "zarr.json").read_text())["attributes"]["ome"]["traits"]
+    _, phases, _, kv, roi, beam = json.loads((MOCK / "zarr.json").read_text())["attributes"]["ome"]["traits"]
     values = kv["values"]
     for part, name in PARTS.items():  # every setting of every part can be read back
         assert all(values.get(f"{name}|{k}", values.get(k)) == v for k, v in flatten(images[part]).items()), part
     print(len(values), "key-value pairs")
-    ivs = ome["coordinateSystems"][0]["coordinates"][1]["intervals"]
+    ivs = phases["intervals"]
     assert [r["ref"] for r in (*beam["roiRefs"], beam["after"], beam["before"])] == [roi["id"], *(iv["id"] for iv in ivs)]
     power = {part: next(float(e.get("IntensityDev")) for e in im.iter("LaserLineSetting") if e.get("LaserLine") == "800")
              for part, im in images.items()}

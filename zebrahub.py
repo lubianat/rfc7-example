@@ -1,6 +1,6 @@
 """Zebrahub ZSNS001 z-max time-lapse -> rfc7_zebrahub.zarr: draft RFC-8 multiscale (t, y, x) with
-RFC-7 `coordinates` (the implicit channel, referenced_axes [], + time intervals = somite stages)
-and the built-in `biochemical_metadata`. mock_zebrahub.zarr adds the mock extensions `developmental_stage` (ZFS stage
+RFC-7 `coordinates` (the implicit channel, referenced_axes []) and the built-in `biochemical_metadata`.
+mock_zebrahub.zarr adds the mock extensions `intervals` (somite stages along t), `developmental_stage` (ZFS stage
 per interval) and `legacy_omero`. The source's size-1 c axis is dropped to show the implicit channel.
 
 Source: ZSNS001_zmax_lowres_0.5.zarr (see its AGENTS.md; Lange et al., Cell 2024, CC BY 4.0).
@@ -15,7 +15,7 @@ from pathlib import Path
 import zarr
 
 from add_rfc7 import check_builtin, check_coordinates
-from to_rfc8 import check_mock, legacy_omero, mock, multiscale, set_ome, uuid7
+from to_rfc8 import check_mock, intervals, legacy_omero, mock, multiscale, set_ome, uuid7
 
 SRC = Path("ZSNS001_zmax_lowres_0.5.zarr")
 OUT, MOCK = Path("rfc7_zebrahub.zarr"), Path("mock_zebrahub.zarr")
@@ -63,8 +63,7 @@ def main() -> None:
 
     frame = lambda h: round((h - HPF0) / (HPF1 - HPF0) * (n_t - 1))  # noqa: E731
     starts = [frame(h) for h, *_ in STAGES] + [n_t]
-    intervals = [{"type": "interval", "id": uuid7(), "name": label, "start": a, "stop": b}
-                 for a, b, (_, label, _) in zip(starts, starts[1:], STAGES)]
+    ivs = [(uuid7(), label, a, b) for a, b, (_, label, _) in zip(starts, starts[1:], STAGES)]
     ch = uuid7()
     omero = src["omero"]
     # source window spans 0-65535 (uint16 range); data max is ~570, so narrow the slider range
@@ -76,12 +75,12 @@ def main() -> None:
     doc["coordinateSystems"][0]["coordinates"] = [
         {"type": "coordinates", "id": uuid7(), "name": "channel", "referenced_axes": [],  # implicit unary axis
          "elements": [{"type": "channel", "id": ch, "name": "H2A.Z-mCherry"}]},
-        {"type": "coordinates", "id": uuid7(), "name": "somite stages", "referenced_axes": ["t"], "intervals": intervals},
     ]
     set_ome(OUT, doc)
     mock(OUT, MOCK, [
+        intervals("t", ivs),
         {"type": STAGE + "developmental_stage",
-         "intervals": [{"interval": iv["id"], "stage": zfs} for iv, (*_, zfs) in zip(intervals, STAGES)]},
+         "intervals": [{"interval": i, "stage": zfs} for (i, *_), (*_, zfs) in zip(ivs, STAGES)]},
         legacy_omero([ch], omero),
     ])
 
@@ -90,13 +89,13 @@ if __name__ == "__main__":
     main()
     # self-check: intervals tile the t axis, timelapse refs hit intervals, ids unique
     ome = json.loads((OUT / "zarr.json").read_text())["attributes"]["ome"]
-    unary, t = ome["coordinateSystems"][0]["coordinates"]
+    [unary] = ome["coordinateSystems"][0]["coordinates"]
     shape = json.loads((OUT / "0" / "zarr.json").read_text())["shape"]
     n_t = shape[0]
-    ivs = t["intervals"]
+    mocked = json.loads((MOCK / "zarr.json").read_text())["attributes"]["ome"]
+    ivs = mocked["traits"][1]["intervals"]
     assert ivs[0]["start"] == 0 and ivs[-1]["stop"] == n_t
     assert all(a["stop"] == b["start"] and a["start"] < a["stop"] for a, b in zip(ivs, ivs[1:]))
-    mocked = json.loads((MOCK / "zarr.json").read_text())["attributes"]["ome"]
     st = next(x for x in mocked["traits"] if x["type"] == STAGE + "developmental_stage")
     assert [x["interval"] for x in st["intervals"]] == [iv["id"] for iv in ivs]
     ids = check_coordinates(ome, shape, OUT)

@@ -217,7 +217,7 @@
       }
     },
     "color_image": {
-      "description": "RFC-7 built-in trait: three channels form one RGB image. color_space is any string (readers treat unrecognised values as \"unknown\").",
+      "description": "RFC-7 built-in trait: three channels form one RGB image.",
       "type": "object",
       "required": [
         "type",
@@ -230,7 +230,7 @@
           "const": "color_image"
         },
         "model": {
-          "const": "RGB"
+          "const": "multi-channel-RGB"
         },
         "components": {
           "type": "object",
@@ -253,7 +253,11 @@
           }
         },
         "color_space": {
-          "type": "string"
+          "enum": [
+            "srgb",
+            "srgb-linear",
+            "unknown"
+          ]
         }
       }
     }
