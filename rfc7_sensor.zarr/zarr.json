@@ -1,0 +1,152 @@
+{
+  "attributes": {
+    "ome": {
+      "version": "0.x",
+      "content": {
+        "type": "multiscale",
+        "id": "01a284cd-0619-741d-ab8a-81fa67a334db",
+        "name": "Lactate sensor CanlonicSF in Drosophila testis cyst cells",
+        "coordinate_systems": [
+          {
+            "type": "coordinate_system",
+            "id": "01a284cd-0619-78a0-9f5f-0f7c4a577bfb",
+            "name": "physical",
+            "axes": [
+              {
+                "name": "c",
+                "type": "channel"
+              },
+              {
+                "name": "y",
+                "type": "space",
+                "unit": "micrometer"
+              },
+              {
+                "name": "x",
+                "type": "space",
+                "unit": "micrometer"
+              }
+            ],
+            "coordinates": [
+              {
+                "type": "coordinates",
+                "id": "01a284cd-0619-7d44-8679-afd0ec7ee355",
+                "name": "channels",
+                "referenced_axes": [
+                  "c"
+                ],
+                "elements": [
+                  {
+                    "type": "channel",
+                    "id": "01a284cd-0618-7d59-bb97-2e22b28f1058",
+                    "name": "AF488-T1"
+                  },
+                  {
+                    "type": "channel",
+                    "id": "01a284cd-0619-730b-a0fd-585a75f4e30c",
+                    "name": "AF647-T1"
+                  },
+                  {
+                    "type": "channel",
+                    "id": "01a284cd-0619-7560-af7b-8878d1fd0265",
+                    "name": "AF405-T2"
+                  },
+                  {
+                    "type": "channel",
+                    "id": "01a284cd-0619-75b6-9cea-337cb6cecd18",
+                    "name": "LTR99-T2"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "coordinate_transformations": [
+          {
+            "type": "scale",
+            "scale": [
+              1.0,
+              0.0990358,
+              0.0990358
+            ],
+            "input": {
+              "steps": [
+                {
+                  "type": "id",
+                  "id": "01a284cd-0619-741d-ab8a-81fa67a334db"
+                }
+              ]
+            },
+            "output": {
+              "steps": [
+                {
+                  "type": "id",
+                  "id": "01a284cd-0619-78a0-9f5f-0f7c4a577bfb"
+                }
+              ]
+            }
+          }
+        ],
+        "data": [
+          {
+            "ref": {
+              "steps": [
+                {
+                  "type": "zarr",
+                  "path": "./0"
+                }
+              ]
+            }
+          }
+        ],
+        "traits": [
+          {
+            "type": "biochemical_metadata",
+            "channel_info": [
+              {
+                "channel": "01a284cd-0618-7d59-bb97-2e22b28f1058",
+                "signal_type": "fluorescence",
+                "labeling": [
+                  "genetically-encoded"
+                ],
+                "entities": [
+                  {
+                    "name": "CanlonicSF",
+                    "role": "signal"
+                  },
+                  {
+                    "name": "lactate",
+                    "role": "observed-entity",
+                    "external_ids": [
+                      "CHEBI:24996"
+                    ]
+                  },
+                  {
+                    "name": "cyst cell of testis",
+                    "external_ids": [
+                      "FBbt:00004931"
+                    ]
+                  }
+                ],
+                "relationships": [
+                  {
+                    "subject": "CanlonicSF",
+                    "relation": "reports-on",
+                    "object": "lactate"
+                  },
+                  {
+                    "subject": "CanlonicSF",
+                    "relation": "located-in",
+                    "object": "cyst cell of testis"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "zarr_format": 3,
+  "node_type": "group"
+}

@@ -7,11 +7,12 @@ on every deploy. Site: index.html, viewer/, validator/, data/<name>.zarr.
 """
 
 import html
-import json
 import shutil
 import subprocess
 import tempfile
 from pathlib import Path
+
+from to_rfc8 import get_node, located
 
 RFC7 = [  # (store, title, what to look for)
     ("rfc8_image", "RFC-8 base", "starting point: the image as an RFC-8 multiscale, before RFC-7"),
@@ -21,6 +22,9 @@ RFC7 = [  # (store, title, what to look for)
     ("rfc7_zebrahub", "Zebrahub", "implicit channel: the image has no c axis, but its one channel still gets an id and biochemical metadata"),
     ("rfc7_dca", "DCA organoid", "biochemical metadata converted from DCA; ids for timepoints and channel x timepoint pairs"),
     ("rfc7_ablation", "Laser ablation", "a calcium sensor and transmitted light, with biochemical metadata; nothing here says when the ablation happened"),
+    ("rfc7_fret", "Complex case: FRET", "donor, FRET and acceptor channels; the FRET channel lists both fusion proteins and the complex it reports on"),
+    ("rfc7_halotag", "Complex case: HaloTag", "nuclear pores; the tag is an entity that links the dye (Cy5) to the protein (Nup96); implicit channel"),
+    ("rfc7_sensor", "Complex case: genetically encoded sensor", "a lactate sensor and the cell type that expresses it; click AF488-T1, the only channel described"),
     ("rfc7_cmu1_unknown", "Color, unknown", "color_image: H&E as stored by the scanner, ICC profile dropped"),
     ("rfc7_cmu1_srgb", "Color, sRGB", "color_image: the same crop converted to sRGB through the slide's ICC profile"),
 ]
@@ -28,11 +32,13 @@ MOCK = [  # extended: the same documents, plus traits that are not part of RFC-7
     ("mock_rendering", "Biochemical metadata + rendering", "legacy_omero: the old omero block (colors and windows)"),
     ("mock_zebrahub", "Zebrahub + stages", "intervals: somite stages as T slider marks; developmental_stage on each one (click the stage name); legacy_omero"),
     ("mock_dca", "DCA organoid + statistics", "normalization statistics per channel and per channel x timepoint, timestamps, legacy_omero"),
-    ("mock_ablation", "Laser ablation + ROI", "intervals: before and after the ablation, marked on the T slider; ROI and MicrobeamManipulation after the OME model: the ablated ellipse and what was done there; key_value_annotations: the original Leica metadata; legacy_omero (opens on the Ca2+ wave)"),
+    ("mock_fret", "FRET + energy transfer", "fret: a custom relation that says CFP transfers energy to YFP (click DA); legacy_omero"),
+    ("mock_ablation", "Laser ablation + ROI", "intervals: before and after the ablation, marked on the T slider; rois and microbeam_manipulations after the OME model: the ablated ellipse and what was done there; key_value_annotations: the original Leica metadata; legacy_omero (opens on the Ca2+ wave)"),
 ]
 CREDITS = """IDR 6001240 (idr0062, CC BY 4.0); Zebrahub ZSNS001, Lange et al., Cell 2024 (CC BY 4.0);
 S-BIAD1286, Reza et al., J Cell Sci 2024 (CC BY 4.0); LS1 organoid, de Medeiros et al., Nat Commun 2022
-(CC BY 4.0); S-BIAD1521, Ma et al., EMBO Rep 2025 (CC0); CMU-1.svs, OpenSlide test data (CC0). Some metadata values are demo placeholders, see the README."""
+(CC BY 4.0); S-BIAD1521, Ma et al., EMBO Rep 2025 (CC0); S-BIAD2406 and S-BIAD2971 (CC0); S-BIAD8, Thevathasan et al.,
+Nat Methods 2019 (EMBL-EBI terms of use); CMU-1.svs, OpenSlide test data (CC0). Some metadata values are demo placeholders, see the README."""
 REPO = "https://github.com/lubianat/rfc7-example"
 
 
@@ -65,14 +71,14 @@ for (const a of document.querySelectorAll("a[data-v], a[data-c]")) {
   a.href = (a.dataset.v ? "viewer/" : "validator/") + "?source=" + new URL(`data/${n}.zarr`, location.href);
 }
 const el = (tag, cls, ...kids) => { const e = document.createElement(tag); e.className = cls; e.append(...kids); return e; };
-const CLOSED = ["extensionManifest", "axes", "coordinateTransformations", "data"];  // RFC-8 parts start folded
+const CLOSED = ["extension_manifest", "axes", "coordinate_transformations", "data"];  // RFC-8 parts start folded
 function kind(key, v) {
-  if (/^https:\/\/example\.org\//.test(v?.type ?? v?.id)) return "ext";
+  if (/^https:\/\/example\.org\//.test(v?.relation ?? v?.type ?? v?.id)) return "ext";
   return (key === "coordinates" && Array.isArray(v)) || ["biochemical_metadata", "color_image"].includes(v?.type) ? "rfc7" : "";
 }
 function tree(key, v) {  // short values on one line, the rest as native <details>
   const label = el("span", "key", typeof key === "string" ? `"${key}": ` : ""), text = JSON.stringify(v), cls = kind(key, v);
-  if (v === null || typeof v !== "object" || text.length < 90) return el("div", cls, label, text);
+  if (v === null || typeof v !== "object" || text.length < 90 || (cls && v.relation)) return el("div", cls, label, text);
   const list = Array.isArray(v), kids = list ? v.map((x, i) => tree(i, x)) : Object.entries(v).map(([k, x]) => tree(k, x));
   const hint = list ? `[ ${v.length} ]` : `{ ${v.type ?? v.name ?? Object.keys(v).join(", ")} }`;
   const d = el("details", cls, el("summary", "", label, hint), el("div", "", ...kids));
@@ -102,7 +108,7 @@ Everything here (the RFC-8 base, the RFC-7 layout, the trait schemas, the vocabu
 follows drafts under active discussion. Field names, structure and allowed values can change without notice,
 and files written today may stop validating or displaying tomorrow. Do not use this format for real data
 or build tools against it.</div>
-<p>Draft OME-Zarr metadata on an RFC-8 v2 base, not a released spec. Code and details: <a href="{REPO}">{REPO}</a>.</p>
+<p>Draft OME-Zarr metadata on the RFC-8 v3 working draft, not a released spec. Code and details: <a href="{REPO}">{REPO}</a>.</p>
 <p>Two sets: <a href="#extended">extended examples</a> (RFC-7 + mock extensions) and, below them,
 <a href="#pure">pure RFC-7 examples</a>. Open <code>zarr.json</code> under any example to read its <code>ome</code> metadata here, with
 <span class="rfc7">RFC-7 parts in green</span> and <span class="ext">mock extensions in blue</span>.</p>
@@ -122,8 +128,8 @@ stages, timestamps, statistics and ROIs are <strong>not</strong> part of RFC-7. 
 
 def main() -> None:
     for n, *_ in RFC7 + MOCK:
-        level0 = json.loads(Path(f"{n}.zarr/zarr.json").read_text())["attributes"]["ome"]["data"][0]["path"]["href"]
-        assert Path(f"{n}.zarr", level0, "c").is_dir(), f"{n}.zarr has no chunks: hydrate first (README, Hydrate)"
+        level0 = located(Path(f"{n}.zarr"), get_node(Path(f"{n}.zarr"))["data"][0]["ref"])
+        assert (level0 / "c").is_dir(), f"{n}.zarr has no chunks: hydrate first (README, Hydrate)"
     run("pnpm", "install", cwd="vizarr")
     run("pnpm", "build", cwd="vizarr")
     run("npm", "ci", cwd="validator")

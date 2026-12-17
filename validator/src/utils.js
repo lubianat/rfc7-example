@@ -1,3 +1,4 @@
+import { isDraft } from "./rfc7";
 // import { slice, openArray } from "https://cdn.skypack.dev/zarr";
 
 import Ajv from "ajv";
@@ -218,7 +219,7 @@ export function getSchemaNames(ngffData) {
     names.push("scene");
   }
   // RFC-8 node (validated by rfc7.js, not by spec schemas)
-  if (ngffData.type === "multiscale") {
+  if (isDraft(ngffData)) {
     names.push("multiscale");
   }
   return names;
@@ -228,7 +229,7 @@ export function getSchemaUrlsForJson(rootAttrs) {
   console.log('getSchemaUrlsForJson rootAttrs', rootAttrs)
   // v0.5+ unwrap the attrs under "attributes.ome"
   let omeAttrs = rootAttrs?.attributes?.ome || rootAttrs;
-  if (omeAttrs.type === "multiscale") return [];
+  if (isDraft(omeAttrs)) return [];
 
   const msVersion = getVersion(omeAttrs);
   const version = msVersion || CURRENT_VERSION;

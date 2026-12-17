@@ -409,7 +409,6 @@ export async function loadOmeMultiscales(
     rfc7_names?: string[];
     rfc7_channels?: utils.Rfc7Channel[];
     rfc7_intervals?: Record<string, utils.Rfc7Interval[]>;
-    rfc8_labels?: string[];
     rfc7_color?: utils.Rfc7Color;
   };
   const color = rfc7.rfc7_color;
@@ -450,12 +449,9 @@ export async function loadOmeMultiscales(
     rfc7: rfc7.rfc7_channels,
     rfc7_intervals: rfc7.rfc7_intervals,
     rfc7_color: color,
-    labels: await Promise.all([
-      ...labels.map((name) => loadOmeImageLabel(grp.resolve("labels"), name, selectedCoordinateSystem.name)),
-      ...(rfc7.rfc8_labels ?? []).map((href) =>
-        loadOmeImageLabel(grp.resolve("."), href, selectedCoordinateSystem.name),
-      ),
-    ]),
+    labels: await Promise.all(
+      labels.map((name) => loadOmeImageLabel(grp.resolve("labels"), name, selectedCoordinateSystem.name)),
+    ),
   };
 }
 
@@ -465,10 +461,7 @@ export async function loadOmeImageLabel(
   coordinateSystemName: string,
 ): Promise<ImageLabels[number]> {
   const grp = await zarr.open(root.resolve(name), { kind: "group" });
-  const resolved = utils.resolveAttrs(grp.attrs);
-  // draft RFC-8 segmentation: `labels` trait instead of image-label, colors from label_attributes
-  const rfc8Colors = (resolved as { rfc8_label_colors?: Ome.ImageLabel["colors"] }).rfc8_label_colors;
-  const attrs = rfc8Colors ? { ...resolved, "image-label": {} } : resolved;
+  const attrs = utils.resolveAttrs(grp.attrs);
   utils.assert(utils.isOmeImageLabel(attrs), "No 'image-label' metadata.");
   const data = await utils.loadMultiscales(grp, attrs.multiscales);
   const baseResolution = data.at(0);
@@ -483,12 +476,9 @@ export async function loadOmeImageLabel(
   const coordinateSystem = selectedCoordinateSystem ? selectedCoordinateSystem : coordinateSystems[0];
 
   const labels = utils.getNgffAxisLabels(coordinateSystem.axes);
-  const colors =
-    (rfc8Colors as unknown as ImageLabels[number]["colors"]) ??
-    (attrs["image-label"].colors ?? []).map((d) => ({ labelValue: d["label-value"], rgba: d.rgba }));
+  const colors = (attrs["image-label"].colors ?? []).map((d) => ({ labelValue: d["label-value"], rgba: d.rgba }));
   return {
     name,
-    rfc7: (resolved as { rfc7_channels?: utils.Rfc7Channel[] }).rfc7_channels?.[0],
     modelMatrix: coordinateTransformationsToMatrix(
       getOrderedTransformations(attrs.multiscales, coordinateSystem),
       coordinateSystem.axes,

@@ -16,10 +16,10 @@
       "additionalProperties": false,
       "properties": {
         "type": {
-          "const": "https://example.org/time/timestamps"
+          "const": "https://example.org/time#timestamps"
         },
         "coordinates": {
-          "$ref": "#/$defs/Reference"
+          "$ref": "#/$defs/locator"
         },
         "unit": {
           "type": "string"
@@ -44,51 +44,90 @@
         }
       }
     },
-    "Reference": {
+    "locator": {
+      "description": "RFC-8 v3 locator: steps resolved in order, the first from this document.",
+      "type": "object",
+      "required": [
+        "steps"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "steps": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/locator_step"
+          }
+        }
+      }
+    },
+    "locator_step": {
+      "description": "relative, zarr, json, id, or a custom type (extension id + # + name).",
+      "type": "object",
+      "required": [
+        "type"
+      ],
       "oneOf": [
         {
-          "type": "string",
-          "pattern": "^[A-Za-z0-9._-]+$"
+          "additionalProperties": false,
+          "required": [
+            "path"
+          ],
+          "properties": {
+            "type": {
+              "const": "relative"
+            },
+            "path": {
+              "type": "string"
+            }
+          }
         },
         {
-          "type": "object",
-          "required": [
-            "type",
-            "ref"
-          ],
           "additionalProperties": false,
           "properties": {
             "type": {
-              "type": "string"
-            },
-            "ref": {
-              "type": "string"
+              "const": "zarr"
             },
             "path": {
-              "$ref": "#/$defs/Path"
+              "type": "string",
+              "minLength": 1,
+              "not": {
+                "pattern": "(^|/)\\.\\.(/|$)"
+              }
+            }
+          }
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "json"
+            }
+          }
+        },
+        {
+          "additionalProperties": false,
+          "required": [
+            "id"
+          ],
+          "properties": {
+            "type": {
+              "const": "id"
+            },
+            "id": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9._-]+$"
+            }
+          }
+        },
+        {
+          "properties": {
+            "type": {
+              "pattern": "#[^#]+$"
             }
           }
         }
       ]
-    },
-    "Path": {
-      "type": "object",
-      "required": [
-        "type",
-        "format",
-        "href"
-      ],
-      "properties": {
-        "type": {
-          "type": "string"
-        },
-        "format": {
-          "type": "string"
-        },
-        "href": {
-          "type": "string"
-        }
-      }
     }
   }
 }

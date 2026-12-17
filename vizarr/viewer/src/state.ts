@@ -71,7 +71,6 @@ export type ImageLabels = Array<{
   loader: ZarrPixelSource[];
   modelMatrix: Matrix4;
   colors?: ReadonlyArray<OmeColor>;
-  rfc7?: Rfc7Channel;
 }>;
 
 export type SourceData = {

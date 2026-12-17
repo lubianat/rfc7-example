@@ -3,7 +3,7 @@ Ca2+ wave in an Arabidopsis root (GCaMP3) after single-cell laser ablation -> rf
 a draft RFC-8 multiscale (t, c, y, x) with RFC-7 `coordinates` (the two channels)
 and `biochemical_metadata`. mock_ablation.zarr adds the mock extensions `intervals` (before/after the ablation), `legacy_omero`, `key_value_annotations` (the
 Leica metadata flattened to key-value pairs, like the OriginalMetadata that Bio-Formats writes in OME-XML), and `ROI` and
-`MicrobeamManipulation`, after the OME model: the ablated ellipse and what was done there.
+`MicrobeamManipulation` (as `rois` and `microbeam_manipulations`), after the OME model: the ablated ellipse and what was done there.
 
 The LIF holds one FRAP run in three parts: "Pre" (10 frames), "Bleach" (5 frames, zoomed in 23x on the
 target cell) and "Pb1" (260 frames). Pre and Pb1 share a pixel grid and are joined along t; the Bleach
@@ -11,12 +11,9 @@ frames don't, so only their metadata is kept.
 
 Run: uv run --with zarr --with jsonschema ablation.py   (downloads a 100 MB LIF on first run)
 """
-import json
 import shutil
 import struct
-import time
 import urllib.parse
-import urllib.request
 import xml.etree.ElementTree as ET
 from collections import Counter
 from pathlib import Path
@@ -25,7 +22,7 @@ import numpy as np
 import zarr
 
 from add_rfc7 import check_builtin, check_coordinates
-from to_rfc8 import check_mock, INTERVALS, intervals, legacy_omero, mock, multiscale, set_ome, uuid7
+from to_rfc8 import check_mock, fetch, get_node, here, intervals, legacy_omero, mock, multiscale, set_node, uuid7
 
 URL = "https://www.ebi.ac.uk/biostudies/files/S-BIAD1521/" + urllib.parse.quote(
     "Regional calcium wave hormone responses upon laser ablation in Arabidopsis/Source data. Fig1/"
@@ -34,9 +31,9 @@ LIF, SIZE = Path("S-BIAD1521_fig1d_wt.lif"), 100406177  # download cache (gitign
 OUT, MOCK = Path("rfc7_ablation.zarr"), Path("mock_ablation.zarr")
 PARTS = {"pre": "FRAP Pre Series01", "ablation": "FRAP Bleach Series03", "post": "FRAP Pb1 Series02"}
 # ponytail: placeholder namespaces
-KEY_VALUE = "https://example.org/key-value-annotations/"
-ROI = "https://example.org/roi/"
-MICROBEAM = "https://example.org/microbeam-manipulation/"
+KEY_VALUE = "https://example.org/key-value-annotations"
+ROI = "https://example.org/roi"
+MICROBEAM = "https://example.org/microbeam-manipulation"
 # Saved presets that repeat the active HardwareSetting (~95% identical values), 4000 of 5750 pairs.
 # ponytail: left out to keep zarr.json small; empty this tuple for a complete dump
 SKIP = ("LDM_Block_Sequential", "Block_FRAP_Master")
@@ -62,25 +59,6 @@ CHANNELS = [  # (name, biochemical metadata, rendering)
         "entities": [{"name": "root", "role": "observed-entity", "external_ids": ["PO:0009005"]}],
     }, {"color": "FFFFFF", "window": {"min": 0, "max": 255, "start": 50, "end": 250}}),
 ]
-
-
-def download() -> None:
-    if LIF.exists():
-        return
-    tmp = LIF.with_suffix(".part")
-    for _ in range(30):  # the BIA server drops and refuses connections now and then: resume
-        have = tmp.stat().st_size if tmp.exists() else 0
-        if have == SIZE:
-            break
-        try:
-            req = urllib.request.Request(URL, headers={"Range": f"bytes={have}-"})
-            with urllib.request.urlopen(req, timeout=60) as r, tmp.open("ab" if r.status == 206 else "wb") as f:
-                shutil.copyfileobj(r, f)
-        except OSError as e:
-            print("retrying:", e)
-            time.sleep(5)
-    assert tmp.stat().st_size == SIZE, "incomplete download, run again"
-    tmp.rename(LIF)
 
 
 def read_lif() -> tuple[dict, dict]:
@@ -144,13 +122,13 @@ def ablated_ellipse(images: dict) -> dict:
     size = next(images["ablation"].iter("ROIDATA")).find("REALWORLD_SCALING/Size")
     px = lambda i, m: float(m) / float(full[i]["Length"]) * (int(full[i]["NumberOfElements"]) - 1)  # noqa: E731
     mid = lambda i: (int(full[i]["NumberOfElements"]) - 1) / 2  # noqa: E731
-    return {"type": ROI + "Ellipse",
+    return {"type": ROI + "#ellipse",
             "x": round(mid("1") - px("1", zoom["1"]["Origin"]), 1), "y": round(mid("2") + px("2", zoom["2"]["Origin"]), 1),
-            "radiusX": round(px("1", size.get("X")) / 2, 1), "radiusY": round(px("2", size.get("Y")) / 2, 1)}
+            "radius_x": round(px("1", size.get("X")) / 2, 1), "radius_y": round(px("2", size.get("Y")) / 2, 1)}
 
 
 def main() -> None:
-    download()
+    fetch(URL, LIF, SIZE)
     images, pixels = read_lif()
     n_pre, n_post = len(pixels["pre"]), len(pixels["post"])
     shutil.rmtree(OUT, ignore_errors=True)
@@ -172,44 +150,44 @@ def main() -> None:
         "Ca2+ wave after single-cell laser ablation, Arabidopsis root (WT)", [
             {"type": "biochemical_metadata", "channel_info": [{"channel": i, **bio} for i, (_, bio, _) in zip(ch, CHANNELS)]},
         ])
-    doc["coordinateSystems"][0]["coordinates"] = [
+    doc["coordinate_systems"][0]["coordinates"] = [
         {"type": "coordinates", "id": uuid7(), "name": "channels", "referenced_axes": ["c"],
          "elements": [{"type": "channel", "id": i, "name": name} for i, (name, *_) in zip(ch, CHANNELS)]},
     ]
-    set_ome(OUT, doc)
+    set_node(OUT, doc)
     mock(OUT, MOCK, [
         intervals("t", [(pre, "pre-ablation", 0, n_pre), (post, "post-ablation", n_pre, n_pre + n_post)]),
         legacy_omero(ch, {"rdefs": {"defaultT": n_pre + 30, "model": "color"},
                           "channels": [{"label": name, "active": True, **r} for name, _, r in CHANNELS]}),
-        {"type": KEY_VALUE + "key_value_annotations", "name": "LIF metadata",
+        {"type": KEY_VALUE + "#key_value_annotations", "name": "LIF metadata",
          "namespace": "openmicroscopy.org/OriginalMetadata", "values": original_metadata(images)},
-        {"type": ROI + "ROI", "id": roi, "name": "ablated cell", "union": [ablated_ellipse(images)]},
-        {"type": MICROBEAM + "MicrobeamManipulation", "id": uuid7(), "manipulationTypes": ["Photoablation"],
-         "description": "Laser ablation of one root cortex cell. The 5 frames acquired during it are not stored.",
-         "roiRefs": [{"type": ROI + "ROI", "ref": roi}],
-         "lightSourceSettings": [{"wavelength": 800, "wavelengthUnit": "nanometer"}],
-         # it happened between two stored frames, so it has no time index of its own
-         "after": {"type": INTERVALS + "interval", "ref": pre}, "before": {"type": INTERVALS + "interval", "ref": post}},
+        {"type": ROI + "#rois", "rois": [
+            {"type": ROI + "#roi", "id": roi, "name": "ablated cell", "union": [ablated_ellipse(images)]}]},
+        {"type": MICROBEAM + "#microbeam_manipulations", "manipulations": [
+            {"type": MICROBEAM + "#microbeam_manipulation", "id": uuid7(), "manipulation_types": ["photoablation"],
+             "description": "Laser ablation of one root cortex cell. The 5 frames acquired during it are not stored.",
+             "rois": [here(roi)], "light_source_settings": [{"wavelength": 800, "wavelength_unit": "nanometer"}],
+             # it happened between two stored frames, so it has no time index of its own
+             "after": here(pre), "before": here(post)}]},
     ])
 
 
 def check() -> None:
     images, pixels = read_lif()
-    ome = json.loads((OUT / "zarr.json").read_text())["attributes"]["ome"]
+    node = get_node(OUT)
     a = zarr.open_array(OUT / "0", mode="r")[:]
     n = len(pixels["pre"])
     assert (a[:n] == pixels["pre"]).all() and (a[n:] == pixels["post"]).all()
-    ids = check_coordinates(ome, list(a.shape), OUT)
-    assert len(ids) == len(set(ids))
-    check_builtin(ome, OUT)
+    check_coordinates(node, list(a.shape), OUT)
+    check_builtin(node, OUT)
     check_mock(OUT, MOCK)
-    _, phases, _, kv, roi, beam = json.loads((MOCK / "zarr.json").read_text())["attributes"]["ome"]["traits"]
+    _, phases, _, kv, roi, beam = get_node(MOCK)["traits"]
     values = kv["values"]
     for part, name in PARTS.items():  # every setting of every part can be read back
         assert all(values.get(f"{name}|{k}", values.get(k)) == v for k, v in flatten(images[part]).items()), part
     print(len(values), "key-value pairs")
-    ivs = phases["intervals"]
-    assert [r["ref"] for r in (*beam["roiRefs"], beam["after"], beam["before"])] == [roi["id"], *(iv["id"] for iv in ivs)]
+    [roi], [beam] = roi["rois"], beam["manipulations"]
+    assert [*beam["rois"], beam["after"], beam["before"]] == [here(x["id"]) for x in (roi, *phases["intervals"])]
     power = {part: next(float(e.get("IntensityDev")) for e in im.iter("LaserLineSetting") if e.get("LaserLine") == "800")
              for part, im in images.items()}
     assert power["ablation"] > 0 == power["pre"] == power["post"], power  # the 800 nm line is only on for the ablation

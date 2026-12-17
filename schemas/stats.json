@@ -5,87 +5,140 @@
   "description": "Mock extension for demonstration, not part of RFC-7: summary statistics per element of an RFC-7 Coordinates object.",
   "$defs": {
     "normalization": {
-      "description": "summary statistics per element of a referenced RFC-7 Coordinates object, inline (element order) or as Zarr arrays shaped like its referenced_axes.",
+      "description": "Summary statistics. One entry per RFC-7 Coordinates object described, because a node has at most one trait of each type.",
       "type": "object",
       "required": [
         "type",
-        "coordinates",
-        "values"
+        "statistics"
       ],
       "additionalProperties": false,
       "properties": {
         "type": {
-          "const": "https://example.org/stats/normalization"
+          "const": "https://example.org/stats#normalization"
         },
-        "name": {
-          "type": "string"
-        },
-        "coordinates": {
-          "$ref": "#/$defs/Reference"
-        },
-        "values": {
-          "type": "object",
-          "additionalProperties": {
-            "anyOf": [
-              {
-                "type": "array",
-                "items": {
-                  "type": "number"
-                }
+        "statistics": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "coordinates",
+              "values"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "name": {
+                "type": "string"
               },
-              {
-                "$ref": "#/$defs/Path"
+              "coordinates": {
+                "$ref": "#/$defs/locator"
+              },
+              "values": {
+                "description": "One value per element, inline (element order) or as Zarr arrays shaped like referenced_axes.",
+                "type": "object",
+                "additionalProperties": {
+                  "anyOf": [
+                    {
+                      "type": "array",
+                      "items": {
+                        "type": "number"
+                      }
+                    },
+                    {
+                      "$ref": "#/$defs/locator"
+                    }
+                  ]
+                }
               }
-            ]
+            }
           }
         }
       }
     },
-    "Reference": {
+    "locator": {
+      "description": "RFC-8 v3 locator: steps resolved in order, the first from this document.",
+      "type": "object",
+      "required": [
+        "steps"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "steps": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/locator_step"
+          }
+        }
+      }
+    },
+    "locator_step": {
+      "description": "relative, zarr, json, id, or a custom type (extension id + # + name).",
+      "type": "object",
+      "required": [
+        "type"
+      ],
       "oneOf": [
         {
-          "type": "string",
-          "pattern": "^[A-Za-z0-9._-]+$"
+          "additionalProperties": false,
+          "required": [
+            "path"
+          ],
+          "properties": {
+            "type": {
+              "const": "relative"
+            },
+            "path": {
+              "type": "string"
+            }
+          }
         },
         {
-          "type": "object",
-          "required": [
-            "type",
-            "ref"
-          ],
           "additionalProperties": false,
           "properties": {
             "type": {
-              "type": "string"
-            },
-            "ref": {
-              "type": "string"
+              "const": "zarr"
             },
             "path": {
-              "$ref": "#/$defs/Path"
+              "type": "string",
+              "minLength": 1,
+              "not": {
+                "pattern": "(^|/)\\.\\.(/|$)"
+              }
+            }
+          }
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "json"
+            }
+          }
+        },
+        {
+          "additionalProperties": false,
+          "required": [
+            "id"
+          ],
+          "properties": {
+            "type": {
+              "const": "id"
+            },
+            "id": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9._-]+$"
+            }
+          }
+        },
+        {
+          "properties": {
+            "type": {
+              "pattern": "#[^#]+$"
             }
           }
         }
       ]
-    },
-    "Path": {
-      "type": "object",
-      "required": [
-        "type",
-        "format",
-        "href"
-      ],
-      "properties": {
-        "type": {
-          "type": "string"
-        },
-        "format": {
-          "type": "string"
-        },
-        "href": {
-          "type": "string"
-        }
-      }
     }
   }
 }

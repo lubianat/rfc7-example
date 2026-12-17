@@ -1,32 +1,18 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://example.org/rfc7-example/multiscale.json",
-  "$comment": "Draft RFC-8 v2 multiscale node with RFC-7 coordinates and built-in traits, as written by this repo. Rules a schema can't express (id uniqueness, references resolving, element counts) are checked by the validator's rfc7.js and add_rfc7.py.",
+  "$comment": "OME-Zarr envelope with a multiscale node, after the RFC-8 v3 working draft, with RFC-7 coordinates and built-in traits. Rules a schema can't express (unique ids, locators resolving, element counts) are in the validator's rfc7.js and in add_rfc7.py.",
   "type": "object",
   "required": [
     "version",
-    "type",
-    "id",
-    "coordinateSystems",
-    "coordinateTransformations",
-    "data"
+    "content"
   ],
+  "additionalProperties": false,
   "properties": {
     "version": {
       "type": "string"
     },
-    "type": {
-      "const": "multiscale"
-    },
-    "id": {
-      "type": "string",
-      "pattern": "^[A-Za-z0-9._-]+$"
-    },
-    "name": {
-      "type": "string",
-      "minLength": 1
-    },
-    "extensionManifest": {
+    "extension_manifest": {
       "type": "array",
       "items": {
         "type": "object",
@@ -44,9 +30,6 @@
           },
           "name": {
             "type": "string"
-          },
-          "mustUnderstand": {
-            "type": "boolean"
           },
           "schemas": {
             "type": "array",
@@ -75,56 +58,21 @@
           },
           "homepage": {
             "type": "string"
+          },
+          "important": {
+            "type": "boolean"
           }
         }
       }
     },
-    "coordinateSystems": {
-      "type": "array",
-      "minItems": 1,
-      "items": {
-        "$ref": "#/$defs/coordinate_system"
-      }
+    "traits": {
+      "$ref": "#/$defs/traits"
     },
-    "coordinateTransformations": {
-      "type": "array",
-      "items": {
-        "type": "object",
-        "required": [
-          "type",
-          "input",
-          "output"
-        ]
-      }
-    },
-    "data": {
-      "type": "array",
-      "minItems": 1,
-      "items": {
-        "type": "object",
-        "required": [
-          "type",
-          "path"
-        ],
-        "properties": {
-          "type": {
-            "const": "array"
-          },
-          "path": {
-            "$ref": "builtin.json#/$defs/Path"
-          },
-          "downsamplingTransformations": {
-            "type": "array",
-            "items": {
-              "type": "object",
-              "required": [
-                "type"
-              ]
-            }
-          }
-        }
-      }
-    },
+    "content": {
+      "$ref": "#/$defs/multiscale"
+    }
+  },
+  "$defs": {
     "traits": {
       "type": "array",
       "items": {
@@ -164,9 +112,154 @@
           }
         ]
       }
-    }
-  },
-  "$defs": {
+    },
+    "multiscale": {
+      "type": "object",
+      "required": [
+        "type",
+        "id",
+        "data",
+        "coordinate_systems",
+        "coordinate_transformations"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "multiscale"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9._-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "data": {
+          "description": "Highest resolution first; only the others have downsampling_transformations.",
+          "type": "array",
+          "minItems": 1,
+          "prefixItems": [
+            {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/multiscale_array"
+                }
+              ],
+              "not": {
+                "required": [
+                  "downsampling_transformations"
+                ]
+              }
+            }
+          ],
+          "items": {
+            "allOf": [
+              {
+                "$ref": "#/$defs/multiscale_array"
+              }
+            ],
+            "required": [
+              "downsampling_transformations"
+            ]
+          }
+        },
+        "coordinate_systems": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/coordinate_system"
+          }
+        },
+        "coordinate_transformations": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "type",
+              "input",
+              "output"
+            ],
+            "properties": {
+              "type": {
+                "type": "string"
+              },
+              "input": {
+                "$ref": "builtin.json#/$defs/locator"
+              },
+              "output": {
+                "$ref": "builtin.json#/$defs/locator"
+              }
+            }
+          }
+        },
+        "traits": {
+          "$ref": "#/$defs/traits"
+        }
+      }
+    },
+    "multiscale_array": {
+      "type": "object",
+      "required": [
+        "ref"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "ref": {
+          "$ref": "builtin.json#/$defs/locator"
+        },
+        "downsampling_transformations": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 2,
+          "prefixItems": [
+            {
+              "type": "object",
+              "required": [
+                "type",
+                "scale"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "type": {
+                  "const": "scale"
+                },
+                "scale": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  }
+                }
+              }
+            },
+            {
+              "type": "object",
+              "required": [
+                "type",
+                "translation"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "type": {
+                  "const": "translation"
+                },
+                "translation": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
     "coordinate_system": {
       "type": "object",
       "required": [
@@ -183,7 +276,8 @@
           "pattern": "^[A-Za-z0-9._-]+$"
         },
         "name": {
-          "type": "string"
+          "type": "string",
+          "minLength": 1
         },
         "axes": {
           "type": "array",

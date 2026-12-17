@@ -15,11 +15,11 @@ from pathlib import Path
 import zarr
 
 from add_rfc7 import check_builtin, check_coordinates
-from to_rfc8 import check_mock, intervals, legacy_omero, mock, multiscale, set_ome, uuid7
+from to_rfc8 import check_mock, get_node, here, intervals, legacy_omero, mock, multiscale, set_node, shape, uuid7
 
 SRC = Path("ZSNS001_zmax_lowres_0.5.zarr")
 OUT, MOCK = Path("rfc7_zebrahub.zarr"), Path("mock_zebrahub.zarr")
-STAGE = "https://example.org/developmental-stage/"  # ponytail: placeholder namespace
+STAGE = "https://example.org/developmental-stage"  # ponytail: placeholder namespace
 # DEMO: linear 10.33 hpf (frame 0) -> 24 hpf (last frame); Kimmel et al. 1995 stage start times
 HPF0, HPF1 = 10.33, 24.0
 STAGES = [  # (start hpf, ZFS label, ZFS id)
@@ -72,36 +72,33 @@ def main() -> None:
     doc = multiscale(ms, ms["name"], [
         {"type": "biochemical_metadata", "channel_info": [{"channel": ch, **CHANNEL_BIO}]},
     ])
-    doc["coordinateSystems"][0]["coordinates"] = [
+    doc["coordinate_systems"][0]["coordinates"] = [
         {"type": "coordinates", "id": uuid7(), "name": "channel", "referenced_axes": [],  # implicit unary axis
          "elements": [{"type": "channel", "id": ch, "name": "H2A.Z-mCherry"}]},
     ]
-    set_ome(OUT, doc)
+    set_node(OUT, doc)
     mock(OUT, MOCK, [
         intervals("t", ivs),
-        {"type": STAGE + "developmental_stage",
-         "intervals": [{"interval": i, "stage": zfs} for (i, *_), (*_, zfs) in zip(ivs, STAGES)]},
+        {"type": STAGE + "#developmental_stage",
+         "intervals": [{"interval": here(i), "stage": zfs} for (i, *_), (*_, zfs) in zip(ivs, STAGES)]},
         legacy_omero([ch], omero),
     ])
 
 
 if __name__ == "__main__":
     main()
-    # self-check: intervals tile the t axis, timelapse refs hit intervals, ids unique
-    ome = json.loads((OUT / "zarr.json").read_text())["attributes"]["ome"]
-    [unary] = ome["coordinateSystems"][0]["coordinates"]
-    shape = json.loads((OUT / "0" / "zarr.json").read_text())["shape"]
-    n_t = shape[0]
-    mocked = json.loads((MOCK / "zarr.json").read_text())["attributes"]["ome"]
-    ivs = mocked["traits"][1]["intervals"]
+    # self-check: intervals tile the t axis, and there is one stage per interval
+    node = get_node(OUT)
+    [unary] = node["coordinate_systems"][0]["coordinates"]
+    n_t, _, _ = shape(OUT, node)  # t, y, x: implicit channel
+    assert unary["referenced_axes"] == []
+    _, ivs, stages, _ = get_node(MOCK)["traits"]
+    ivs = ivs["intervals"]
     assert ivs[0]["start"] == 0 and ivs[-1]["stop"] == n_t
     assert all(a["stop"] == b["start"] and a["start"] < a["stop"] for a, b in zip(ivs, ivs[1:]))
-    st = next(x for x in mocked["traits"] if x["type"] == STAGE + "developmental_stage")
-    assert [x["interval"] for x in st["intervals"]] == [iv["id"] for iv in ivs]
-    ids = check_coordinates(ome, shape, OUT)
-    check_builtin(ome, OUT)
-    assert len(shape) == 3 and unary["referenced_axes"] == []  # t, y, x: implicit channel
-    assert len(ids) == len(set(ids))
+    assert [x["interval"] for x in stages["intervals"]] == [here(iv["id"]) for iv in ivs]
+    check_coordinates(node, shape(OUT, node), OUT)
+    check_builtin(node, OUT)
     print([(iv["name"], iv["start"], iv["stop"]) for iv in ivs])
     check_mock(OUT, MOCK)
     print("ok")

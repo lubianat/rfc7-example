@@ -13,7 +13,7 @@ import urllib.request
 from pathlib import Path
 
 from add_rfc7 import check_builtin, check_coordinates
-from to_rfc8 import check_extensions, multiscale, set_ome, uuid7
+from to_rfc8 import array, check_extensions, get_node, multiscale, set_node, shape, uuid7
 
 URL = ("https://livingobjects.ebi.ac.uk/bioimaging-integrator-data/S-BIAD1286/161956ff-9694-4f17-857d-5ae435bd4221/"
        "30143826-57fc-44c1-ae81-4bfa0c537510.ome.zarr/0")
@@ -94,21 +94,18 @@ def main() -> None:
         {"type": "biochemical_metadata",
          "channel_info": [{"channel": i, **bio} for i, (_, bio) in zip(ids, CHANNELS)]},
     ])
-    doc["coordinateSystems"][0]["coordinates"] = [
+    doc["coordinate_systems"][0]["coordinates"] = [
         {"type": "coordinates", "id": uuid7(), "name": "channels", "referenced_axes": ["c"],
          "elements": [{"type": "channel", "id": i, "name": n} for i, (n, _) in zip(ids, CHANNELS)]},
     ]
-    set_ome(OUT, doc)
+    set_node(OUT, doc)
 
 
 if __name__ == "__main__":
     main()
-    ome = json.loads((OUT / "zarr.json").read_text())["attributes"]["ome"]
-    shape = json.loads((OUT / LEVELS[0] / "zarr.json").read_text())["shape"]
-    assert shape[1] == len(CHANNELS), shape
-    ids = check_coordinates(ome, shape, OUT)
-    check_builtin(ome, OUT)
-    assert len(ids) == len(set(ids))
-    assert [d["path"]["href"] for d in ome["data"]] == [f"./{lv}" for lv in LEVELS]
+    node = get_node(OUT)
+    check_coordinates(node, shape(OUT, node), OUT)
+    check_builtin(node, OUT)
+    assert [d["ref"] for d in node["data"]] == [array(f"./{lv}") for lv in LEVELS]
     check_extensions(OUT)
     print("ok")

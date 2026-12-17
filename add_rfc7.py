@@ -9,7 +9,7 @@ import json
 from collections import Counter
 from pathlib import Path
 
-from to_rfc8 import SRC as SOURCE, check_mock, legacy_omero, mock, share_pixels, uuid7
+from to_rfc8 import SRC as SOURCE, check_mock, get_node, legacy_omero, mock, set_node, shape, share_pixels, uuid7
 
 SRC = Path("rfc8_image.zarr")
 # Two cumulative examples, all built on the RFC-8 multiscale
@@ -45,24 +45,19 @@ BIO_CHANNELS = {
 }
 
 
-def load(group: Path) -> dict:
-    return json.loads((group / "zarr.json").read_text())
-
-
-def channels(ome: dict) -> list:
+def channels(node: dict) -> list:
     """Channel element ids, in axis order, from the coordinate system's `coordinates`."""
-    return [e["id"] for co in ome["coordinateSystems"][0].get("coordinates", [])
+    return [e["id"] for co in node["coordinate_systems"][0].get("coordinates", [])
             for e in co.get("elements", []) if e["type"] == "channel"]
 
 
 def source_omero() -> dict:
-    return load(SOURCE)["attributes"]["ome"]["omero"]
+    return json.loads((SOURCE / "zarr.json").read_text())["attributes"]["ome"]["omero"]
 
 
 def add_coordinates(group: Path, features: set) -> None:
-    doc = load(group)
-    ome = doc["attributes"]["ome"]
-    cs = ome["coordinateSystems"][0]
+    node = get_node(group)
+    cs = node["coordinate_systems"][0]
     axes = cs["axes"]
     c = next(a["name"] for a in axes if a["type"] == "channel")
     labels = [ch["label"] for ch in source_omero()["channels"]]
@@ -73,11 +68,11 @@ def add_coordinates(group: Path, features: set) -> None:
         "elements": [{"type": "channel", "id": v, "name": n} for v, n in zip(values, labels)],
     }]
     if "bio" in features:
-        ome["traits"].append({
-            "type": "biochemical_metadata",  # built-in: no extensionManifest entry
+        node["traits"].append({
+            "type": "biochemical_metadata",  # built-in: no extension_manifest entry
             "channel_info": [{"channel": v, **BIO_CHANNELS[n]} for v, n in zip(values, labels)],
         })
-    (group / "zarr.json").write_text(json.dumps(doc, indent=2))
+    set_node(group, node)
 
 
 def main() -> None:
@@ -85,22 +80,22 @@ def main() -> None:
         share_pixels(SRC, out)
         add_coordinates(out, features)
         print(out, sorted(features))
-    mock(out, MOCK, [legacy_omero(channels(load(out)["attributes"]["ome"]), source_omero())])
+    mock(out, MOCK, [legacy_omero(channels(get_node(out)), source_omero())])
 
 
-def check_coordinates(ome: dict, shape: list, where) -> list:
-    """RFC-7 Coordinates rules; returns every declared id (coordinates, elements)."""
-    cs = ome["coordinateSystems"][0]
+def check_coordinates(node: dict, shape: list, where) -> None:
+    """RFC-7 Coordinates rules."""
+    cs = node["coordinate_systems"][0]
     size = {a["name"]: n for a, n in zip(cs["axes"], shape, strict=True)}
     kinds = {a["name"]: a["type"] for a in cs["axes"]}
-    ids = []
+    ids, listed = [], []
     for co in cs["coordinates"]:
         ax = co["referenced_axes"]
         assert co["type"] == "coordinates" and len(set(ax)) == len(ax) and set(ax) <= set(size), where
         assert set(co) <= {"type", "id", "name", "referenced_axes", "elements"}, where  # no elements = implied, no ids
-        assert all(a.get("id", a["name"]) == a["name"] for a in cs["axes"]), where  # id = name, see to_rfc8.multiscale
         ids.append(co["id"])
         if "elements" in co:
+            listed.append(frozenset(ax))
             n = 1
             for x in ax:
                 n *= size[x]
@@ -110,17 +105,18 @@ def check_coordinates(ome: dict, shape: list, where) -> list:
             ids += [e["id"] for e in co["elements"]]
     if not any(t == "channel" for t in kinds.values()):  # implicit channel: one unary Coordinates
         assert any(co["referenced_axes"] == [] for co in cs["coordinates"]), where
-    return ids
+    assert len(listed) == len(set(listed)), where  # an element has one id: no two lists over the same axes
+    assert len(ids) == len(set(ids)), where
 
 
-def check_builtin(ome: dict, where) -> None:
+def check_builtin(node: dict, where) -> None:
     """RFC-7 built-in traits (biochemical_metadata, color_image): schema (schemas/builtin.json) + rules a schema can't express."""
     import jsonschema
 
-    cs = ome["coordinateSystems"][0]
+    cs = node["coordinate_systems"][0]
     channels = {e["id"] for co in cs.get("coordinates", []) for e in co.get("elements", []) if e["type"] == "channel"}
-    ref = lambda r: r if isinstance(r, str) else r["ref"]  # noqa: E731
-    for t in ome.get("traits", []):
+    ref = lambda r: r if isinstance(r, str) else r["steps"][-1]["id"]  # noqa: E731
+    for t in node.get("traits", []):
         if t["type"] == "color_image":
             jsonschema.validate(t, {"$ref": "#/$defs/color_image", "$defs": BUILTIN})
             comps = [ref(r) for r in t["components"].values()]
@@ -139,12 +135,10 @@ def check_builtin(ome: dict, where) -> None:
 
 def check(out: Path, features: set) -> None:
     """One channel id per channel, all ids unique, only the asked-for traits."""
-    ome = load(out)["attributes"]["ome"]
-    shape = load(out / ome["data"][0]["path"]["href"])["shape"]
-    ids = check_coordinates(ome, shape, out)
-    check_builtin(ome, out)
-    assert len(ids) == len(set(ids))
-    assert [t["type"] for t in ome["traits"]] == ["biochemical_metadata"] * ("bio" in features), out
+    node = get_node(out)
+    check_coordinates(node, shape(out, node), out)
+    check_builtin(node, out)
+    assert [t["type"] for t in node["traits"]] == ["biochemical_metadata"] * ("bio" in features), out
 
 
 if __name__ == "__main__":

@@ -14,7 +14,7 @@
       "additionalProperties": false,
       "properties": {
         "type": {
-          "const": "https://example.org/key-value-annotations/key_value_annotations"
+          "const": "https://example.org/key-value-annotations#key_value_annotations"
         },
         "name": {
           "type": "string"

@@ -2,147 +2,161 @@
   "attributes": {
     "ome": {
       "version": "0.x",
-      "type": "multiscale",
-      "id": "01a28074-aad6-75d0-9cb8-25b093962b91",
-      "name": "Ca2+ wave after single-cell laser ablation, Arabidopsis root (WT)",
-      "coordinateSystems": [
-        {
-          "type": "coordinate_system",
-          "id": "01a28074-aad6-70ac-a49d-5ea1b286f3a5",
-          "name": "physical",
-          "axes": [
-            {
-              "name": "t",
-              "id": "t",
-              "type": "time"
-            },
-            {
-              "name": "c",
-              "id": "c",
-              "type": "channel"
-            },
-            {
-              "name": "y",
-              "id": "y",
-              "type": "space",
-              "unit": "micrometer"
-            },
-            {
-              "name": "x",
-              "id": "x",
-              "type": "space",
-              "unit": "micrometer"
-            }
-          ],
-          "coordinates": [
-            {
-              "type": "coordinates",
-              "id": "01a28074-aad7-78a3-87e3-73fe65e7d2ff",
-              "name": "channels",
-              "referenced_axes": [
-                "c"
-              ],
-              "elements": [
-                {
-                  "type": "channel",
-                  "id": "01a28074-aad6-7466-a082-81f93f728472",
-                  "name": "GCaMP3"
-                },
-                {
-                  "type": "channel",
-                  "id": "01a28074-aad6-75b3-9d92-aec459594fce",
-                  "name": "Transmitted light"
-                }
-              ]
-            }
-          ]
-        }
-      ],
-      "coordinateTransformations": [
-        {
-          "type": "scale",
-          "scale": [
-            1.0,
-            1.0,
-            0.4851829431438128,
-            0.4851829716193656
-          ],
-          "input": "01a28074-aad6-75d0-9cb8-25b093962b91",
-          "output": "01a28074-aad6-70ac-a49d-5ea1b286f3a5"
-        }
-      ],
-      "data": [
-        {
-          "type": "array",
-          "path": {
-            "type": "zarr",
-            "format": "relative",
-            "href": "./0"
+      "content": {
+        "type": "multiscale",
+        "id": "01a284c4-2e60-74d7-8abc-aa8eb58ec72e",
+        "name": "Ca2+ wave after single-cell laser ablation, Arabidopsis root (WT)",
+        "coordinate_systems": [
+          {
+            "type": "coordinate_system",
+            "id": "01a284c4-2e60-7f6d-93bf-9aa41219e6cc",
+            "name": "physical",
+            "axes": [
+              {
+                "name": "t",
+                "type": "time"
+              },
+              {
+                "name": "c",
+                "type": "channel"
+              },
+              {
+                "name": "y",
+                "type": "space",
+                "unit": "micrometer"
+              },
+              {
+                "name": "x",
+                "type": "space",
+                "unit": "micrometer"
+              }
+            ],
+            "coordinates": [
+              {
+                "type": "coordinates",
+                "id": "01a284c4-2e60-7e4d-9ab3-2f4f3e774b2b",
+                "name": "channels",
+                "referenced_axes": [
+                  "c"
+                ],
+                "elements": [
+                  {
+                    "type": "channel",
+                    "id": "01a284c4-2e5f-7f79-84db-ff467dfe3d58",
+                    "name": "GCaMP3"
+                  },
+                  {
+                    "type": "channel",
+                    "id": "01a284c4-2e60-7016-b545-08aa54a78249",
+                    "name": "Transmitted light"
+                  }
+                ]
+              }
+            ]
           }
-        }
-      ],
-      "traits": [
-        {
-          "type": "biochemical_metadata",
-          "channel_info": [
-            {
-              "channel": "01a28074-aad6-7466-a082-81f93f728472",
-              "signal_type": "fluorescence",
-              "labeling": [
-                "genetically-encoded"
-              ],
-              "entities": [
+        ],
+        "coordinate_transformations": [
+          {
+            "type": "scale",
+            "scale": [
+              1.0,
+              1.0,
+              0.4851829431438128,
+              0.4851829716193656
+            ],
+            "input": {
+              "steps": [
                 {
-                  "name": "GCaMP3",
-                  "role": "signal"
-                },
-                {
-                  "name": "calcium(2+)",
-                  "role": "observed-entity",
-                  "external_ids": [
-                    "CHEBI:29108"
-                  ]
-                },
-                {
-                  "name": "cytosol",
-                  "external_ids": [
-                    "GO:0005829"
-                  ]
+                  "type": "id",
+                  "id": "01a284c4-2e60-74d7-8abc-aa8eb58ec72e"
                 }
-              ],
-              "relationships": [
-                {
-                  "subject": "GCaMP3",
-                  "relation": "reports-on",
-                  "object": "calcium(2+)"
-                },
-                {
-                  "subject": "calcium(2+)",
-                  "relation": "located-in",
-                  "object": "cytosol"
-                }
-              ],
-              "description": "UBQ10pro::GCaMP3 in Arabidopsis thaliana Col-0 (wild type)."
+              ]
             },
-            {
-              "channel": "01a28074-aad6-75b3-9d92-aec459594fce",
-              "signal_type": "light-modulation",
-              "labeling": [
-                "intrinsic"
-              ],
-              "entities": [
+            "output": {
+              "steps": [
                 {
-                  "name": "root",
-                  "role": "observed-entity",
-                  "external_ids": [
-                    "PO:0009005"
-                  ]
+                  "type": "id",
+                  "id": "01a284c4-2e60-7f6d-93bf-9aa41219e6cc"
                 }
               ]
             }
-          ]
-        }
-      ]
+          }
+        ],
+        "data": [
+          {
+            "ref": {
+              "steps": [
+                {
+                  "type": "zarr",
+                  "path": "./0"
+                }
+              ]
+            }
+          }
+        ],
+        "traits": [
+          {
+            "type": "biochemical_metadata",
+            "channel_info": [
+              {
+                "channel": "01a284c4-2e5f-7f79-84db-ff467dfe3d58",
+                "signal_type": "fluorescence",
+                "labeling": [
+                  "genetically-encoded"
+                ],
+                "entities": [
+                  {
+                    "name": "GCaMP3",
+                    "role": "signal"
+                  },
+                  {
+                    "name": "calcium(2+)",
+                    "role": "observed-entity",
+                    "external_ids": [
+                      "CHEBI:29108"
+                    ]
+                  },
+                  {
+                    "name": "cytosol",
+                    "external_ids": [
+                      "GO:0005829"
+                    ]
+                  }
+                ],
+                "relationships": [
+                  {
+                    "subject": "GCaMP3",
+                    "relation": "reports-on",
+                    "object": "calcium(2+)"
+                  },
+                  {
+                    "subject": "calcium(2+)",
+                    "relation": "located-in",
+                    "object": "cytosol"
+                  }
+                ],
+                "description": "UBQ10pro::GCaMP3 in Arabidopsis thaliana Col-0 (wild type)."
+              },
+              {
+                "channel": "01a284c4-2e60-7016-b545-08aa54a78249",
+                "signal_type": "light-modulation",
+                "labeling": [
+                  "intrinsic"
+                ],
+                "entities": [
+                  {
+                    "name": "root",
+                    "role": "observed-entity",
+                    "external_ids": [
+                      "PO:0009005"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
     }
   },
   "zarr_format": 3,

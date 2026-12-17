@@ -78,30 +78,6 @@ export async function createSourceData(config: ImageLayerConfig): Promise<Source
   let data: zarr.Array<zarr.DataType, zarr.Readable>[];
   let axes: Ome.Axis[] | undefined;
   if (node instanceof zarr.Group) {
-    // draft RFC-8 collection: one layer per multiscale node, each loaded like a standalone image.
-    // ponytail: scene transforms ignored (identity in the examples); apply them when they aren't
-    const collection = utils.rfc8CollectionNodes(node.attrs);
-    if (collection) {
-      // segmentations (`labels` trait) become label layers of the image they were made from
-      const groups = await Promise.all(collection.map((n) => zarr.open(node.resolve(n.href), { kind: "group" })));
-      const segs = collection.filter((_, i) => utils.rfc8LabelSources(groups[i].attrs));
-      const images = collection.filter((_, i) => !utils.rfc8LabelSources(groups[i].attrs));
-      const layers = await Promise.all(
-        images.map(async (n) => {
-          const id = (groups[collection.indexOf(n)].attrs.ome as { id?: string }).id;
-          const sources = await createSourceData({ ...config, source: `${config.source}/${n.href}`, name: n.name });
-          const mine = segs.filter((s) =>
-            utils.rfc8LabelSources(groups[collection.indexOf(s)].attrs)?.includes(id ?? ""),
-          );
-          for (const sd of sources) {
-            const extra = await Promise.all(mine.map((s) => loadOmeImageLabel(node.resolve("."), s.href, "")));
-            sd.labels = [...(sd.labels ?? []), ...extra.map((l, i) => ({ ...l, name: mine[i].name ?? l.name }))];
-          }
-          return sources;
-        }),
-      );
-      return layers.flat();
-    }
     // draft RFC-8 multiscale: no zod schema yet, resolveAttrs adapts it below
     const parsedData = utils.isRfc8Multiscale(node.attrs) ? undefined : parse(node.attrs);
     if (parsedData?.version === "v06") {

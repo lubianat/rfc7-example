@@ -2,13 +2,13 @@
   "attributes": {
     "ome": {
       "version": "0.x",
-      "extensionManifest": [
+      "extension_manifest": [
         {
-          "id": "https://example.org/intervals/",
+          "id": "https://example.org/intervals",
           "version": "0.1",
           "name": "intervals",
           "description": "Mock extension for demonstration, not part of RFC-7: named index ranges along one axis (e.g. stages of a time-lapse), which other extensions reference by id.",
-          "mustUnderstand": false,
+          "important": false,
           "homepage": "https://github.com/lubianat/rfc7-example#two-sets-of-examples",
           "schemas": [
             {
@@ -18,11 +18,11 @@
           ]
         },
         {
-          "id": "https://example.org/developmental-stage/",
+          "id": "https://example.org/developmental-stage",
           "version": "0.1",
           "name": "developmental-stage",
           "description": "Mock extension for demonstration, not part of RFC-7: a developmental stage per interval of the mock `intervals` extension.",
-          "mustUnderstand": false,
+          "important": false,
           "homepage": "https://github.com/lubianat/rfc7-example#two-sets-of-examples",
           "schemas": [
             {
@@ -32,11 +32,11 @@
           ]
         },
         {
-          "id": "https://example.org/legacy-omero/",
+          "id": "https://example.org/legacy-omero",
           "version": "0.1",
           "name": "legacy-omero",
           "description": "Mock extension for demonstration, not part of RFC-7: the OME-Zarr 0.4/0.5 omero block (colors, contrast windows), channels referenced by RFC-7 id.",
-          "mustUnderstand": false,
+          "important": false,
           "homepage": "https://github.com/lubianat/rfc7-example#two-sets-of-examples",
           "schemas": [
             {
@@ -46,293 +46,383 @@
           ]
         }
       ],
-      "type": "multiscale",
-      "id": "01a28074-d3ad-71f0-bb50-96568930e77c",
-      "name": "ZSNS001 Z max-intensity projection (low-res) (mock extensions for demonstration)",
-      "coordinateSystems": [
-        {
-          "type": "coordinate_system",
-          "id": "01a28074-d3ad-70e3-9d7c-89f69a6e2d2d",
-          "name": "physical",
-          "axes": [
-            {
-              "name": "t",
-              "id": "t",
-              "type": "time"
-            },
-            {
-              "name": "y",
-              "id": "y",
-              "type": "space",
-              "unit": "micrometer"
-            },
-            {
-              "name": "x",
-              "id": "x",
-              "type": "space",
-              "unit": "micrometer"
-            }
-          ],
-          "coordinates": [
-            {
-              "type": "coordinates",
-              "id": "01a28074-d3ad-7184-9710-2d7b0ae907c1",
-              "name": "channel",
-              "referenced_axes": [],
-              "elements": [
-                {
-                  "type": "channel",
-                  "id": "01a28074-d3ad-7625-a392-d8153732a63f",
-                  "name": "H2A.Z-mCherry"
-                }
-              ]
-            }
-          ]
-        }
-      ],
-      "coordinateTransformations": [
-        {
-          "type": "scale",
-          "scale": [
-            1.0,
-            3.512,
-            3.512
-          ],
-          "input": "01a28074-d3ad-71f0-bb50-96568930e77c",
-          "output": "01a28074-d3ad-70e3-9d7c-89f69a6e2d2d"
-        }
-      ],
-      "data": [
-        {
-          "type": "array",
-          "path": {
-            "type": "zarr",
-            "format": "relative",
-            "href": "../rfc7_zebrahub.zarr/0"
-          }
-        },
-        {
-          "type": "array",
-          "path": {
-            "type": "zarr",
-            "format": "relative",
-            "href": "../rfc7_zebrahub.zarr/1"
-          },
-          "downsamplingTransformations": [
-            {
-              "type": "scale",
-              "scale": [
-                1.0,
-                2.0,
-                2.0
-              ]
-            }
-          ]
-        },
-        {
-          "type": "array",
-          "path": {
-            "type": "zarr",
-            "format": "relative",
-            "href": "../rfc7_zebrahub.zarr/2"
-          },
-          "downsamplingTransformations": [
-            {
-              "type": "scale",
-              "scale": [
-                1.0,
-                4.0,
-                4.0
-              ]
-            }
-          ]
-        },
-        {
-          "type": "array",
-          "path": {
-            "type": "zarr",
-            "format": "relative",
-            "href": "../rfc7_zebrahub.zarr/3"
-          },
-          "downsamplingTransformations": [
-            {
-              "type": "scale",
-              "scale": [
-                1.0,
-                8.0,
-                8.0
-              ]
-            }
-          ]
-        },
-        {
-          "type": "array",
-          "path": {
-            "type": "zarr",
-            "format": "relative",
-            "href": "../rfc7_zebrahub.zarr/4"
-          },
-          "downsamplingTransformations": [
-            {
-              "type": "scale",
-              "scale": [
-                1.0,
-                16.0,
-                16.0
-              ]
-            }
-          ]
-        }
-      ],
-      "traits": [
-        {
-          "type": "biochemical_metadata",
-          "channel_info": [
-            {
-              "channel": "01a28074-d3ad-7625-a392-d8153732a63f",
-              "signal_type": "fluorescence",
-              "labeling": [
-                "genetically-encoded"
-              ],
-              "entities": [
-                {
-                  "name": "mCherry",
-                  "role": "signal",
-                  "external_ids": [
-                    "fpbase:ZERB6"
-                  ]
-                },
-                {
-                  "name": "H2A.Z",
-                  "role": "target",
-                  "external_ids": [
-                    "uniprot:Q71PD7"
-                  ]
-                },
-                {
-                  "name": "nucleus",
-                  "role": "observed-entity",
-                  "external_ids": [
-                    "GO:0005634"
-                  ]
-                }
-              ],
-              "relationships": [
-                {
-                  "subject": "mCherry",
-                  "relation": "fused-to",
-                  "object": "H2A.Z"
-                },
-                {
-                  "subject": "H2A.Z",
-                  "relation": "located-in",
-                  "object": "nucleus"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "https://example.org/intervals/intervals",
-          "referenced_axes": [
-            "t"
-          ],
-          "intervals": [
-            {
-              "type": "https://example.org/intervals/interval",
-              "id": "01a28074-d3ac-72db-9143-770e3c58299a",
-              "name": "segmentation:1-4 somites",
-              "start": 0,
-              "stop": 77
-            },
-            {
-              "type": "https://example.org/intervals/interval",
-              "id": "01a28074-d3ac-770b-b57a-7431495411cc",
-              "name": "segmentation:5-9 somites",
-              "start": 77,
-              "stop": 212
-            },
-            {
-              "type": "https://example.org/intervals/interval",
-              "id": "01a28074-d3ac-709b-8a1e-dbeb9141fe69",
-              "name": "segmentation:10-13 somites",
-              "start": 212,
-              "stop": 328
-            },
-            {
-              "type": "https://example.org/intervals/interval",
-              "id": "01a28074-d3ac-78b2-830e-7f0d9bce9575",
-              "name": "segmentation:14-19 somites",
-              "start": 328,
-              "stop": 501
-            },
-            {
-              "type": "https://example.org/intervals/interval",
-              "id": "01a28074-d3ac-7d7f-a693-2324e6602754",
-              "name": "segmentation:20-25 somites",
-              "start": 501,
-              "stop": 674
-            },
-            {
-              "type": "https://example.org/intervals/interval",
-              "id": "01a28074-d3ad-76ad-b438-8f4df68e5ee1",
-              "name": "segmentation:26+ somites",
-              "start": 674,
-              "stop": 791
-            }
-          ]
-        },
-        {
-          "type": "https://example.org/developmental-stage/developmental_stage",
-          "intervals": [
-            {
-              "interval": "01a28074-d3ac-72db-9143-770e3c58299a",
-              "stage": "ZFS:0000023"
-            },
-            {
-              "interval": "01a28074-d3ac-770b-b57a-7431495411cc",
-              "stage": "ZFS:0000024"
-            },
-            {
-              "interval": "01a28074-d3ac-709b-8a1e-dbeb9141fe69",
-              "stage": "ZFS:0000025"
-            },
-            {
-              "interval": "01a28074-d3ac-78b2-830e-7f0d9bce9575",
-              "stage": "ZFS:0000026"
-            },
-            {
-              "interval": "01a28074-d3ac-7d7f-a693-2324e6602754",
-              "stage": "ZFS:0000027"
-            },
-            {
-              "interval": "01a28074-d3ad-76ad-b438-8f4df68e5ee1",
-              "stage": "ZFS:0000028"
-            }
-          ]
-        },
-        {
-          "type": "https://example.org/legacy-omero/legacy_omero",
-          "rdefs": {},
-          "channels": [
-            {
-              "channel": "01a28074-d3ad-7625-a392-d8153732a63f",
-              "active": true,
-              "coefficient": 1,
-              "color": "FF0000",
-              "family": "linear",
-              "inverted": false,
-              "label": "fused",
-              "window": {
-                "min": 0,
-                "max": 375,
-                "start": 0,
-                "end": 75
+      "content": {
+        "type": "multiscale",
+        "id": "01a284c4-841d-745e-bdc2-5cf558c900d6",
+        "name": "ZSNS001 Z max-intensity projection (low-res) (mock extensions for demonstration)",
+        "coordinate_systems": [
+          {
+            "type": "coordinate_system",
+            "id": "01a284c4-841d-7f7e-ba07-1e36f4a0633b",
+            "name": "physical",
+            "axes": [
+              {
+                "name": "t",
+                "type": "time"
+              },
+              {
+                "name": "y",
+                "type": "space",
+                "unit": "micrometer"
+              },
+              {
+                "name": "x",
+                "type": "space",
+                "unit": "micrometer"
               }
+            ],
+            "coordinates": [
+              {
+                "type": "coordinates",
+                "id": "01a284c4-841d-71c9-9cb4-f062123cec4f",
+                "name": "channel",
+                "referenced_axes": [],
+                "elements": [
+                  {
+                    "type": "channel",
+                    "id": "01a284c4-841d-7c04-826d-39dae4faf86a",
+                    "name": "H2A.Z-mCherry"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "coordinate_transformations": [
+          {
+            "type": "scale",
+            "scale": [
+              1.0,
+              3.512,
+              3.512
+            ],
+            "input": {
+              "steps": [
+                {
+                  "type": "id",
+                  "id": "01a284c4-841d-745e-bdc2-5cf558c900d6"
+                }
+              ]
+            },
+            "output": {
+              "steps": [
+                {
+                  "type": "id",
+                  "id": "01a284c4-841d-7f7e-ba07-1e36f4a0633b"
+                }
+              ]
             }
-          ]
-        }
-      ]
+          }
+        ],
+        "data": [
+          {
+            "ref": {
+              "steps": [
+                {
+                  "type": "relative",
+                  "path": "../rfc7_zebrahub.zarr/0"
+                },
+                {
+                  "type": "zarr"
+                }
+              ]
+            }
+          },
+          {
+            "ref": {
+              "steps": [
+                {
+                  "type": "relative",
+                  "path": "../rfc7_zebrahub.zarr/1"
+                },
+                {
+                  "type": "zarr"
+                }
+              ]
+            },
+            "downsampling_transformations": [
+              {
+                "type": "scale",
+                "scale": [
+                  1.0,
+                  2.0,
+                  2.0
+                ]
+              }
+            ]
+          },
+          {
+            "ref": {
+              "steps": [
+                {
+                  "type": "relative",
+                  "path": "../rfc7_zebrahub.zarr/2"
+                },
+                {
+                  "type": "zarr"
+                }
+              ]
+            },
+            "downsampling_transformations": [
+              {
+                "type": "scale",
+                "scale": [
+                  1.0,
+                  4.0,
+                  4.0
+                ]
+              }
+            ]
+          },
+          {
+            "ref": {
+              "steps": [
+                {
+                  "type": "relative",
+                  "path": "../rfc7_zebrahub.zarr/3"
+                },
+                {
+                  "type": "zarr"
+                }
+              ]
+            },
+            "downsampling_transformations": [
+              {
+                "type": "scale",
+                "scale": [
+                  1.0,
+                  8.0,
+                  8.0
+                ]
+              }
+            ]
+          },
+          {
+            "ref": {
+              "steps": [
+                {
+                  "type": "relative",
+                  "path": "../rfc7_zebrahub.zarr/4"
+                },
+                {
+                  "type": "zarr"
+                }
+              ]
+            },
+            "downsampling_transformations": [
+              {
+                "type": "scale",
+                "scale": [
+                  1.0,
+                  16.0,
+                  16.0
+                ]
+              }
+            ]
+          }
+        ],
+        "traits": [
+          {
+            "type": "biochemical_metadata",
+            "channel_info": [
+              {
+                "channel": "01a284c4-841d-7c04-826d-39dae4faf86a",
+                "signal_type": "fluorescence",
+                "labeling": [
+                  "genetically-encoded"
+                ],
+                "entities": [
+                  {
+                    "name": "mCherry",
+                    "role": "signal",
+                    "external_ids": [
+                      "fpbase:ZERB6"
+                    ]
+                  },
+                  {
+                    "name": "H2A.Z",
+                    "role": "target",
+                    "external_ids": [
+                      "uniprot:Q71PD7"
+                    ]
+                  },
+                  {
+                    "name": "nucleus",
+                    "role": "observed-entity",
+                    "external_ids": [
+                      "GO:0005634"
+                    ]
+                  }
+                ],
+                "relationships": [
+                  {
+                    "subject": "mCherry",
+                    "relation": "fused-to",
+                    "object": "H2A.Z"
+                  },
+                  {
+                    "subject": "H2A.Z",
+                    "relation": "located-in",
+                    "object": "nucleus"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "https://example.org/intervals#intervals",
+            "intervals": [
+              {
+                "type": "https://example.org/intervals#interval",
+                "id": "01a284c4-841d-7ecc-8ae4-d9b984d86882",
+                "name": "segmentation:1-4 somites",
+                "axis": "t",
+                "start": 0,
+                "stop": 77
+              },
+              {
+                "type": "https://example.org/intervals#interval",
+                "id": "01a284c4-841d-75fd-874e-92ad0e482bfb",
+                "name": "segmentation:5-9 somites",
+                "axis": "t",
+                "start": 77,
+                "stop": 212
+              },
+              {
+                "type": "https://example.org/intervals#interval",
+                "id": "01a284c4-841d-7ed2-b23e-b41557873bf0",
+                "name": "segmentation:10-13 somites",
+                "axis": "t",
+                "start": 212,
+                "stop": 328
+              },
+              {
+                "type": "https://example.org/intervals#interval",
+                "id": "01a284c4-841d-74f6-b54a-cb23d139f680",
+                "name": "segmentation:14-19 somites",
+                "axis": "t",
+                "start": 328,
+                "stop": 501
+              },
+              {
+                "type": "https://example.org/intervals#interval",
+                "id": "01a284c4-841d-7f4f-8b60-ce2f0e0f53b1",
+                "name": "segmentation:20-25 somites",
+                "axis": "t",
+                "start": 501,
+                "stop": 674
+              },
+              {
+                "type": "https://example.org/intervals#interval",
+                "id": "01a284c4-841d-7174-847f-9093052caa19",
+                "name": "segmentation:26+ somites",
+                "axis": "t",
+                "start": 674,
+                "stop": 791
+              }
+            ]
+          },
+          {
+            "type": "https://example.org/developmental-stage#developmental_stage",
+            "intervals": [
+              {
+                "interval": {
+                  "steps": [
+                    {
+                      "type": "id",
+                      "id": "01a284c4-841d-7ecc-8ae4-d9b984d86882"
+                    }
+                  ]
+                },
+                "stage": "ZFS:0000023"
+              },
+              {
+                "interval": {
+                  "steps": [
+                    {
+                      "type": "id",
+                      "id": "01a284c4-841d-75fd-874e-92ad0e482bfb"
+                    }
+                  ]
+                },
+                "stage": "ZFS:0000024"
+              },
+              {
+                "interval": {
+                  "steps": [
+                    {
+                      "type": "id",
+                      "id": "01a284c4-841d-7ed2-b23e-b41557873bf0"
+                    }
+                  ]
+                },
+                "stage": "ZFS:0000025"
+              },
+              {
+                "interval": {
+                  "steps": [
+                    {
+                      "type": "id",
+                      "id": "01a284c4-841d-74f6-b54a-cb23d139f680"
+                    }
+                  ]
+                },
+                "stage": "ZFS:0000026"
+              },
+              {
+                "interval": {
+                  "steps": [
+                    {
+                      "type": "id",
+                      "id": "01a284c4-841d-7f4f-8b60-ce2f0e0f53b1"
+                    }
+                  ]
+                },
+                "stage": "ZFS:0000027"
+              },
+              {
+                "interval": {
+                  "steps": [
+                    {
+                      "type": "id",
+                      "id": "01a284c4-841d-7174-847f-9093052caa19"
+                    }
+                  ]
+                },
+                "stage": "ZFS:0000028"
+              }
+            ]
+          },
+          {
+            "type": "https://example.org/legacy-omero#legacy_omero",
+            "rdefs": {},
+            "channels": [
+              {
+                "channel": {
+                  "steps": [
+                    {
+                      "type": "id",
+                      "id": "01a284c4-841d-7c04-826d-39dae4faf86a"
+                    }
+                  ]
+                },
+                "active": true,
+                "coefficient": 1,
+                "color": "FF0000",
+                "family": "linear",
+                "inverted": false,
+                "label": "fused",
+                "window": {
+                  "min": 0,
+                  "max": 375,
+                  "start": 0,
+                  "end": 75
+                }
+              }
+            ]
+          }
+        ]
+      }
     }
   },
   "zarr_format": 3,

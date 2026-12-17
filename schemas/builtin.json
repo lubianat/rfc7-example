@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://example.org/rfc7-example/builtin.json",
-  "$comment": "RFC-7 built-in traits (draft); validated by add_rfc7.check_builtin, not via extensionManifest",
+  "$comment": "RFC-7 built-in traits (draft); validated by add_rfc7.check_builtin, not via extension_manifest",
   "$defs": {
     "biochemical_metadata": {
       "description": "RFC-7 built-in trait: what each channel shows.",
@@ -32,7 +32,7 @@
       "additionalProperties": false,
       "properties": {
         "channel": {
-          "$ref": "#/$defs/Reference"
+          "$ref": "#/$defs/channel_reference"
         },
         "entities": {
           "type": "array",
@@ -170,52 +170,6 @@
         }
       }
     },
-    "Reference": {
-      "oneOf": [
-        {
-          "type": "string",
-          "pattern": "^[A-Za-z0-9._-]+$"
-        },
-        {
-          "type": "object",
-          "required": [
-            "type",
-            "ref"
-          ],
-          "additionalProperties": false,
-          "properties": {
-            "type": {
-              "type": "string"
-            },
-            "ref": {
-              "type": "string"
-            },
-            "path": {
-              "$ref": "#/$defs/Path"
-            }
-          }
-        }
-      ]
-    },
-    "Path": {
-      "type": "object",
-      "required": [
-        "type",
-        "format",
-        "href"
-      ],
-      "properties": {
-        "type": {
-          "type": "string"
-        },
-        "format": {
-          "type": "string"
-        },
-        "href": {
-          "type": "string"
-        }
-      }
-    },
     "color_image": {
       "description": "RFC-7 built-in trait: three channels form one RGB image.",
       "type": "object",
@@ -242,13 +196,13 @@
           "additionalProperties": false,
           "properties": {
             "R": {
-              "$ref": "#/$defs/Reference"
+              "$ref": "#/$defs/channel_reference"
             },
             "G": {
-              "$ref": "#/$defs/Reference"
+              "$ref": "#/$defs/channel_reference"
             },
             "B": {
-              "$ref": "#/$defs/Reference"
+              "$ref": "#/$defs/channel_reference"
             }
           }
         },
@@ -260,6 +214,103 @@
           ]
         }
       }
+    },
+    "locator": {
+      "description": "RFC-8 v3 locator: steps resolved in order, the first from this document.",
+      "type": "object",
+      "required": [
+        "steps"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "steps": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/locator_step"
+          }
+        }
+      }
+    },
+    "locator_step": {
+      "description": "relative, zarr, json, id, or a custom type (extension id + # + name).",
+      "type": "object",
+      "required": [
+        "type"
+      ],
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "required": [
+            "path"
+          ],
+          "properties": {
+            "type": {
+              "const": "relative"
+            },
+            "path": {
+              "type": "string"
+            }
+          }
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "zarr"
+            },
+            "path": {
+              "type": "string",
+              "minLength": 1,
+              "not": {
+                "pattern": "(^|/)\\.\\.(/|$)"
+              }
+            }
+          }
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "json"
+            }
+          }
+        },
+        {
+          "additionalProperties": false,
+          "required": [
+            "id"
+          ],
+          "properties": {
+            "type": {
+              "const": "id"
+            },
+            "id": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9._-]+$"
+            }
+          }
+        },
+        {
+          "properties": {
+            "type": {
+              "pattern": "#[^#]+$"
+            }
+          }
+        }
+      ]
+    },
+    "channel_reference": {
+      "description": "A locator, or the plain id of a channel in the same document (RFC-7 shorthand).",
+      "oneOf": [
+        {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9._-]+$"
+        },
+        {
+          "$ref": "#/$defs/locator"
+        }
+      ]
     }
   }
 }

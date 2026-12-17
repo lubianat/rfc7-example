@@ -1,0 +1,320 @@
+{
+  "attributes": {
+    "ome": {
+      "version": "0.x",
+      "extension_manifest": [
+        {
+          "id": "https://example.org/legacy-omero",
+          "version": "0.1",
+          "name": "legacy-omero",
+          "description": "Mock extension for demonstration, not part of RFC-7: the OME-Zarr 0.4/0.5 omero block (colors, contrast windows), channels referenced by RFC-7 id.",
+          "important": false,
+          "homepage": "https://github.com/lubianat/rfc7-example#two-sets-of-examples",
+          "schemas": [
+            {
+              "type": "jsonschema",
+              "url": "https://raw.githubusercontent.com/lubianat/rfc7-example/main/schemas/legacy-omero.json"
+            }
+          ]
+        },
+        {
+          "id": "https://example.org/fret",
+          "version": "0.1",
+          "name": "fret",
+          "description": "Mock extension for demonstration, not part of RFC-7: a relation for energy transfer, to use in biochemical_metadata.",
+          "important": false,
+          "homepage": "https://github.com/lubianat/rfc7-example#two-sets-of-examples",
+          "schemas": [
+            {
+              "type": "jsonschema",
+              "url": "https://raw.githubusercontent.com/lubianat/rfc7-example/main/schemas/fret.json"
+            }
+          ]
+        }
+      ],
+      "content": {
+        "type": "multiscale",
+        "id": "01a284cd-04e4-7390-b985-181dbbf11cd9",
+        "name": "FRET, A549 cell with CFP-EGFR and YFP-GRB2 (mock extensions for demonstration)",
+        "coordinate_systems": [
+          {
+            "type": "coordinate_system",
+            "id": "01a284cd-04e4-7c3c-92db-3054e18ae5a4",
+            "name": "physical",
+            "axes": [
+              {
+                "name": "c",
+                "type": "channel"
+              },
+              {
+                "name": "y",
+                "type": "space"
+              },
+              {
+                "name": "x",
+                "type": "space"
+              }
+            ],
+            "coordinates": [
+              {
+                "type": "coordinates",
+                "id": "01a284cd-04e4-7caf-bb6b-a4bdfd556648",
+                "name": "channels",
+                "referenced_axes": [
+                  "c"
+                ],
+                "elements": [
+                  {
+                    "type": "channel",
+                    "id": "01a284cd-04e4-7f92-8be9-be133960d2e7",
+                    "name": "DD"
+                  },
+                  {
+                    "type": "channel",
+                    "id": "01a284cd-04e4-7558-a73a-23249ad331ae",
+                    "name": "DA"
+                  },
+                  {
+                    "type": "channel",
+                    "id": "01a284cd-04e4-7433-91fa-a3c47c1ea410",
+                    "name": "AA"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "coordinate_transformations": [
+          {
+            "type": "scale",
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "input": {
+              "steps": [
+                {
+                  "type": "id",
+                  "id": "01a284cd-04e4-7390-b985-181dbbf11cd9"
+                }
+              ]
+            },
+            "output": {
+              "steps": [
+                {
+                  "type": "id",
+                  "id": "01a284cd-04e4-7c3c-92db-3054e18ae5a4"
+                }
+              ]
+            }
+          }
+        ],
+        "data": [
+          {
+            "ref": {
+              "steps": [
+                {
+                  "type": "relative",
+                  "path": "../rfc7_fret.zarr/0"
+                },
+                {
+                  "type": "zarr"
+                }
+              ]
+            }
+          }
+        ],
+        "traits": [
+          {
+            "type": "biochemical_metadata",
+            "channel_info": [
+              {
+                "channel": "01a284cd-04e4-7f92-8be9-be133960d2e7",
+                "signal_type": "fluorescence",
+                "labeling": [
+                  "genetically-encoded"
+                ],
+                "description": "DD: donor excitation, donor emission",
+                "entities": [
+                  {
+                    "name": "CFP",
+                    "role": "signal"
+                  },
+                  {
+                    "name": "EGFR",
+                    "external_ids": [
+                      "uniprot:P00533"
+                    ],
+                    "role": "target"
+                  }
+                ],
+                "relationships": [
+                  {
+                    "subject": "CFP",
+                    "relation": "fused-to",
+                    "object": "EGFR"
+                  }
+                ]
+              },
+              {
+                "channel": "01a284cd-04e4-7558-a73a-23249ad331ae",
+                "signal_type": "fluorescence",
+                "labeling": [
+                  "genetically-encoded"
+                ],
+                "description": "DA: donor excitation, acceptor emission; not corrected for spectral bleed-through",
+                "entities": [
+                  {
+                    "name": "YFP",
+                    "role": "signal"
+                  },
+                  {
+                    "name": "GRB2",
+                    "external_ids": [
+                      "uniprot:P62993"
+                    ],
+                    "role": "target"
+                  },
+                  {
+                    "name": "CFP"
+                  },
+                  {
+                    "name": "EGFR",
+                    "external_ids": [
+                      "uniprot:P00533"
+                    ]
+                  },
+                  {
+                    "name": "EGFR-GRB2 complex",
+                    "role": "observed-entity",
+                    "external_ids": [
+                      "GO:0070436"
+                    ]
+                  }
+                ],
+                "relationships": [
+                  {
+                    "subject": "CFP",
+                    "relation": "fused-to",
+                    "object": "EGFR"
+                  },
+                  {
+                    "subject": "YFP",
+                    "relation": "fused-to",
+                    "object": "GRB2"
+                  },
+                  {
+                    "subject": "YFP",
+                    "relation": "reports-on",
+                    "object": "EGFR-GRB2 complex"
+                  },
+                  {
+                    "subject": "CFP",
+                    "relation": "https://example.org/fret#transfers-energy-to",
+                    "object": "YFP"
+                  }
+                ]
+              },
+              {
+                "channel": "01a284cd-04e4-7433-91fa-a3c47c1ea410",
+                "signal_type": "fluorescence",
+                "labeling": [
+                  "genetically-encoded"
+                ],
+                "description": "AA: acceptor excitation, acceptor emission",
+                "entities": [
+                  {
+                    "name": "YFP",
+                    "role": "signal"
+                  },
+                  {
+                    "name": "GRB2",
+                    "external_ids": [
+                      "uniprot:P62993"
+                    ],
+                    "role": "target"
+                  }
+                ],
+                "relationships": [
+                  {
+                    "subject": "YFP",
+                    "relation": "fused-to",
+                    "object": "GRB2"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "https://example.org/legacy-omero#legacy_omero",
+            "rdefs": {
+              "model": "color"
+            },
+            "channels": [
+              {
+                "channel": {
+                  "steps": [
+                    {
+                      "type": "id",
+                      "id": "01a284cd-04e4-7f92-8be9-be133960d2e7"
+                    }
+                  ]
+                },
+                "label": "DD",
+                "color": "00FFFF",
+                "active": true,
+                "window": {
+                  "min": 0,
+                  "max": 65535,
+                  "start": 250,
+                  "end": 600
+                }
+              },
+              {
+                "channel": {
+                  "steps": [
+                    {
+                      "type": "id",
+                      "id": "01a284cd-04e4-7558-a73a-23249ad331ae"
+                    }
+                  ]
+                },
+                "label": "DA",
+                "color": "FF0000",
+                "active": true,
+                "window": {
+                  "min": 0,
+                  "max": 65535,
+                  "start": 700,
+                  "end": 1400
+                }
+              },
+              {
+                "channel": {
+                  "steps": [
+                    {
+                      "type": "id",
+                      "id": "01a284cd-04e4-7433-91fa-a3c47c1ea410"
+                    }
+                  ]
+                },
+                "label": "AA",
+                "color": "FFFF00",
+                "active": true,
+                "window": {
+                  "min": 0,
+                  "max": 65535,
+                  "start": 110,
+                  "end": 1200
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "zarr_format": 3,
+  "node_type": "group"
+}

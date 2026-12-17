@@ -4,66 +4,90 @@
   "title": "microbeam-manipulation",
   "description": "Mock extension for demonstration, not part of RFC-7: a light manipulation (ablation, FRAP, uncaging...) and its regions, after MicrobeamManipulation in the OME model (2016-06).",
   "$defs": {
-    "MicrobeamManipulation": {
+    "microbeam_manipulations": {
+      "description": "The light manipulations done on this node.",
+      "type": "object",
+      "required": [
+        "type",
+        "manipulations"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "https://example.org/microbeam-manipulation#microbeam_manipulations"
+        },
+        "manipulations": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/microbeam_manipulation"
+          }
+        }
+      }
+    },
+    "microbeam_manipulation": {
       "description": "OME MicrobeamManipulation: what was done with the beam, and the regions it was applied to. `after` and `before` are not in the OME model: they place the event on the time axis with the mock `intervals` extension.",
       "type": "object",
       "required": [
         "type",
         "id",
-        "roiRefs"
+        "rois"
       ],
       "additionalProperties": false,
       "properties": {
         "type": {
-          "const": "https://example.org/microbeam-manipulation/MicrobeamManipulation"
+          "const": "https://example.org/microbeam-manipulation#microbeam_manipulation"
         },
         "id": {
           "type": "string",
           "pattern": "^[A-Za-z0-9._-]+$"
         },
-        "manipulationTypes": {
-          "description": "OME `Type`, which is a list.",
+        "manipulation_types": {
+          "description": "OME `Type`, which is a list. Values in kebab-case.",
           "type": "array",
           "minItems": 1,
           "uniqueItems": true,
           "items": {
             "enum": [
-              "FRAP",
-              "FLIP",
-              "InverseFRAP",
-              "Photoablation",
-              "Photoactivation",
-              "Uncaging",
-              "OpticalTrapping",
-              "Other"
+              "frap",
+              "flip",
+              "inverse-frap",
+              "photoablation",
+              "photoactivation",
+              "uncaging",
+              "optical-trapping",
+              "other"
             ]
           }
         },
         "description": {
           "type": "string"
         },
-        "roiRefs": {
+        "rois": {
+          "description": "OME `ROIRef`: locators of #roi objects of the roi extension.",
           "type": "array",
           "minItems": 1,
           "items": {
-            "$ref": "#/$defs/ROIRef"
+            "$ref": "#/$defs/locator"
           }
         },
-        "lightSourceSettings": {
+        "light_source_settings": {
           "type": "array",
           "items": {
-            "$ref": "#/$defs/LightSourceSettings"
+            "$ref": "#/$defs/light_source_settings"
           }
         },
         "after": {
-          "$ref": "#/$defs/IntervalRef"
+          "description": "Locator of an #interval of the intervals extension.",
+          "$ref": "#/$defs/locator"
         },
         "before": {
-          "$ref": "#/$defs/IntervalRef"
+          "description": "Locator of an #interval of the intervals extension.",
+          "$ref": "#/$defs/locator"
         }
       }
     },
-    "LightSourceSettings": {
+    "light_source_settings": {
       "description": "OME LightSourceSettings, without the reference to an Instrument's light source.",
       "type": "object",
       "additionalProperties": false,
@@ -72,7 +96,7 @@
           "type": "number",
           "exclusiveMinimum": 0
         },
-        "wavelengthUnit": {
+        "wavelength_unit": {
           "type": "string",
           "default": "nanometer"
         },
@@ -83,82 +107,90 @@
         }
       }
     },
-    "ROIRef": {
-      "description": "RFC-8 reference to a ROI.",
-      "oneOf": [
-        {
-          "type": "string",
-          "pattern": "^[A-Za-z0-9._-]+$"
-        },
-        {
-          "type": "object",
-          "required": [
-            "type",
-            "ref"
-          ],
-          "additionalProperties": false,
-          "properties": {
-            "type": {
-              "const": "https://example.org/roi/ROI"
-            },
-            "ref": {
-              "type": "string",
-              "pattern": "^[A-Za-z0-9._-]+$"
-            },
-            "path": {
-              "$ref": "#/$defs/Path"
-            }
-          }
-        }
-      ]
-    },
-    "IntervalRef": {
-      "description": "RFC-8 reference to an interval of the mock `intervals` extension.",
-      "oneOf": [
-        {
-          "type": "string",
-          "pattern": "^[A-Za-z0-9._-]+$"
-        },
-        {
-          "type": "object",
-          "required": [
-            "type",
-            "ref"
-          ],
-          "additionalProperties": false,
-          "properties": {
-            "type": {
-              "const": "https://example.org/intervals/interval"
-            },
-            "ref": {
-              "type": "string",
-              "pattern": "^[A-Za-z0-9._-]+$"
-            },
-            "path": {
-              "$ref": "#/$defs/Path"
-            }
-          }
-        }
-      ]
-    },
-    "Path": {
+    "locator": {
+      "description": "RFC-8 v3 locator: steps resolved in order, the first from this document.",
       "type": "object",
       "required": [
-        "type",
-        "format",
-        "href"
+        "steps"
       ],
+      "additionalProperties": false,
       "properties": {
-        "type": {
-          "type": "string"
-        },
-        "format": {
-          "type": "string"
-        },
-        "href": {
-          "type": "string"
+        "steps": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/locator_step"
+          }
         }
       }
+    },
+    "locator_step": {
+      "description": "relative, zarr, json, id, or a custom type (extension id + # + name).",
+      "type": "object",
+      "required": [
+        "type"
+      ],
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "required": [
+            "path"
+          ],
+          "properties": {
+            "type": {
+              "const": "relative"
+            },
+            "path": {
+              "type": "string"
+            }
+          }
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "zarr"
+            },
+            "path": {
+              "type": "string",
+              "minLength": 1,
+              "not": {
+                "pattern": "(^|/)\\.\\.(/|$)"
+              }
+            }
+          }
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "json"
+            }
+          }
+        },
+        {
+          "additionalProperties": false,
+          "required": [
+            "id"
+          ],
+          "properties": {
+            "type": {
+              "const": "id"
+            },
+            "id": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9._-]+$"
+            }
+          }
+        },
+        {
+          "properties": {
+            "type": {
+              "pattern": "#[^#]+$"
+            }
+          }
+        }
+      ]
     }
   }
 }

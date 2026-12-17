@@ -4,7 +4,6 @@ import React from "react";
 
 import { useLayerState, useSourceData } from "../../hooks";
 import { assert } from "../../utils";
-import Rfc7Label from "./Rfc7Label";
 
 export default function Labels({ labelIndex }: { labelIndex: number }) {
   const [source] = useSourceData();
@@ -27,14 +26,12 @@ export default function Labels({ labelIndex }: { labelIndex: number }) {
     });
   };
 
-  const { name, rfc7 } = source.labels[labelIndex];
+  const { name } = source.labels[labelIndex];
   const label = layer.labels[labelIndex];
   return (
     <>
       <Grid container justifyContent="space-between" wrap="nowrap">
-        <div style={{ width: 165, overflow: "hidden", textOverflow: "ellipsis" }}>
-          <Rfc7Label label={name} channel={rfc7} />
-        </div>
+        <div style={{ width: 165, overflow: "hidden", textOverflow: "ellipsis" }}>{name}</div>
       </Grid>
       <Grid container justifyContent="space-between">
         <Grid size={{ xs: 2 }}>

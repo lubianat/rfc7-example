@@ -11,7 +11,6 @@ profile is only used for the conversion, never stored (ICC is deferred in RFC-7)
 Run: uv run --with zarr --with jsonschema --with tifffile --with imagecodecs --with pillow cmu1.py
 """
 import io
-import json
 import re
 import shutil
 import urllib.request
@@ -23,7 +22,7 @@ import zarr
 from PIL import Image, ImageCms
 
 from add_rfc7 import check_builtin, check_coordinates
-from to_rfc8 import check_extensions, multiscale, set_ome, uuid7
+from to_rfc8 import check_extensions, get_node, multiscale, set_node, uuid7
 
 URL = "https://openslide.cs.cmu.edu/download/openslide-testdata/Aperio/CMU-1.svs"
 SVS = Path("CMU-1.svs")  # download cache (gitignored, 177 MB)
@@ -66,10 +65,10 @@ def write(out: Path, cyx: np.ndarray, color_space: str, um: float) -> None:
         {"type": "color_image", "model": "multi-channel-RGB", "components": dict(zip("RGB", ids)), "color_space": color_space},
         {"type": "biochemical_metadata", "channel_info": [{"channel": i, **HE} for i in ids]},
     ])
-    doc["coordinateSystems"][0]["coordinates"] = [{
+    doc["coordinate_systems"][0]["coordinates"] = [{
         "type": "coordinates", "id": uuid7(), "name": "RGB components", "referenced_axes": ["c"],
         "elements": [{"type": "channel", "id": i, "name": n} for i, n in zip(ids, "RGB")]}]
-    set_ome(out, doc)
+    set_node(out, doc)
 
 
 def main() -> None:
@@ -95,12 +94,11 @@ def main() -> None:
 if __name__ == "__main__":
     main()
     for space, out in OUT.items():
-        ome = json.loads((out / "zarr.json").read_text())["attributes"]["ome"]
+        node = get_node(out)
         a = zarr.open_array(out / "0", mode="r")
-        ids = check_coordinates(ome, list(a.shape), out)
-        assert len(ids) == len(set(ids))
-        check_builtin(ome, out)
-        ci = next(t for t in ome["traits"] if t["type"] == "color_image")
+        check_coordinates(node, list(a.shape), out)
+        check_builtin(node, out)
+        ci = next(t for t in node["traits"] if t["type"] == "color_image")
         assert ci["color_space"] == space and space in ("srgb", "srgb-linear", "unknown")
         assert a.shape == (3, CROP[2], CROP[2]) and a.dtype == "uint8"
         check_extensions(out)

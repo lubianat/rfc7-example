@@ -13,7 +13,7 @@
       ],
       "properties": {
         "type": {
-          "const": "https://example.org/legacy-omero/legacy_omero"
+          "const": "https://example.org/legacy-omero#legacy_omero"
         },
         "rdefs": {
           "type": "object"
@@ -27,31 +27,7 @@
             ],
             "properties": {
               "channel": {
-                "oneOf": [
-                  {
-                    "type": "string"
-                  },
-                  {
-                    "type": "object",
-                    "required": [
-                      "type",
-                      "ref"
-                    ],
-                    "additionalProperties": false,
-                    "properties": {
-                      "type": {
-                        "const": "channel"
-                      },
-                      "ref": {
-                        "type": "string",
-                        "format": "uuid"
-                      },
-                      "path": {
-                        "$ref": "#/$defs/Path"
-                      }
-                    }
-                  }
-                ]
+                "$ref": "#/$defs/locator"
               },
               "active": {
                 "type": "boolean"
@@ -100,24 +76,90 @@
         }
       }
     },
-    "Path": {
+    "locator": {
+      "description": "RFC-8 v3 locator: steps resolved in order, the first from this document.",
       "type": "object",
       "required": [
-        "type",
-        "format",
-        "href"
+        "steps"
       ],
+      "additionalProperties": false,
       "properties": {
-        "type": {
-          "type": "string"
-        },
-        "format": {
-          "type": "string"
-        },
-        "href": {
-          "type": "string"
+        "steps": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/locator_step"
+          }
         }
       }
+    },
+    "locator_step": {
+      "description": "relative, zarr, json, id, or a custom type (extension id + # + name).",
+      "type": "object",
+      "required": [
+        "type"
+      ],
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "required": [
+            "path"
+          ],
+          "properties": {
+            "type": {
+              "const": "relative"
+            },
+            "path": {
+              "type": "string"
+            }
+          }
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "zarr"
+            },
+            "path": {
+              "type": "string",
+              "minLength": 1,
+              "not": {
+                "pattern": "(^|/)\\.\\.(/|$)"
+              }
+            }
+          }
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "json"
+            }
+          }
+        },
+        {
+          "additionalProperties": false,
+          "required": [
+            "id"
+          ],
+          "properties": {
+            "type": {
+              "const": "id"
+            },
+            "id": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9._-]+$"
+            }
+          }
+        },
+        {
+          "properties": {
+            "type": {
+              "pattern": "#[^#]+$"
+            }
+          }
+        }
+      ]
     }
   }
 }

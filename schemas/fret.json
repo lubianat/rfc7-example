@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/lubianat/rfc7-example/main/schemas/fret.json",
+  "title": "fret",
+  "description": "Mock extension for demonstration, not part of RFC-7: a relation for energy transfer, to use in biochemical_metadata.",
+  "$defs": {
+    "transfers-energy-to": {
+      "description": "Custom value of `relation`: the subject (donor) transfers energy to the object (acceptor).",
+      "const": "https://example.org/fret#transfers-energy-to"
+    }
+  }
+}

@@ -2,125 +2,152 @@
   "attributes": {
     "ome": {
       "version": "0.x",
-      "type": "multiscale",
-      "id": "01a28074-9bd0-7ded-9253-1f6ae651d673",
-      "name": "image",
-      "coordinateSystems": [
-        {
-          "type": "coordinate_system",
-          "id": "01a28074-9bd1-7afa-8621-155c510658f7",
-          "name": "physical",
-          "axes": [
-            {
-              "name": "c",
-              "id": "c",
-              "type": "channel"
-            },
-            {
-              "name": "z",
-              "id": "z",
-              "type": "space",
-              "unit": "micrometer"
-            },
-            {
-              "name": "y",
-              "id": "y",
-              "type": "space",
-              "unit": "micrometer"
-            },
-            {
-              "name": "x",
-              "id": "x",
-              "type": "space",
-              "unit": "micrometer"
-            }
-          ],
-          "coordinates": [
-            {
-              "type": "coordinates",
-              "id": "01a28074-9d3e-77c6-9e7c-f304d99ff444",
-              "name": "channels",
-              "referenced_axes": [
-                "c"
-              ],
-              "elements": [
+      "content": {
+        "type": "multiscale",
+        "id": "01a284c2-c81d-792e-b684-d0fdb3f84a4b",
+        "name": "image",
+        "coordinate_systems": [
+          {
+            "type": "coordinate_system",
+            "id": "01a284c2-c81d-7886-bd64-06ea0430d7fc",
+            "name": "physical",
+            "axes": [
+              {
+                "name": "c",
+                "type": "channel"
+              },
+              {
+                "name": "z",
+                "type": "space",
+                "unit": "micrometer"
+              },
+              {
+                "name": "y",
+                "type": "space",
+                "unit": "micrometer"
+              },
+              {
+                "name": "x",
+                "type": "space",
+                "unit": "micrometer"
+              }
+            ],
+            "coordinates": [
+              {
+                "type": "coordinates",
+                "id": "01a284c2-c946-7781-bef2-bab7acf290a8",
+                "name": "channels",
+                "referenced_axes": [
+                  "c"
+                ],
+                "elements": [
+                  {
+                    "type": "channel",
+                    "id": "01a284c2-c946-7236-a745-17f7ab1ebb5e",
+                    "name": "LaminB1"
+                  },
+                  {
+                    "type": "channel",
+                    "id": "01a284c2-c946-7baa-85e6-1e0cb34152af",
+                    "name": "Dapi"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "coordinate_transformations": [
+          {
+            "type": "scale",
+            "scale": [
+              1.0,
+              0.5002025531914894,
+              0.3603981534640209,
+              0.3603981534640209
+            ],
+            "input": {
+              "steps": [
                 {
-                  "type": "channel",
-                  "id": "01a28074-9d3e-714a-a864-b141e8e553b4",
-                  "name": "LaminB1"
-                },
+                  "type": "id",
+                  "id": "01a284c2-c81d-792e-b684-d0fdb3f84a4b"
+                }
+              ]
+            },
+            "output": {
+              "steps": [
                 {
-                  "type": "channel",
-                  "id": "01a28074-9d3e-7215-b5b5-737e9c2e15e0",
-                  "name": "Dapi"
+                  "type": "id",
+                  "id": "01a284c2-c81d-7886-bd64-06ea0430d7fc"
                 }
               ]
             }
-          ]
-        }
-      ],
-      "coordinateTransformations": [
-        {
-          "type": "scale",
-          "scale": [
-            1.0,
-            0.5002025531914894,
-            0.3603981534640209,
-            0.3603981534640209
-          ],
-          "input": "01a28074-9bd0-7ded-9253-1f6ae651d673",
-          "output": "01a28074-9bd1-7afa-8621-155c510658f7"
-        }
-      ],
-      "data": [
-        {
-          "type": "array",
-          "path": {
-            "type": "zarr",
-            "format": "relative",
-            "href": "../rfc8_image.zarr/0"
           }
-        },
-        {
-          "type": "array",
-          "path": {
-            "type": "zarr",
-            "format": "relative",
-            "href": "../rfc8_image.zarr/1"
-          },
-          "downsamplingTransformations": [
-            {
-              "type": "scale",
-              "scale": [
-                1.0,
-                1.0,
-                2.0,
-                2.0
+        ],
+        "data": [
+          {
+            "ref": {
+              "steps": [
+                {
+                  "type": "relative",
+                  "path": "../rfc8_image.zarr/0"
+                },
+                {
+                  "type": "zarr"
+                }
               ]
             }
-          ]
-        },
-        {
-          "type": "array",
-          "path": {
-            "type": "zarr",
-            "format": "relative",
-            "href": "../rfc8_image.zarr/2"
           },
-          "downsamplingTransformations": [
-            {
-              "type": "scale",
-              "scale": [
-                1.0,
-                1.0,
-                4.0,
-                4.0
+          {
+            "ref": {
+              "steps": [
+                {
+                  "type": "relative",
+                  "path": "../rfc8_image.zarr/1"
+                },
+                {
+                  "type": "zarr"
+                }
               ]
-            }
-          ]
-        }
-      ],
-      "traits": []
+            },
+            "downsampling_transformations": [
+              {
+                "type": "scale",
+                "scale": [
+                  1.0,
+                  1.0,
+                  2.0,
+                  2.0
+                ]
+              }
+            ]
+          },
+          {
+            "ref": {
+              "steps": [
+                {
+                  "type": "relative",
+                  "path": "../rfc8_image.zarr/2"
+                },
+                {
+                  "type": "zarr"
+                }
+              ]
+            },
+            "downsampling_transformations": [
+              {
+                "type": "scale",
+                "scale": [
+                  1.0,
+                  1.0,
+                  4.0,
+                  4.0
+                ]
+              }
+            ]
+          }
+        ],
+        "traits": []
+      }
     }
   },
   "zarr_format": 3,
