@@ -39,7 +39,7 @@ it looks like, so these extensions are made up:
 | `developmental_stage` | a ZFS stage per interval | `mock_zebrahub` |
 | `normalization` | statistics per channel, and per channel×timepoint | `mock_dca` |
 | `timestamps` | seconds per timepoint | `mock_dca` |
-| `transfers-energy-to` | not a trait but a custom `relation` inside `biochemical_metadata`: the donor of a FRET pair → its acceptor | `mock_fret` |
+| `transfers-energy-to` | not a trait but a custom `relation` inside `biochemical_metadata`: the donor of a FRET pair → its acceptor | `mock_fret`, `mock_atp` |
 | `key_value_annotations` | the original vendor metadata as key-value pairs | `mock_ablation` |
 | `rois`: `roi` objects made of `ellipse`, `rectangle`, `point`, `line`, `polyline`, `polygon` | regions of interest, after the [OME model](https://www.openmicroscopy.org/Schemas/OME/2016-06/ome.xsd) | `mock_ablation` |
 | `microbeam_manipulations` | what a light beam did (photoablation, FRAP, uncaging...) and to which ROIs, after the OME model | `mock_ablation` |
@@ -60,14 +60,14 @@ workaround to keep the repo and the site small: these folders only work next to 
 
 | RFC-7 feature | Example |
 |---|---|
-| channel elements, `referenced_axes: ["c"]` | `rfc7_1_coordinates`, `rfc7_candida`, `rfc7_dca`, `rfc7_ablation`, `rfc7_fret`, `rfc7_sensor` |
+| channel elements, `referenced_axes: ["c"]` | `rfc7_1_coordinates`, `rfc7_candida`, `rfc7_dca`, `rfc7_ablation`, `rfc7_fret`, `rfc7_atp` |
 | implicit unary axis, `referenced_axes: []` | `rfc7_zebrahub` (t, y, x; no `c` axis), `rfc7_halotag` (y, x) |
 | `element` type over `["t"]` | `rfc7_dca` |
 | Coordinates object without listed elements (addressed as a whole) | `rfc7_dca` (`["c", "t"]`) |
 | `biochemical_metadata`: entities, relationships, `signal_type`, `labeling` | `rfc7_2_bio`, `rfc7_candida`, `rfc7_zebrahub`, `rfc7_dca`, `rfc7_ablation` |
-| "Complex scenarios": FRET, HaloTag, genetically encoded sensor | `rfc7_fret`, `rfc7_halotag`, `rfc7_sensor` |
-| `channel_info` for only some of the channels | `rfc7_sensor` |
-| `description` | `rfc7_dca`, `rfc7_fret` |
+| "Complex scenarios": FRET, genetically encoded sensor, HaloTag | `rfc7_fret`, `rfc7_atp`, `rfc7_halotag` |
+| `description` | `rfc7_dca`, `rfc7_fret`, `rfc7_atp` |
+| an entry without `entities` (transmitted light) | `rfc7_atp` |
 | conversion from DCA v0.2 | `rfc7_dca` |
 | `color_image`, `color_space: "unknown"` / `"srgb"` | `rfc7_cmu1_unknown`, `rfc7_cmu1_srgb` |
 | one `biochemical_metadata` entry per color component | `rfc7_cmu1_*` (H&E) |
@@ -79,7 +79,7 @@ Some ways of *using* RFC-7 need an extension, so only the mock set shows them:
 | whole Coordinates object, inline values | `mock_dca` (per-channel statistics, timestamps) |
 | whole Coordinates object, Zarr array values | `mock_dca` (`./stats/<stat>`, shape [c, t]) |
 | locator to an id, from an extension trait | all `mock_*`, e.g. `legacy_omero` → channel |
-| custom vocabulary value | `mock_fret` (`relation`) |
+| custom vocabulary value | `mock_fret`, `mock_atp` (`relation`) |
 
 ## Hydrate
 
@@ -92,6 +92,7 @@ uv run --with zarr --with jsonschema dca.py   # source committed in 001-mini/
 uv run --with zarr --with jsonschema --with tifffile --with imagecodecs --with pillow cmu1.py   # downloads CMU-1.svs (177 MB)
 uv run --with zarr --with jsonschema ablation.py   # downloads a 100 MB LIF
 uv run --with zarr --with jsonschema --with tifffile --with scipy complex_scenarios.py   # downloads 35 MB
+uv run atp.py   # downloads 4 MB
 ```
 
 `zebrahub.py` and `candida.py` need their sources (see below).
@@ -220,9 +221,25 @@ Source: https://www.ebi.ac.uk/biostudies/BioImages/studies/S-BIAD1521 (CC0). Cit
 [mock_ablation](http://localhost:5173/?source=http://localhost:8003/mock_ablation.zarr) (the T slider marks
 the ablation; opens 30 frames after it, on the Ca²⁺ wave; the ablated cell is the dark spot on the right).
 
+## FRET sensor for MgATP²⁻
+
+`atp.py` -> `rfc7_atp.zarr` and `mock_atp.zarr`, from **S-BIAD229**: the sensor AT1.03 in the chloroplast stroma of *Arabidopsis*
+guard cells, 5 channels and 2 timepoints. The BioImage Archive already serves this
+[image](https://beta.bioimagearchive.org/bioimage-archive/image/0746758c-a4b5-450a-be37-108cc24227cf) as OME-Zarr 0.5, so the
+arrays are copied unchanged and only the group metadata is rewritten.
+
+- `rfc7_atp.zarr` has the channel ids and the biochemical metadata. `mock_atp.zarr` adds the custom relation, mseCFP *transfers
+  energy to* cp173Venus, and the source's `omero` block as `legacy_omero`.
+- The source gives its single z section a thickness of 0.0001 femtometer. That is dropped: z has no unit and scale 1.
+
+Source: https://www.ebi.ac.uk/biostudies/bioimages/studies/S-BIAD229 (CC0; Lim et al., *Nat Commun* 2022,
+https://doi.org/10.1038/s41467-022-28263-2). View:
+[rfc7_atp](http://localhost:5173/?source=http://localhost:8003/rfc7_atp.zarr),
+[mock_atp](http://localhost:5173/?source=http://localhost:8003/mock_atp.zarr).
+
 ## Complex scenarios from the RFC
 
-`complex_scenarios.py` -> the three "Complex scenarios" of RFC-7, on the images of the BioImage Archive studies the RFC takes them
+`complex_scenarios.py` -> the FRET and HaloTag "Complex scenarios" of RFC-7, on the images of the BioImage Archive studies the RFC takes them
 from. The `biochemical_metadata` is the RFC's.
 
 | Store | Image | What it shows |
@@ -230,26 +247,21 @@ from. The `biochemical_metadata` is the RFC's.
 | `rfc7_fret.zarr` | **S-BIAD2406**, `A549/EGFR-A549-C-1/0/{DD,DA,AA}.tif`: A549 cells with CFP-EGFR and YFP-GRB2; a 1024 x 1024 crop | FRET. Donor (DD), FRET (DA) and acceptor (AA) images as three channels; DA lists both fusion proteins and *reports on* the EGFR-GRB2 complex |
 | `mock_fret.zarr` | the same | + a custom relation, CFP *transfers energy to* YFP, and `legacy_omero` |
 | `rfc7_halotag.zarr` | **S-BIAD8**, `Library/Halo/Cy5/Halo_Cy5_181214_8_sml.csv`: nuclear pores of a U2OS cell, 5 nm/px | HaloTag. Cy5 *labels* HaloTag, which is *fused to* Nup96. There is no channel axis |
-| `rfc7_sensor.zarr` | **S-BIAD2971**, `Control_CanlonicSF_2/4B.tif`: *Drosophila* testis, section 9 of 32, 4 channels | A genetically encoded sensor. CanlonicSF *reports on* lactate, and is *located in* the cyst cells |
 
 - **The HaloTag image is drawn from a table.** The archive has a list of single-molecule localizations, so the script counts them in
   5 nm pixels, blurs the result a little and scales it to 8 bits. Intensities are not measurements.
+- Nup96 is identified by its UniProt chain (`uniprot.chain:PRO_0000019930`), because the UniProt entry P52948 is the precursor of
+  both Nup98 and Nup96. HaloTag was labeled with several dyes in this study; this file is from `U2OS-Nup96-Halo-Cy5`.
 - The FRET files have no pixel size, so the axes have no unit and scale 1. The crop is the raw data: no background subtraction and
   no bleed-through correction.
-- `rfc7_sensor.zarr` describes only the sensor's channel, `AF488-T1`. The others (`AF647-T1`, `AF405-T2`, `LTR99-T2`) are
-  immunostainings, left without metadata because the archive does not say per channel what they are.
-- The file name stored inside `4B.tif` mentions "Rb GFP", and the sample was fixed and stained. So the sensor may have been seen
-  through an anti-GFP antibody, and `labeling` may need `"antibody"` too. The example keeps the RFC's `["genetically-encoded"]`.
 
 Sources: https://www.ebi.ac.uk/biostudies/bioimages/studies/S-BIAD2406 (CC0, https://doi.org/10.6019/S-BIAD2406),
 https://www.ebi.ac.uk/biostudies/bioimages/studies/S-BIAD8 (no licence stated, so the
 [EMBL-EBI terms of use](https://www.ebi.ac.uk/bioimage-archive/help-policies) apply; cite Thevathasan et al., *Nat Methods* 2019,
-"Nuclear pores as versatile reference standards for quantitative superresolution microscopy"),
-https://www.ebi.ac.uk/biostudies/bioimages/studies/S-BIAD2971 (CC0, https://doi.org/10.6019/S-BIAD2971). View:
+"Nuclear pores as versatile reference standards for quantitative superresolution microscopy"). View:
 [rfc7_fret](http://localhost:5173/?source=http://localhost:8003/rfc7_fret.zarr),
 [mock_fret](http://localhost:5173/?source=http://localhost:8003/mock_fret.zarr),
-[rfc7_halotag](http://localhost:5173/?source=http://localhost:8003/rfc7_halotag.zarr),
-[rfc7_sensor](http://localhost:5173/?source=http://localhost:8003/rfc7_sensor.zarr).
+[rfc7_halotag](http://localhost:5173/?source=http://localhost:8003/rfc7_halotag.zarr).
 
 ## Color images: CMU-1 H&E (`color_image`)
 
@@ -315,8 +327,8 @@ always uses 5174 and stops if it is taken).
 | DCA organoid | [view](https://tiago.bio.br/rfc7-example/viewer/?source=https://tiago.bio.br/rfc7-example/data/rfc7_dca.zarr) · [validate](https://tiago.bio.br/rfc7-example/validator/?source=https://tiago.bio.br/rfc7-example/data/rfc7_dca.zarr) | [view](http://localhost:5173/?source=http://localhost:8003/rfc7_dca.zarr) · [validate](http://localhost:5174/?source=http://localhost:8003/rfc7_dca.zarr) · [`zarr.json`](rfc7_dca.zarr/zarr.json) | biochemical metadata converted from DCA; ids for timepoints and channel×timepoint pairs |
 | Laser ablation | [view](https://tiago.bio.br/rfc7-example/viewer/?source=https://tiago.bio.br/rfc7-example/data/rfc7_ablation.zarr) · [validate](https://tiago.bio.br/rfc7-example/validator/?source=https://tiago.bio.br/rfc7-example/data/rfc7_ablation.zarr) | [view](http://localhost:5173/?source=http://localhost:8003/rfc7_ablation.zarr) · [validate](http://localhost:5174/?source=http://localhost:8003/rfc7_ablation.zarr) · [`zarr.json`](rfc7_ablation.zarr/zarr.json) | a calcium sensor and transmitted light, with biochemical metadata |
 | Complex case: FRET | [view](https://tiago.bio.br/rfc7-example/viewer/?source=https://tiago.bio.br/rfc7-example/data/rfc7_fret.zarr) · [validate](https://tiago.bio.br/rfc7-example/validator/?source=https://tiago.bio.br/rfc7-example/data/rfc7_fret.zarr) | [view](http://localhost:5173/?source=http://localhost:8003/rfc7_fret.zarr) · [validate](http://localhost:5174/?source=http://localhost:8003/rfc7_fret.zarr) · [`zarr.json`](rfc7_fret.zarr/zarr.json) | donor, FRET and acceptor channels; the FRET channel lists both fusion proteins and the complex it reports on |
+| Complex case: FRET sensor for ATP | [view](https://tiago.bio.br/rfc7-example/viewer/?source=https://tiago.bio.br/rfc7-example/data/rfc7_atp.zarr) · [validate](https://tiago.bio.br/rfc7-example/validator/?source=https://tiago.bio.br/rfc7-example/data/rfc7_atp.zarr) | [view](http://localhost:5173/?source=http://localhost:8003/rfc7_atp.zarr) · [validate](http://localhost:5174/?source=http://localhost:8003/rfc7_atp.zarr) · [`zarr.json`](rfc7_atp.zarr/zarr.json) | a FRET sensor for MgATP²⁻ in the chloroplast stroma of guard cells: acceptor, donor, FRET, chlorophyll and transmitted light; 2 timepoints |
 | Complex case: HaloTag | [view](https://tiago.bio.br/rfc7-example/viewer/?source=https://tiago.bio.br/rfc7-example/data/rfc7_halotag.zarr) · [validate](https://tiago.bio.br/rfc7-example/validator/?source=https://tiago.bio.br/rfc7-example/data/rfc7_halotag.zarr) | [view](http://localhost:5173/?source=http://localhost:8003/rfc7_halotag.zarr) · [validate](http://localhost:5174/?source=http://localhost:8003/rfc7_halotag.zarr) · [`zarr.json`](rfc7_halotag.zarr/zarr.json) | nuclear pores; the tag is an entity that links the dye (Cy5) to the protein (Nup96); implicit channel |
-| Complex case: genetically encoded sensor | [view](https://tiago.bio.br/rfc7-example/viewer/?source=https://tiago.bio.br/rfc7-example/data/rfc7_sensor.zarr) · [validate](https://tiago.bio.br/rfc7-example/validator/?source=https://tiago.bio.br/rfc7-example/data/rfc7_sensor.zarr) | [view](http://localhost:5173/?source=http://localhost:8003/rfc7_sensor.zarr) · [validate](http://localhost:5174/?source=http://localhost:8003/rfc7_sensor.zarr) · [`zarr.json`](rfc7_sensor.zarr/zarr.json) | a lactate sensor and the cell type that expresses it; click AF488-T1, the only channel described |
 | Color, unknown | [view](https://tiago.bio.br/rfc7-example/viewer/?source=https://tiago.bio.br/rfc7-example/data/rfc7_cmu1_unknown.zarr) · [validate](https://tiago.bio.br/rfc7-example/validator/?source=https://tiago.bio.br/rfc7-example/data/rfc7_cmu1_unknown.zarr) | [view](http://localhost:5173/?source=http://localhost:8003/rfc7_cmu1_unknown.zarr) · [validate](http://localhost:5174/?source=http://localhost:8003/rfc7_cmu1_unknown.zarr) · [`zarr.json`](rfc7_cmu1_unknown.zarr/zarr.json) | `color_image`: H&E as stored by the scanner, ICC profile dropped |
 | Color, sRGB | [view](https://tiago.bio.br/rfc7-example/viewer/?source=https://tiago.bio.br/rfc7-example/data/rfc7_cmu1_srgb.zarr) · [validate](https://tiago.bio.br/rfc7-example/validator/?source=https://tiago.bio.br/rfc7-example/data/rfc7_cmu1_srgb.zarr) | [view](http://localhost:5173/?source=http://localhost:8003/rfc7_cmu1_srgb.zarr) · [validate](http://localhost:5174/?source=http://localhost:8003/rfc7_cmu1_srgb.zarr) · [`zarr.json`](rfc7_cmu1_srgb.zarr/zarr.json) | `color_image`: the same crop converted to sRGB through the slide's ICC profile |
 
@@ -328,6 +340,7 @@ always uses 5174 and stops if it is taken).
 | Zebrahub + stages | [view](https://tiago.bio.br/rfc7-example/viewer/?source=https://tiago.bio.br/rfc7-example/data/mock_zebrahub.zarr) · [validate](https://tiago.bio.br/rfc7-example/validator/?source=https://tiago.bio.br/rfc7-example/data/mock_zebrahub.zarr) | [view](http://localhost:5173/?source=http://localhost:8003/mock_zebrahub.zarr) · [validate](http://localhost:5174/?source=http://localhost:8003/mock_zebrahub.zarr) · [`zarr.json`](mock_zebrahub.zarr/zarr.json) | `intervals`: somite stages as T slider marks; `developmental_stage` on each one (click the stage name); `legacy_omero` |
 | DCA organoid + statistics | [view](https://tiago.bio.br/rfc7-example/viewer/?source=https://tiago.bio.br/rfc7-example/data/mock_dca.zarr) · [validate](https://tiago.bio.br/rfc7-example/validator/?source=https://tiago.bio.br/rfc7-example/data/mock_dca.zarr) | [view](http://localhost:5173/?source=http://localhost:8003/mock_dca.zarr) · [validate](http://localhost:5174/?source=http://localhost:8003/mock_dca.zarr) · [`zarr.json`](mock_dca.zarr/zarr.json) | normalization statistics per channel and per channel×timepoint, timestamps, `legacy_omero` |
 | FRET + energy transfer | [view](https://tiago.bio.br/rfc7-example/viewer/?source=https://tiago.bio.br/rfc7-example/data/mock_fret.zarr) · [validate](https://tiago.bio.br/rfc7-example/validator/?source=https://tiago.bio.br/rfc7-example/data/mock_fret.zarr) | [view](http://localhost:5173/?source=http://localhost:8003/mock_fret.zarr) · [validate](http://localhost:5174/?source=http://localhost:8003/mock_fret.zarr) · [`zarr.json`](mock_fret.zarr/zarr.json) | fret: a custom relation that says CFP transfers energy to YFP (click DA); legacy_omero |
+| FRET sensor for ATP + energy transfer | [view](https://tiago.bio.br/rfc7-example/viewer/?source=https://tiago.bio.br/rfc7-example/data/mock_atp.zarr) · [validate](https://tiago.bio.br/rfc7-example/validator/?source=https://tiago.bio.br/rfc7-example/data/mock_atp.zarr) | [view](http://localhost:5173/?source=http://localhost:8003/mock_atp.zarr) · [validate](http://localhost:5174/?source=http://localhost:8003/mock_atp.zarr) · [`zarr.json`](mock_atp.zarr/zarr.json) | fret: mseCFP transfers energy to cp173Venus (click Ch1-T2 or ChS2-T2); legacy_omero: the source's own colors and contrast |
 | Laser ablation + ROI | [view](https://tiago.bio.br/rfc7-example/viewer/?source=https://tiago.bio.br/rfc7-example/data/mock_ablation.zarr) · [validate](https://tiago.bio.br/rfc7-example/validator/?source=https://tiago.bio.br/rfc7-example/data/mock_ablation.zarr) | [view](http://localhost:5173/?source=http://localhost:8003/mock_ablation.zarr) · [validate](http://localhost:5174/?source=http://localhost:8003/mock_ablation.zarr) · [`zarr.json`](mock_ablation.zarr/zarr.json) | `intervals`: before and after the ablation, marked on the T slider; `rois` and `microbeam_manipulations` after the OME model: the ablated ellipse and what was done there; `key_value_annotations`: the original Leica metadata; `legacy_omero` (opens on the Ca²⁺ wave) |
 
 For a `color_image`, the channel list is replaced by one RGB block:

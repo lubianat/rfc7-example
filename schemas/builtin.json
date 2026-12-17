@@ -26,8 +26,7 @@
     "ChannelInfo": {
       "type": "object",
       "required": [
-        "channel",
-        "entities"
+        "channel"
       ],
       "additionalProperties": false,
       "properties": {

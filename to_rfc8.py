@@ -60,8 +60,8 @@ def shape(group: Path, node: dict) -> list:
     return json.loads((located(group, node["data"][0]["ref"]) / "zarr.json").read_text())["shape"]
 
 
-def fetch(url: str, out: Path, size: int, start: int = 0) -> None:
-    """Download `size` bytes of `url` from byte `start`, unless `out` exists. The BIA server drops and refuses
+def fetch(url: str, out: Path, size: int) -> None:
+    """Download `url` (`size` bytes), unless `out` exists. The BIA server drops and refuses
     connections now and then, so this resumes."""
     if out.exists():
         return
@@ -71,7 +71,7 @@ def fetch(url: str, out: Path, size: int, start: int = 0) -> None:
         if have == size:
             break
         try:
-            req = urllib.request.Request(url, headers={"Range": f"bytes={start + have}-{start + size - 1}"})
+            req = urllib.request.Request(url, headers={"Range": f"bytes={have}-{size - 1}"})
             with urllib.request.urlopen(req, timeout=60) as r, tmp.open("ab") as f:
                 assert r.status == 206, "the server ignored the byte range"
                 shutil.copyfileobj(r, f)

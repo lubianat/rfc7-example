@@ -23,8 +23,8 @@ RFC7 = [  # (store, title, what to look for)
     ("rfc7_dca", "DCA organoid", "biochemical metadata converted from DCA; ids for timepoints and channel x timepoint pairs"),
     ("rfc7_ablation", "Laser ablation", "a calcium sensor and transmitted light, with biochemical metadata; nothing here says when the ablation happened"),
     ("rfc7_fret", "Complex case: FRET", "donor, FRET and acceptor channels; the FRET channel lists both fusion proteins and the complex it reports on"),
+    ("rfc7_atp", "Complex case: FRET sensor for ATP", "a FRET sensor for MgATP²⁻ in the chloroplast stroma of guard cells: acceptor, donor, FRET, chlorophyll and transmitted light; 2 timepoints"),
     ("rfc7_halotag", "Complex case: HaloTag", "nuclear pores; the tag is an entity that links the dye (Cy5) to the protein (Nup96); implicit channel"),
-    ("rfc7_sensor", "Complex case: genetically encoded sensor", "a lactate sensor and the cell type that expresses it; click AF488-T1, the only channel described"),
     ("rfc7_cmu1_unknown", "Color, unknown", "color_image: H&E as stored by the scanner, ICC profile dropped"),
     ("rfc7_cmu1_srgb", "Color, sRGB", "color_image: the same crop converted to sRGB through the slide's ICC profile"),
 ]
@@ -33,11 +33,12 @@ MOCK = [  # extended: the same documents, plus traits that are not part of RFC-7
     ("mock_zebrahub", "Zebrahub + stages", "intervals: somite stages as T slider marks; developmental_stage on each one (click the stage name); legacy_omero"),
     ("mock_dca", "DCA organoid + statistics", "normalization statistics per channel and per channel x timepoint, timestamps, legacy_omero"),
     ("mock_fret", "FRET + energy transfer", "fret: a custom relation that says CFP transfers energy to YFP (click DA); legacy_omero"),
+    ("mock_atp", "FRET sensor for ATP + energy transfer", "fret: mseCFP transfers energy to cp173Venus (click Ch1-T2 or ChS2-T2); legacy_omero: the source's own colors and contrast"),
     ("mock_ablation", "Laser ablation + ROI", "intervals: before and after the ablation, marked on the T slider; rois and microbeam_manipulations after the OME model: the ablated ellipse and what was done there; key_value_annotations: the original Leica metadata; legacy_omero (opens on the Ca2+ wave)"),
 ]
 CREDITS = """IDR 6001240 (idr0062, CC BY 4.0); Zebrahub ZSNS001, Lange et al., Cell 2024 (CC BY 4.0);
 S-BIAD1286, Reza et al., J Cell Sci 2024 (CC BY 4.0); LS1 organoid, de Medeiros et al., Nat Commun 2022
-(CC BY 4.0); S-BIAD1521, Ma et al., EMBO Rep 2025 (CC0); S-BIAD2406 and S-BIAD2971 (CC0); S-BIAD8, Thevathasan et al.,
+(CC BY 4.0); S-BIAD1521, Ma et al., EMBO Rep 2025 (CC0); S-BIAD229, Lim et al., Nat Commun 2022 (CC0); S-BIAD2406 (CC0); S-BIAD8, Thevathasan et al.,
 Nat Methods 2019 (EMBL-EBI terms of use); CMU-1.svs, OpenSlide test data (CC0). Some metadata values are demo placeholders, see the README."""
 REPO = "https://github.com/lubianat/rfc7-example"
 

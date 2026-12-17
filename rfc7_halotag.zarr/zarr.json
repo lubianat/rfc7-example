@@ -103,7 +103,7 @@
                     "name": "Nup96",
                     "role": "target",
                     "external_ids": [
-                      "uniprot:P52948"
+                      "uniprot.chain:PRO_0000019930"
                     ]
                   },
                   {

@@ -5,8 +5,6 @@
   define, and `legacy_omero`.
 - rfc7_halotag.zarr: S-BIAD8, Nup96-HaloTag labeled with Cy5. The archive has a list of localizations, part of which
   is drawn here as an image of 5 nm pixels. It has no channel axis, so the channel is implicit.
-- rfc7_sensor.zarr: S-BIAD2971, the lactate sensor CanlonicSF in the cyst cells of a Drosophila testis; one optical
-  section, 4 channels, of which only the sensor is described.
 
 The biochemical metadata is the RFC's.
 
@@ -48,20 +46,11 @@ HALO_CHANNELS = {"Nup96-Halo-Cy5": {
     "signal_type": "fluorescence", "labeling": ["genetically-encoded", "dye"],
     "entities": [{"name": "Cy5", "role": "signal", "external_ids": ["CHEBI:37989"]},
                  {"name": "HaloTag"},
-                 {"name": "Nup96", "role": "target", "external_ids": ["uniprot:P52948"]},
+                 {"name": "Nup96", "role": "target", "external_ids": ["uniprot.chain:PRO_0000019930"]},  # uniprot:P52948 is Nup98 too
                  {"name": "nuclear pore", "role": "observed-entity", "external_ids": ["GO:0005643"]}],
     "relationships": [{"subject": "Cy5", "relation": "labels", "object": "HaloTag"},
                       {"subject": "HaloTag", "relation": "fused-to", "object": "Nup96"},
                       {"subject": "Nup96", "relation": "located-in", "object": "nuclear pore"}]}}
-# Channel names of the microscope, from the Zeiss metadata in the TIFF
-SENSOR_CHANNELS = {"AF488-T1": {
-    **GENETIC,
-    "entities": [{"name": "CanlonicSF", "role": "signal"},
-                 {"name": "lactate", "role": "observed-entity", "external_ids": ["CHEBI:24996"]},
-                 {"name": "cyst cell of testis", "external_ids": ["FBbt:00004931"]}],
-    "relationships": [{"subject": "CanlonicSF", "relation": "reports-on", "object": "lactate"},
-                      {"subject": "CanlonicSF", "relation": "located-in", "object": "cyst cell of testis"}]},
-    "AF647-T1": None, "AF405-T2": None, "LTR99-T2": None}
 
 
 def fret() -> np.ndarray:
@@ -83,17 +72,9 @@ def halotag() -> np.ndarray:
     return (np.minimum(im / np.percentile(im[im > 1e-3], 90), 1) * 255).round().astype("uint8")  # dense spots saturate
 
 
-def sensor() -> np.ndarray:
-    raw, n = SRC / "S-BIAD2971_4B_z9.raw", 4 * 1024 * 1024 * 2
-    # ImageJ hyperstack: pixels start at byte 826084, big-endian, 4 channels per section; section 9 of 32
-    fetch(f"{BIA}/971/S-BIAD2971/Files/Bioimage%20Archive/my_submission/Images/Control_CanlonicSF_2/4B.tif", raw, n, 826084 + 8 * n)
-    return np.fromfile(raw, ">u2").reshape(4, 1024, 1024).astype("uint16")
-
-
 EXAMPLES = {  # store: (name, pixels, um per pixel, channels)
     Path("rfc7_fret.zarr"): ("FRET, A549 cell with CFP-EGFR and YFP-GRB2", fret, None, FRET_CHANNELS),
     Path("rfc7_halotag.zarr"): ("Nup96-HaloTag with Cy5, U2OS nuclear pores (localizations)", halotag, 0.005, HALO_CHANNELS),
-    Path("rfc7_sensor.zarr"): ("Lactate sensor CanlonicSF in Drosophila testis cyst cells", sensor, 0.0990358, SENSOR_CHANNELS),
 }
 FRET_OUT, FRET_MOCK = Path("rfc7_fret.zarr"), Path("mock_fret.zarr")
 
@@ -107,7 +88,7 @@ def write(out: Path, name: str, data: np.ndarray, um: float | None, chans: dict)
     axes = [{"name": "c", "type": "channel"}] * has_c + [{"name": a, "type": "space", **unit} for a in "yx"]
     node = multiscale(
         {"axes": axes, "datasets": [{"path": "0", "coordinateTransformations": [{"type": "scale", "scale": [1.0] * has_c + [um or 1.0] * 2}]}]},
-        name, [{"type": "biochemical_metadata", "channel_info": [{"channel": ids[c], **bio} for c, bio in chans.items() if bio]}])
+        name, [{"type": "biochemical_metadata", "channel_info": [{"channel": ids[c], **bio} for c, bio in chans.items()]}])
     node["coordinate_systems"][0]["coordinates"] = [
         {"type": "coordinates", "id": uuid7(), "name": "channels", "referenced_axes": ["c"] * has_c,
          "elements": [{"type": "channel", "id": i, "name": c} for c, i in ids.items()]}]

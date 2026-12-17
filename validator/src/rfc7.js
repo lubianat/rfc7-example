@@ -121,7 +121,7 @@ function rules(node, shape) {
         const id = channel(e.channel, "biochemical_metadata");
         if (id && seen.has(id)) errs.push(`biochemical_metadata: channel ${id} in more than one entry`);
         seen.add(id);
-        const names = e.entities.map((x) => x.name);
+        const names = (e.entities ?? []).map((x) => x.name);
         if (new Set(names).size !== names.length) errs.push(`biochemical_metadata ${id}: entity names MUST be unique`);
         for (const r of e.relationships ?? [])
           for (const n of [r.subject, r.object])

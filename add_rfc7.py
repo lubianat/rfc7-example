@@ -128,7 +128,7 @@ def check_builtin(node: dict, where) -> None:
         refs = [ref(e["channel"]) for e in t["channel_info"]]
         assert set(refs) <= channels and len(refs) == len(set(refs)), where  # resolves, one entry per channel
         for e in t["channel_info"]:
-            names = Counter(x["name"] for x in e["entities"])
+            names = Counter(x["name"] for x in e.get("entities", []))
             assert max(names.values(), default=1) == 1, where  # entity names unique within the entry
             assert all({r["subject"], r["object"]} <= set(names) for r in e.get("relationships", [])), where
 
