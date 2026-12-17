@@ -1,0 +1,191 @@
+{
+  "zarr_format": 3,
+  "node_type": "group",
+  "attributes": {
+    "ome": {
+      "version": "0.x",
+      "content": {
+        "type": "multiscale",
+        "id": "01a284c4-86c9-7f6e-8095-1add42988985",
+        "name": "S-BIAD1286 C. albicans U-ExM",
+        "coordinate_systems": [
+          {
+            "type": "coordinate_system",
+            "id": "01a284c4-86c9-73cc-8f9a-4393963ccd7a",
+            "name": "physical",
+            "axes": [
+              {
+                "name": "t",
+                "type": "time"
+              },
+              {
+                "name": "c",
+                "type": "channel"
+              },
+              {
+                "unit": "micrometer",
+                "name": "z",
+                "type": "space"
+              },
+              {
+                "unit": "micrometer",
+                "name": "y",
+                "type": "space"
+              },
+              {
+                "unit": "micrometer",
+                "name": "x",
+                "type": "space"
+              }
+            ],
+            "coordinates": [
+              {
+                "type": "coordinates",
+                "id": "01a284c4-86c9-700d-b98a-01268ae9787c",
+                "name": "channels",
+                "referenced_axes": [
+                  "c"
+                ],
+                "elements": [
+                  {
+                    "type": "channel",
+                    "id": "01a284c4-86c9-742b-8a3d-2822549a443d",
+                    "name": "AF5942-T1"
+                  },
+                  {
+                    "type": "channel",
+                    "id": "01a284c4-86c9-7a34-a87c-9e890e55507d",
+                    "name": "DAPI2-T3"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "coordinate_transformations": [
+          {
+            "type": "scale",
+            "scale": [
+              1.0,
+              1.0,
+              0.14,
+              0.14118165784832445,
+              0.14118165784832445
+            ],
+            "input": {
+              "steps": [
+                {
+                  "type": "id",
+                  "id": "01a284c4-86c9-7f6e-8095-1add42988985"
+                }
+              ]
+            },
+            "output": {
+              "steps": [
+                {
+                  "type": "id",
+                  "id": "01a284c4-86c9-73cc-8f9a-4393963ccd7a"
+                }
+              ]
+            }
+          }
+        ],
+        "data": [
+          {
+            "ref": {
+              "steps": [
+                {
+                  "type": "zarr",
+                  "path": "./2"
+                }
+              ]
+            }
+          },
+          {
+            "ref": {
+              "steps": [
+                {
+                  "type": "zarr",
+                  "path": "./3"
+                }
+              ]
+            },
+            "downsampling_transformations": [
+              {
+                "type": "scale",
+                "scale": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  2.0,
+                  2.0
+                ]
+              }
+            ]
+          }
+        ],
+        "traits": [
+          {
+            "type": "biochemical_metadata",
+            "channel_info": [
+              {
+                "channel": "01a284c4-86c9-742b-8a3d-2822549a443d",
+                "signal_type": "fluorescence",
+                "labeling": [
+                  "dye"
+                ],
+                "entities": [
+                  {
+                    "name": "BodipyTR Ceramide",
+                    "role": "signal"
+                  },
+                  {
+                    "name": "lipid",
+                    "role": "target",
+                    "external_ids": [
+                      "CHEBI:18059"
+                    ]
+                  }
+                ],
+                "relationships": [
+                  {
+                    "subject": "BodipyTR Ceramide",
+                    "relation": "labels",
+                    "object": "lipid"
+                  }
+                ]
+              },
+              {
+                "channel": "01a284c4-86c9-7a34-a87c-9e890e55507d",
+                "signal_type": "fluorescence",
+                "labeling": [
+                  "dye"
+                ],
+                "entities": [
+                  {
+                    "name": "DyLight 405 NHS-ester",
+                    "role": "signal"
+                  },
+                  {
+                    "name": "protein",
+                    "role": "target",
+                    "external_ids": [
+                      "CHEBI:36080"
+                    ]
+                  }
+                ],
+                "relationships": [
+                  {
+                    "subject": "DyLight 405 NHS-ester",
+                    "relation": "labels",
+                    "object": "protein"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

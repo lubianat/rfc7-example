@@ -1,0 +1,289 @@
+{
+  "attributes": {
+    "ome": {
+      "version": "0.x",
+      "content": {
+        "type": "multiscale",
+        "id": "01a284c4-11a7-71a7-9c7c-4182eeb3836a",
+        "name": "LS1 organoid, deconvolved, z max-projection",
+        "coordinate_systems": [
+          {
+            "type": "coordinate_system",
+            "id": "01a284c4-11a7-79ff-85dc-5111076fb10f",
+            "name": "physical",
+            "axes": [
+              {
+                "name": "t",
+                "type": "time"
+              },
+              {
+                "name": "c",
+                "type": "channel"
+              },
+              {
+                "name": "z",
+                "type": "space",
+                "unit": "micrometer"
+              },
+              {
+                "name": "y",
+                "type": "space",
+                "unit": "micrometer"
+              },
+              {
+                "name": "x",
+                "type": "space",
+                "unit": "micrometer"
+              }
+            ],
+            "coordinates": [
+              {
+                "type": "coordinates",
+                "id": "01a284c4-11a7-7758-8954-2241523adbc0",
+                "name": "channels",
+                "referenced_axes": [
+                  "c"
+                ],
+                "elements": [
+                  {
+                    "type": "channel",
+                    "id": "01a284c4-11a7-7114-bf91-a8267617288d",
+                    "name": "mem9"
+                  },
+                  {
+                    "type": "channel",
+                    "id": "01a284c4-11a7-716e-b45a-b6219de7350e",
+                    "name": "H2B"
+                  }
+                ]
+              },
+              {
+                "type": "coordinates",
+                "id": "01a284c4-11a7-7ab9-aa62-fda4df3d38a5",
+                "name": "timepoints",
+                "referenced_axes": [
+                  "t"
+                ],
+                "elements": [
+                  {
+                    "type": "element",
+                    "id": "01a284c4-11a7-7107-beb9-2419ee2751aa",
+                    "name": "t0"
+                  },
+                  {
+                    "type": "element",
+                    "id": "01a284c4-11a7-75a2-a8ab-14f14b74c486",
+                    "name": "t1"
+                  },
+                  {
+                    "type": "element",
+                    "id": "01a284c4-11a7-7c70-bf40-3496d4f056ec",
+                    "name": "t2"
+                  },
+                  {
+                    "type": "element",
+                    "id": "01a284c4-11a7-7347-b847-93db8de821cd",
+                    "name": "t3"
+                  },
+                  {
+                    "type": "element",
+                    "id": "01a284c4-11a7-77f7-b098-f626fa85e64c",
+                    "name": "t4"
+                  }
+                ]
+              },
+              {
+                "type": "coordinates",
+                "id": "01a284c4-11a7-7f81-92fe-111e7cf57a4d",
+                "name": "channel x timepoint",
+                "referenced_axes": [
+                  "c",
+                  "t"
+                ]
+              }
+            ]
+          }
+        ],
+        "coordinate_transformations": [
+          {
+            "type": "scale",
+            "scale": [
+              1.0,
+              1.0,
+              2.0,
+              0.26,
+              0.26
+            ],
+            "input": {
+              "steps": [
+                {
+                  "type": "id",
+                  "id": "01a284c4-11a7-71a7-9c7c-4182eeb3836a"
+                }
+              ]
+            },
+            "output": {
+              "steps": [
+                {
+                  "type": "id",
+                  "id": "01a284c4-11a7-79ff-85dc-5111076fb10f"
+                }
+              ]
+            }
+          }
+        ],
+        "data": [
+          {
+            "ref": {
+              "steps": [
+                {
+                  "type": "zarr",
+                  "path": "./0"
+                }
+              ]
+            }
+          },
+          {
+            "ref": {
+              "steps": [
+                {
+                  "type": "zarr",
+                  "path": "./1"
+                }
+              ]
+            },
+            "downsampling_transformations": [
+              {
+                "type": "scale",
+                "scale": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  2.0051546391752577,
+                  2.0
+                ]
+              }
+            ]
+          },
+          {
+            "ref": {
+              "steps": [
+                {
+                  "type": "zarr",
+                  "path": "./2"
+                }
+              ]
+            },
+            "downsampling_transformations": [
+              {
+                "type": "scale",
+                "scale": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  4.052083333333333,
+                  4.0131578947368425
+                ]
+              }
+            ]
+          },
+          {
+            "ref": {
+              "steps": [
+                {
+                  "type": "zarr",
+                  "path": "./3"
+                }
+              ]
+            },
+            "downsampling_transformations": [
+              {
+                "type": "scale",
+                "scale": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  8.276595744680849,
+                  8.026315789473685
+                ]
+              }
+            ]
+          },
+          {
+            "ref": {
+              "steps": [
+                {
+                  "type": "zarr",
+                  "path": "./4"
+                }
+              ]
+            },
+            "downsampling_transformations": [
+              {
+                "type": "scale",
+                "scale": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  16.913043478260867,
+                  16.05263157894737
+                ]
+              }
+            ]
+          }
+        ],
+        "traits": [
+          {
+            "type": "biochemical_metadata",
+            "channel_info": [
+              {
+                "channel": "01a284c4-11a7-7114-bf91-a8267617288d",
+                "entities": [
+                  {
+                    "name": "mem9-GFP (AcGFP1-Mem-9)",
+                    "role": "signal"
+                  },
+                  {
+                    "name": "plasma membrane",
+                    "role": "observed-entity",
+                    "external_ids": [
+                      "GO:0005886"
+                    ]
+                  }
+                ],
+                "signal_type": "fluorescence",
+                "labeling": [
+                  "genetically-encoded"
+                ],
+                "description": "Channel 0 \u2014 plasma membrane marker. mem9-GFP (AcGFP1-Mem-9) acylated membrane-targeting peptide labels the plasma membrane of all cells in mouse intestinal organoids during live light-sheet imaging."
+              },
+              {
+                "channel": "01a284c4-11a7-716e-b45a-b6219de7350e",
+                "entities": [
+                  {
+                    "name": "H2B-mCherry",
+                    "role": "signal"
+                  },
+                  {
+                    "name": "nucleus",
+                    "role": "observed-entity",
+                    "external_ids": [
+                      "GO:0005634"
+                    ]
+                  }
+                ],
+                "signal_type": "fluorescence",
+                "labeling": [
+                  "genetically-encoded"
+                ],
+                "description": "Channel 1 \u2014 nuclear marker. H2B-mCherry (Histone H2B) labels nuclei of all cells in mouse intestinal organoids and is used for single-cell tracking and lineage tree reconstruction during live light-sheet imaging."
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "zarr_format": 3,
+  "node_type": "group"
+}

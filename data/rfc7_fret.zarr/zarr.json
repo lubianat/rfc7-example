@@ -1,0 +1,217 @@
+{
+  "attributes": {
+    "ome": {
+      "version": "0.x",
+      "content": {
+        "type": "multiscale",
+        "id": "01a284cd-04e4-7390-b985-181dbbf11cd9",
+        "name": "FRET, A549 cell with CFP-EGFR and YFP-GRB2",
+        "coordinate_systems": [
+          {
+            "type": "coordinate_system",
+            "id": "01a284cd-04e4-7c3c-92db-3054e18ae5a4",
+            "name": "physical",
+            "axes": [
+              {
+                "name": "c",
+                "type": "channel"
+              },
+              {
+                "name": "y",
+                "type": "space"
+              },
+              {
+                "name": "x",
+                "type": "space"
+              }
+            ],
+            "coordinates": [
+              {
+                "type": "coordinates",
+                "id": "01a284cd-04e4-7caf-bb6b-a4bdfd556648",
+                "name": "channels",
+                "referenced_axes": [
+                  "c"
+                ],
+                "elements": [
+                  {
+                    "type": "channel",
+                    "id": "01a284cd-04e4-7f92-8be9-be133960d2e7",
+                    "name": "DD"
+                  },
+                  {
+                    "type": "channel",
+                    "id": "01a284cd-04e4-7558-a73a-23249ad331ae",
+                    "name": "DA"
+                  },
+                  {
+                    "type": "channel",
+                    "id": "01a284cd-04e4-7433-91fa-a3c47c1ea410",
+                    "name": "AA"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "coordinate_transformations": [
+          {
+            "type": "scale",
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "input": {
+              "steps": [
+                {
+                  "type": "id",
+                  "id": "01a284cd-04e4-7390-b985-181dbbf11cd9"
+                }
+              ]
+            },
+            "output": {
+              "steps": [
+                {
+                  "type": "id",
+                  "id": "01a284cd-04e4-7c3c-92db-3054e18ae5a4"
+                }
+              ]
+            }
+          }
+        ],
+        "data": [
+          {
+            "ref": {
+              "steps": [
+                {
+                  "type": "zarr",
+                  "path": "./0"
+                }
+              ]
+            }
+          }
+        ],
+        "traits": [
+          {
+            "type": "biochemical_metadata",
+            "channel_info": [
+              {
+                "channel": "01a284cd-04e4-7f92-8be9-be133960d2e7",
+                "signal_type": "fluorescence",
+                "labeling": [
+                  "genetically-encoded"
+                ],
+                "description": "DD: donor excitation, donor emission",
+                "entities": [
+                  {
+                    "name": "CFP",
+                    "role": "signal"
+                  },
+                  {
+                    "name": "EGFR",
+                    "external_ids": [
+                      "uniprot:P00533"
+                    ],
+                    "role": "target"
+                  }
+                ],
+                "relationships": [
+                  {
+                    "subject": "CFP",
+                    "relation": "fused-to",
+                    "object": "EGFR"
+                  }
+                ]
+              },
+              {
+                "channel": "01a284cd-04e4-7558-a73a-23249ad331ae",
+                "signal_type": "fluorescence",
+                "labeling": [
+                  "genetically-encoded"
+                ],
+                "description": "DA: donor excitation, acceptor emission; not corrected for spectral bleed-through",
+                "entities": [
+                  {
+                    "name": "YFP",
+                    "role": "signal"
+                  },
+                  {
+                    "name": "GRB2",
+                    "external_ids": [
+                      "uniprot:P62993"
+                    ],
+                    "role": "target"
+                  },
+                  {
+                    "name": "CFP"
+                  },
+                  {
+                    "name": "EGFR",
+                    "external_ids": [
+                      "uniprot:P00533"
+                    ]
+                  },
+                  {
+                    "name": "EGFR-GRB2 complex",
+                    "role": "observed-entity",
+                    "external_ids": [
+                      "GO:0070436"
+                    ]
+                  }
+                ],
+                "relationships": [
+                  {
+                    "subject": "CFP",
+                    "relation": "fused-to",
+                    "object": "EGFR"
+                  },
+                  {
+                    "subject": "YFP",
+                    "relation": "fused-to",
+                    "object": "GRB2"
+                  },
+                  {
+                    "subject": "YFP",
+                    "relation": "reports-on",
+                    "object": "EGFR-GRB2 complex"
+                  }
+                ]
+              },
+              {
+                "channel": "01a284cd-04e4-7433-91fa-a3c47c1ea410",
+                "signal_type": "fluorescence",
+                "labeling": [
+                  "genetically-encoded"
+                ],
+                "description": "AA: acceptor excitation, acceptor emission",
+                "entities": [
+                  {
+                    "name": "YFP",
+                    "role": "signal"
+                  },
+                  {
+                    "name": "GRB2",
+                    "external_ids": [
+                      "uniprot:P62993"
+                    ],
+                    "role": "target"
+                  }
+                ],
+                "relationships": [
+                  {
+                    "subject": "YFP",
+                    "relation": "fused-to",
+                    "object": "GRB2"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "zarr_format": 3,
+  "node_type": "group"
+}

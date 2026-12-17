@@ -1,0 +1,155 @@
+{
+  "attributes": {
+    "ome": {
+      "version": "0.x",
+      "content": {
+        "type": "multiscale",
+        "id": "01a284c2-c81d-792e-b684-d0fdb3f84a4b",
+        "name": "image",
+        "coordinate_systems": [
+          {
+            "type": "coordinate_system",
+            "id": "01a284c2-c81d-7886-bd64-06ea0430d7fc",
+            "name": "physical",
+            "axes": [
+              {
+                "name": "c",
+                "type": "channel"
+              },
+              {
+                "name": "z",
+                "type": "space",
+                "unit": "micrometer"
+              },
+              {
+                "name": "y",
+                "type": "space",
+                "unit": "micrometer"
+              },
+              {
+                "name": "x",
+                "type": "space",
+                "unit": "micrometer"
+              }
+            ],
+            "coordinates": [
+              {
+                "type": "coordinates",
+                "id": "01a284c2-c946-7781-bef2-bab7acf290a8",
+                "name": "channels",
+                "referenced_axes": [
+                  "c"
+                ],
+                "elements": [
+                  {
+                    "type": "channel",
+                    "id": "01a284c2-c946-7236-a745-17f7ab1ebb5e",
+                    "name": "LaminB1"
+                  },
+                  {
+                    "type": "channel",
+                    "id": "01a284c2-c946-7baa-85e6-1e0cb34152af",
+                    "name": "Dapi"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "coordinate_transformations": [
+          {
+            "type": "scale",
+            "scale": [
+              1.0,
+              0.5002025531914894,
+              0.3603981534640209,
+              0.3603981534640209
+            ],
+            "input": {
+              "steps": [
+                {
+                  "type": "id",
+                  "id": "01a284c2-c81d-792e-b684-d0fdb3f84a4b"
+                }
+              ]
+            },
+            "output": {
+              "steps": [
+                {
+                  "type": "id",
+                  "id": "01a284c2-c81d-7886-bd64-06ea0430d7fc"
+                }
+              ]
+            }
+          }
+        ],
+        "data": [
+          {
+            "ref": {
+              "steps": [
+                {
+                  "type": "relative",
+                  "path": "../rfc8_image.zarr/0"
+                },
+                {
+                  "type": "zarr"
+                }
+              ]
+            }
+          },
+          {
+            "ref": {
+              "steps": [
+                {
+                  "type": "relative",
+                  "path": "../rfc8_image.zarr/1"
+                },
+                {
+                  "type": "zarr"
+                }
+              ]
+            },
+            "downsampling_transformations": [
+              {
+                "type": "scale",
+                "scale": [
+                  1.0,
+                  1.0,
+                  2.0,
+                  2.0
+                ]
+              }
+            ]
+          },
+          {
+            "ref": {
+              "steps": [
+                {
+                  "type": "relative",
+                  "path": "../rfc8_image.zarr/2"
+                },
+                {
+                  "type": "zarr"
+                }
+              ]
+            },
+            "downsampling_transformations": [
+              {
+                "type": "scale",
+                "scale": [
+                  1.0,
+                  1.0,
+                  4.0,
+                  4.0
+                ]
+              }
+            ]
+          }
+        ],
+        "traits": []
+      }
+    }
+  },
+  "zarr_format": 3,
+  "node_type": "group"
+}

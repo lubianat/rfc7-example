@@ -1,0 +1,312 @@
+{
+  "zarr_format": 3,
+  "node_type": "group",
+  "attributes": {
+    "ome": {
+      "version": "0.x",
+      "content": {
+        "type": "multiscale",
+        "id": "01a285ae-8066-77e5-9631-a46fd90961f4",
+        "name": "ATP sensor AT1.03 in chloroplasts of Arabidopsis guard cells",
+        "coordinate_systems": [
+          {
+            "type": "coordinate_system",
+            "id": "01a285ae-8066-7f87-883c-6710dcfccb18",
+            "name": "physical",
+            "axes": [
+              {
+                "unit": "second",
+                "name": "t",
+                "type": "time"
+              },
+              {
+                "name": "c",
+                "type": "channel"
+              },
+              {
+                "name": "z",
+                "type": "space"
+              },
+              {
+                "unit": "micrometer",
+                "name": "y",
+                "type": "space"
+              },
+              {
+                "unit": "micrometer",
+                "name": "x",
+                "type": "space"
+              }
+            ],
+            "coordinates": [
+              {
+                "type": "coordinates",
+                "id": "01a285ae-8067-7a36-960d-c5dfd625b721",
+                "name": "channels",
+                "referenced_axes": [
+                  "c"
+                ],
+                "elements": [
+                  {
+                    "type": "channel",
+                    "id": "01a285ae-8066-7027-b871-a5dfeedffe6b",
+                    "name": "ChS2-T1"
+                  },
+                  {
+                    "type": "channel",
+                    "id": "01a285ae-8066-716d-a84a-b7f1db2ff786",
+                    "name": "Ch1-T2"
+                  },
+                  {
+                    "type": "channel",
+                    "id": "01a285ae-8066-7c6c-9830-79853a76f929",
+                    "name": "ChS2-T2"
+                  },
+                  {
+                    "type": "channel",
+                    "id": "01a285ae-8066-7792-90f3-c2ce3e62e89c",
+                    "name": "Ch2-T2"
+                  },
+                  {
+                    "type": "channel",
+                    "id": "01a285ae-8066-7e10-b84f-1e3d0c10063a",
+                    "name": "T PMT-T2"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "coordinate_transformations": [
+          {
+            "type": "scale",
+            "scale": [
+              30.0,
+              1.0,
+              1.0,
+              0.34594409893824585,
+              0.34594409893824585
+            ],
+            "input": {
+              "steps": [
+                {
+                  "type": "id",
+                  "id": "01a285ae-8066-77e5-9631-a46fd90961f4"
+                }
+              ]
+            },
+            "output": {
+              "steps": [
+                {
+                  "type": "id",
+                  "id": "01a285ae-8066-7f87-883c-6710dcfccb18"
+                }
+              ]
+            }
+          }
+        ],
+        "data": [
+          {
+            "ref": {
+              "steps": [
+                {
+                  "type": "zarr",
+                  "path": "./0"
+                }
+              ]
+            }
+          },
+          {
+            "ref": {
+              "steps": [
+                {
+                  "type": "zarr",
+                  "path": "./1"
+                }
+              ]
+            },
+            "downsampling_transformations": [
+              {
+                "type": "scale",
+                "scale": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  2.0,
+                  2.0
+                ]
+              }
+            ]
+          }
+        ],
+        "traits": [
+          {
+            "type": "biochemical_metadata",
+            "channel_info": [
+              {
+                "channel": "01a285ae-8066-7027-b871-a5dfeedffe6b",
+                "signal_type": "fluorescence",
+                "labeling": [
+                  "genetically-encoded"
+                ],
+                "description": "Acceptor: excitation 514 nm, emission 526-545 nm",
+                "entities": [
+                  {
+                    "name": "cp173Venus",
+                    "role": "signal"
+                  },
+                  {
+                    "name": "chloroplast stroma",
+                    "role": "target",
+                    "external_ids": [
+                      "GO:0009570"
+                    ]
+                  },
+                  {
+                    "name": "ATP synthase epsilon subunit"
+                  },
+                  {
+                    "name": "mseCFP"
+                  }
+                ],
+                "relationships": [
+                  {
+                    "subject": "mseCFP",
+                    "relation": "fused-to",
+                    "object": "ATP synthase epsilon subunit"
+                  },
+                  {
+                    "subject": "cp173Venus",
+                    "relation": "fused-to",
+                    "object": "ATP synthase epsilon subunit"
+                  }
+                ]
+              },
+              {
+                "channel": "01a285ae-8066-716d-a84a-b7f1db2ff786",
+                "signal_type": "fluorescence",
+                "labeling": [
+                  "genetically-encoded"
+                ],
+                "description": "Donor: excitation 458 nm, emission 470-507 nm; decreases with MgATP2-",
+                "entities": [
+                  {
+                    "name": "mseCFP",
+                    "role": "signal"
+                  },
+                  {
+                    "name": "chloroplast stroma",
+                    "role": "target",
+                    "external_ids": [
+                      "GO:0009570"
+                    ]
+                  },
+                  {
+                    "name": "MgATP2-",
+                    "role": "observed-entity",
+                    "external_ids": [
+                      "CHEBI:30617"
+                    ]
+                  },
+                  {
+                    "name": "ATP synthase epsilon subunit"
+                  },
+                  {
+                    "name": "cp173Venus"
+                  }
+                ],
+                "relationships": [
+                  {
+                    "subject": "mseCFP",
+                    "relation": "fused-to",
+                    "object": "ATP synthase epsilon subunit"
+                  },
+                  {
+                    "subject": "cp173Venus",
+                    "relation": "fused-to",
+                    "object": "ATP synthase epsilon subunit"
+                  },
+                  {
+                    "subject": "mseCFP",
+                    "relation": "reports-on",
+                    "object": "MgATP2-"
+                  }
+                ]
+              },
+              {
+                "channel": "01a285ae-8066-7c6c-9830-79853a76f929",
+                "signal_type": "fluorescence",
+                "labeling": [
+                  "genetically-encoded"
+                ],
+                "description": "FRET: donor excitation 458 nm, acceptor emission 526-545 nm; increases with MgATP2-",
+                "entities": [
+                  {
+                    "name": "cp173Venus",
+                    "role": "signal"
+                  },
+                  {
+                    "name": "chloroplast stroma",
+                    "role": "target",
+                    "external_ids": [
+                      "GO:0009570"
+                    ]
+                  },
+                  {
+                    "name": "MgATP2-",
+                    "role": "observed-entity",
+                    "external_ids": [
+                      "CHEBI:30617"
+                    ]
+                  },
+                  {
+                    "name": "ATP synthase epsilon subunit"
+                  },
+                  {
+                    "name": "mseCFP"
+                  }
+                ],
+                "relationships": [
+                  {
+                    "subject": "mseCFP",
+                    "relation": "fused-to",
+                    "object": "ATP synthase epsilon subunit"
+                  },
+                  {
+                    "subject": "cp173Venus",
+                    "relation": "fused-to",
+                    "object": "ATP synthase epsilon subunit"
+                  },
+                  {
+                    "subject": "cp173Venus",
+                    "relation": "reports-on",
+                    "object": "MgATP2-"
+                  }
+                ]
+              },
+              {
+                "channel": "01a285ae-8066-7792-90f3-c2ce3e62e89c",
+                "signal_type": "fluorescence",
+                "description": "Chlorophyll autofluorescence: excitation 458 nm, emission 629-700 nm",
+                "entities": [
+                  {
+                    "name": "chlorophyll",
+                    "role": "signal",
+                    "external_ids": [
+                      "CHEBI:28966"
+                    ]
+                  }
+                ]
+              },
+              {
+                "channel": "01a285ae-8066-7e10-b84f-1e3d0c10063a",
+                "signal_type": "light-modulation",
+                "description": "Transmitted light"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

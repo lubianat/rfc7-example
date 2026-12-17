@@ -1,0 +1,143 @@
+{
+  "attributes": {
+    "ome": {
+      "version": "0.x",
+      "content": {
+        "type": "multiscale",
+        "id": "01a284cd-058d-77c7-baf7-2e3b414632d5",
+        "name": "Nup96-HaloTag with Cy5, U2OS nuclear pores (localizations)",
+        "coordinate_systems": [
+          {
+            "type": "coordinate_system",
+            "id": "01a284cd-058d-7246-b121-13ac79d79773",
+            "name": "physical",
+            "axes": [
+              {
+                "name": "y",
+                "type": "space",
+                "unit": "micrometer"
+              },
+              {
+                "name": "x",
+                "type": "space",
+                "unit": "micrometer"
+              }
+            ],
+            "coordinates": [
+              {
+                "type": "coordinates",
+                "id": "01a284cd-058d-71c7-95a2-bdfbbea0ee54",
+                "name": "channels",
+                "referenced_axes": [],
+                "elements": [
+                  {
+                    "type": "channel",
+                    "id": "01a284cd-058d-7d71-94e3-91269b9a067d",
+                    "name": "Nup96-Halo-Cy5"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "coordinate_transformations": [
+          {
+            "type": "scale",
+            "scale": [
+              0.005,
+              0.005
+            ],
+            "input": {
+              "steps": [
+                {
+                  "type": "id",
+                  "id": "01a284cd-058d-77c7-baf7-2e3b414632d5"
+                }
+              ]
+            },
+            "output": {
+              "steps": [
+                {
+                  "type": "id",
+                  "id": "01a284cd-058d-7246-b121-13ac79d79773"
+                }
+              ]
+            }
+          }
+        ],
+        "data": [
+          {
+            "ref": {
+              "steps": [
+                {
+                  "type": "zarr",
+                  "path": "./0"
+                }
+              ]
+            }
+          }
+        ],
+        "traits": [
+          {
+            "type": "biochemical_metadata",
+            "channel_info": [
+              {
+                "channel": "01a284cd-058d-7d71-94e3-91269b9a067d",
+                "signal_type": "fluorescence",
+                "labeling": [
+                  "genetically-encoded",
+                  "dye"
+                ],
+                "entities": [
+                  {
+                    "name": "Cy5",
+                    "role": "signal",
+                    "external_ids": [
+                      "CHEBI:37989"
+                    ]
+                  },
+                  {
+                    "name": "HaloTag"
+                  },
+                  {
+                    "name": "Nup96",
+                    "role": "target",
+                    "external_ids": [
+                      "uniprot.chain:PRO_0000019930"
+                    ]
+                  },
+                  {
+                    "name": "nuclear pore",
+                    "role": "observed-entity",
+                    "external_ids": [
+                      "GO:0005643"
+                    ]
+                  }
+                ],
+                "relationships": [
+                  {
+                    "subject": "Cy5",
+                    "relation": "labels",
+                    "object": "HaloTag"
+                  },
+                  {
+                    "subject": "HaloTag",
+                    "relation": "fused-to",
+                    "object": "Nup96"
+                  },
+                  {
+                    "subject": "Nup96",
+                    "relation": "located-in",
+                    "object": "nuclear pore"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "zarr_format": 3,
+  "node_type": "group"
+}

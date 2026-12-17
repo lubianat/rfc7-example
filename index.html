@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>RFC-7 worked examples</title>
+<style>body{font-family:system-ui,sans-serif;max-width:60rem;margin:2rem auto;padding:0 1rem;line-height:1.45}
+.warn{background:#fff3cd;border:3px solid #d9534f;border-radius:8px;padding:1rem 1.2rem;font-size:1.15rem;margin:1rem 0 1.5rem}
+.note{border:2px solid;border-radius:8px;padding:.7rem 1rem;margin:0 0 1rem;font-size:1.1rem}
+.mock .note{background:#e7f0ff;border-color:#4a78c4}.pure .note{background:#e6f5ea;border-color:#3a8a55}
+section{margin:2.5rem 0}article{border-left:6px solid;padding:.2rem 0 .2rem 1rem;margin:0 0 1.4rem}
+.mock article{border-color:#4a78c4}.pure article{border-color:#3a8a55}h3,article p{margin:0 0 .25rem}
+.tag{background:#2f5ca8;color:#fff;border-radius:4px;padding:.1rem .45rem;font-size:.75rem;vertical-align:middle}
+summary{cursor:pointer}article>details{margin-top:.4rem}article>details>summary{font-family:monospace;font-weight:600;position:sticky;top:0;background:#fff;padding:.2rem 0}
+.json{font:.82rem/1.55 ui-monospace,monospace;background:#f7f7f8;border:1px solid #ddd;border-radius:6px;padding:.6rem .8rem;
+overflow-wrap:anywhere}.json details>div{padding-left:1.2rem}
+.key{color:#555}.rfc7{background:#d5efdc}.ext{background:#d6e4ff}small{color:#555}</style></head>
+<body><h1>RFC-7 (Channel-Level Metadata) worked examples</h1>
+<div class="warn"><strong>⚠️ UNSTABLE: the underlying model may change at any time.</strong>
+Everything here (the RFC-8 base, the RFC-7 layout, the trait schemas, the vocabulary and the example files)
+follows drafts under active discussion. Field names, structure and allowed values can change without notice,
+and files written today may stop validating or displaying tomorrow. Do not use this format for real data
+or build tools against it.</div>
+<p>Draft OME-Zarr metadata on the RFC-8 v3 working draft, not a released spec. Code and details: <a href="https://github.com/lubianat/rfc7-example">https://github.com/lubianat/rfc7-example</a>.</p>
+<p>Two sets: <a href="#extended">extended examples</a> (RFC-7 + mock extensions) and, below them,
+<a href="#pure">pure RFC-7 examples</a>. Open <code>zarr.json</code> under any example to read its <code>ome</code> metadata here, with
+<span class="rfc7">RFC-7 parts in green</span> and <span class="ext">mock extensions in blue</span>.</p>
+<section id="extended" class="mock"><h2>Extended examples: RFC-7 + mock extensions</h2>
+<div class="note"><strong>These go beyond RFC-7.</strong> They add made-up extensions (<code>https://example.org/...</code>),
+for demonstration only, to show how other metadata could point to RFC-7 ids. Colors, contrast, time intervals,
+stages, timestamps, statistics and ROIs are <strong>not</strong> part of RFC-7. <strong>For pure RFC-7 behaviour, see <a href="#pure">the pure RFC-7 examples below</a>.</strong></div>
+<article id="mock_rendering"><h3>Biochemical metadata + rendering <span class="tag">EXTENDED · not pure RFC-7</span></h3><p>legacy_omero: the old omero block (colors and windows)</p>
+<a data-v="mock_rendering">view image</a> · <a data-c="mock_rendering">validate</a>
+<details data-json="data/mock_rendering.zarr/zarr.json"><summary>zarr.json</summary></details></article>
+<article id="mock_zebrahub"><h3>Zebrahub + stages <span class="tag">EXTENDED · not pure RFC-7</span></h3><p>intervals: somite stages as T slider marks; developmental_stage on each one (click the stage name); legacy_omero</p>
+<a data-v="mock_zebrahub">view image</a> · <a data-c="mock_zebrahub">validate</a>
+<details data-json="data/mock_zebrahub.zarr/zarr.json"><summary>zarr.json</summary></details></article>
+<article id="mock_dca"><h3>DCA organoid + statistics <span class="tag">EXTENDED · not pure RFC-7</span></h3><p>normalization statistics per channel and per channel x timepoint, timestamps, legacy_omero</p>
+<a data-v="mock_dca">view image</a> · <a data-c="mock_dca">validate</a>
+<details data-json="data/mock_dca.zarr/zarr.json"><summary>zarr.json</summary></details></article>
+<article id="mock_fret"><h3>FRET + energy transfer <span class="tag">EXTENDED · not pure RFC-7</span></h3><p>fret: a custom relation that says CFP transfers energy to YFP (click DA); legacy_omero</p>
+<a data-v="mock_fret">view image</a> · <a data-c="mock_fret">validate</a>
+<details data-json="data/mock_fret.zarr/zarr.json"><summary>zarr.json</summary></details></article>
+<article id="mock_atp"><h3>FRET sensor for ATP + energy transfer <span class="tag">EXTENDED · not pure RFC-7</span></h3><p>fret: mseCFP transfers energy to cp173Venus (click Ch1-T2 or ChS2-T2); legacy_omero: the source&#x27;s own colors and contrast</p>
+<a data-v="mock_atp">view image</a> · <a data-c="mock_atp">validate</a>
+<details data-json="data/mock_atp.zarr/zarr.json"><summary>zarr.json</summary></details></article>
+<article id="mock_ablation"><h3>Laser ablation + ROI <span class="tag">EXTENDED · not pure RFC-7</span></h3><p>intervals: before and after the ablation, marked on the T slider; rois and microbeam_manipulations after the OME model: the ablated ellipse and what was done there; key_value_annotations: the original Leica metadata; legacy_omero (opens on the Ca2+ wave)</p>
+<a data-v="mock_ablation">view image</a> · <a data-c="mock_ablation">validate</a>
+<details data-json="data/mock_ablation.zarr/zarr.json"><summary>zarr.json</summary></details></article>
+</section>
+<section id="pure" class="pure"><h2>Pure RFC-7 examples</h2>
+<div class="note"><strong>Only what RFC-7 defines:</strong> ids for channels and other axis elements,
+<code>biochemical_metadata</code> and <code>color_image</code>. No extensions. Colors and contrast are the viewer's defaults.</div>
+<article id="rfc8_image"><h3>RFC-8 base </h3><p>starting point: the image as an RFC-8 multiscale, before RFC-7</p>
+<a data-v="rfc8_image">view image</a> · <a data-c="rfc8_image">validate</a>
+<details data-json="data/rfc8_image.zarr/zarr.json"><summary>zarr.json</summary></details></article>
+<article id="rfc7_1_coordinates"><h3>Coordinates </h3><p>an id for each channel</p>
+<a data-v="rfc7_1_coordinates">view image</a> · <a data-c="rfc7_1_coordinates">validate</a>
+<details data-json="data/rfc7_1_coordinates.zarr/zarr.json"><summary>zarr.json</summary></details></article>
+<article id="rfc7_2_bio"><h3>Biochemical metadata </h3><p>click a channel name for its id and biochemical metadata</p>
+<a data-v="rfc7_2_bio">view image</a> · <a data-c="rfc7_2_bio">validate</a>
+<details data-json="data/rfc7_2_bio.zarr/zarr.json"><summary>zarr.json</summary></details></article>
+<article id="rfc7_candida"><h3>Candida </h3><p>real 3D data, two channels with biochemical metadata from the paper</p>
+<a data-v="rfc7_candida">view image</a> · <a data-c="rfc7_candida">validate</a>
+<details data-json="data/rfc7_candida.zarr/zarr.json"><summary>zarr.json</summary></details></article>
+<article id="rfc7_zebrahub"><h3>Zebrahub </h3><p>implicit channel: the image has no c axis, but its one channel still gets an id and biochemical metadata</p>
+<a data-v="rfc7_zebrahub">view image</a> · <a data-c="rfc7_zebrahub">validate</a>
+<details data-json="data/rfc7_zebrahub.zarr/zarr.json"><summary>zarr.json</summary></details></article>
+<article id="rfc7_dca"><h3>DCA organoid </h3><p>biochemical metadata converted from DCA; ids for timepoints and channel x timepoint pairs</p>
+<a data-v="rfc7_dca">view image</a> · <a data-c="rfc7_dca">validate</a>
+<details data-json="data/rfc7_dca.zarr/zarr.json"><summary>zarr.json</summary></details></article>
+<article id="rfc7_ablation"><h3>Laser ablation </h3><p>a calcium sensor and transmitted light, with biochemical metadata; nothing here says when the ablation happened</p>
+<a data-v="rfc7_ablation">view image</a> · <a data-c="rfc7_ablation">validate</a>
+<details data-json="data/rfc7_ablation.zarr/zarr.json"><summary>zarr.json</summary></details></article>
+<article id="rfc7_fret"><h3>Complex case: FRET </h3><p>donor, FRET and acceptor channels; the FRET channel lists both fusion proteins and the complex it reports on</p>
+<a data-v="rfc7_fret">view image</a> · <a data-c="rfc7_fret">validate</a>
+<details data-json="data/rfc7_fret.zarr/zarr.json"><summary>zarr.json</summary></details></article>
+<article id="rfc7_atp"><h3>Complex case: FRET sensor for ATP </h3><p>a FRET sensor for MgATP²⁻ in the chloroplast stroma of guard cells: acceptor, donor, FRET, chlorophyll and transmitted light; 2 timepoints</p>
+<a data-v="rfc7_atp">view image</a> · <a data-c="rfc7_atp">validate</a>
+<details data-json="data/rfc7_atp.zarr/zarr.json"><summary>zarr.json</summary></details></article>
+<article id="rfc7_halotag"><h3>Complex case: HaloTag </h3><p>nuclear pores; the tag is an entity that links the dye (Cy5) to the protein (Nup96); implicit channel</p>
+<a data-v="rfc7_halotag">view image</a> · <a data-c="rfc7_halotag">validate</a>
+<details data-json="data/rfc7_halotag.zarr/zarr.json"><summary>zarr.json</summary></details></article>
+<article id="rfc7_cmu1_unknown"><h3>Color, unknown </h3><p>color_image: H&amp;E as stored by the scanner, ICC profile dropped</p>
+<a data-v="rfc7_cmu1_unknown">view image</a> · <a data-c="rfc7_cmu1_unknown">validate</a>
+<details data-json="data/rfc7_cmu1_unknown.zarr/zarr.json"><summary>zarr.json</summary></details></article>
+<article id="rfc7_cmu1_srgb"><h3>Color, sRGB </h3><p>color_image: the same crop converted to sRGB through the slide&#x27;s ICC profile</p>
+<a data-v="rfc7_cmu1_srgb">view image</a> · <a data-c="rfc7_cmu1_srgb">validate</a>
+<details data-json="data/rfc7_cmu1_srgb.zarr/zarr.json"><summary>zarr.json</summary></details></article>
+</section>
+<p><small>Data: IDR 6001240 (idr0062, CC BY 4.0); Zebrahub ZSNS001, Lange et al., Cell 2024 (CC BY 4.0);
+S-BIAD1286, Reza et al., J Cell Sci 2024 (CC BY 4.0); LS1 organoid, de Medeiros et al., Nat Commun 2022
+(CC BY 4.0); S-BIAD1521, Ma et al., EMBO Rep 2025 (CC0); S-BIAD229, Lim et al., Nat Commun 2022 (CC0); S-BIAD2406 (CC0); S-BIAD8, Thevathasan et al.,
+Nat Methods 2019 (EMBL-EBI terms of use); CMU-1.svs, OpenSlide test data (CC0). Some metadata values are demo placeholders, see the README.</small></p>
+<script>  // absolute ?source= so the page works wherever it is served
+for (const a of document.querySelectorAll("a[data-v], a[data-c]")) {
+  const n = a.dataset.v || a.dataset.c;
+  a.href = (a.dataset.v ? "viewer/" : "validator/") + "?source=" + new URL(`data/${n}.zarr`, location.href);
+}
+const el = (tag, cls, ...kids) => { const e = document.createElement(tag); e.className = cls; e.append(...kids); return e; };
+const CLOSED = ["extension_manifest", "axes", "coordinate_transformations", "data"];  // RFC-8 parts start folded
+function kind(key, v) {
+  if (/^https:\/\/example\.org\//.test(v?.relation ?? v?.type ?? v?.id)) return "ext";
+  return (key === "coordinates" && Array.isArray(v)) || ["biochemical_metadata", "color_image"].includes(v?.type) ? "rfc7" : "";
+}
+function tree(key, v) {  // short values on one line, the rest as native <details>
+  const label = el("span", "key", typeof key === "string" ? `"${key}": ` : ""), text = JSON.stringify(v), cls = kind(key, v);
+  if (v === null || typeof v !== "object" || text.length < 90 || (cls && v.relation)) return el("div", cls, label, text);
+  const list = Array.isArray(v), kids = list ? v.map((x, i) => tree(i, x)) : Object.entries(v).map(([k, x]) => tree(k, x));
+  const hint = list ? `[ ${v.length} ]` : `{ ${v.type ?? v.name ?? Object.keys(v).join(", ")} }`;
+  const d = el("details", cls, el("summary", "", label, hint), el("div", "", ...kids));
+  d.open = !CLOSED.includes(key) && kids.length <= 30;
+  return d;
+}
+for (const d of document.querySelectorAll("details[data-json]")) d.addEventListener("toggle", async () => {
+  if (!d.open || d.children.length > 1) return;
+  const url = d.dataset.json, box = d.appendChild(el("div", "json", "loading…"));
+  const raw = el("a", "", "raw file"); raw.href = url;
+  try {
+    const r = await fetch(url);
+    if (!r.ok) throw new Error(r.status);
+    box.replaceChildren(raw, tree("ome", (await r.json()).attributes.ome));
+  } catch (e) { box.replaceChildren(`could not load (${e.message}): `, raw); }
+});
+</script></body></html>

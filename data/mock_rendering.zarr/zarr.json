@@ -1,0 +1,312 @@
+{
+  "attributes": {
+    "ome": {
+      "version": "0.x",
+      "extension_manifest": [
+        {
+          "id": "https://example.org/legacy-omero",
+          "version": "0.1",
+          "name": "legacy-omero",
+          "description": "Mock extension for demonstration, not part of RFC-7: the OME-Zarr 0.4/0.5 omero block (colors, contrast windows), channels referenced by RFC-7 id.",
+          "important": false,
+          "homepage": "https://github.com/lubianat/rfc7-example#two-sets-of-examples",
+          "schemas": [
+            {
+              "type": "jsonschema",
+              "url": "https://raw.githubusercontent.com/lubianat/rfc7-example/main/schemas/legacy-omero.json"
+            }
+          ]
+        }
+      ],
+      "content": {
+        "type": "multiscale",
+        "id": "01a284c2-c81d-792e-b684-d0fdb3f84a4b",
+        "name": "image (mock extensions for demonstration)",
+        "coordinate_systems": [
+          {
+            "type": "coordinate_system",
+            "id": "01a284c2-c81d-7886-bd64-06ea0430d7fc",
+            "name": "physical",
+            "axes": [
+              {
+                "name": "c",
+                "type": "channel"
+              },
+              {
+                "name": "z",
+                "type": "space",
+                "unit": "micrometer"
+              },
+              {
+                "name": "y",
+                "type": "space",
+                "unit": "micrometer"
+              },
+              {
+                "name": "x",
+                "type": "space",
+                "unit": "micrometer"
+              }
+            ],
+            "coordinates": [
+              {
+                "type": "coordinates",
+                "id": "01a284c2-c947-7555-a1fc-5e62e140d04f",
+                "name": "channels",
+                "referenced_axes": [
+                  "c"
+                ],
+                "elements": [
+                  {
+                    "type": "channel",
+                    "id": "01a284c2-c947-70ed-b770-7da470290539",
+                    "name": "LaminB1"
+                  },
+                  {
+                    "type": "channel",
+                    "id": "01a284c2-c947-7c8b-9cec-2e801bad61c1",
+                    "name": "Dapi"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "coordinate_transformations": [
+          {
+            "type": "scale",
+            "scale": [
+              1.0,
+              0.5002025531914894,
+              0.3603981534640209,
+              0.3603981534640209
+            ],
+            "input": {
+              "steps": [
+                {
+                  "type": "id",
+                  "id": "01a284c2-c81d-792e-b684-d0fdb3f84a4b"
+                }
+              ]
+            },
+            "output": {
+              "steps": [
+                {
+                  "type": "id",
+                  "id": "01a284c2-c81d-7886-bd64-06ea0430d7fc"
+                }
+              ]
+            }
+          }
+        ],
+        "data": [
+          {
+            "ref": {
+              "steps": [
+                {
+                  "type": "relative",
+                  "path": "../rfc8_image.zarr/0"
+                },
+                {
+                  "type": "zarr"
+                }
+              ]
+            }
+          },
+          {
+            "ref": {
+              "steps": [
+                {
+                  "type": "relative",
+                  "path": "../rfc8_image.zarr/1"
+                },
+                {
+                  "type": "zarr"
+                }
+              ]
+            },
+            "downsampling_transformations": [
+              {
+                "type": "scale",
+                "scale": [
+                  1.0,
+                  1.0,
+                  2.0,
+                  2.0
+                ]
+              }
+            ]
+          },
+          {
+            "ref": {
+              "steps": [
+                {
+                  "type": "relative",
+                  "path": "../rfc8_image.zarr/2"
+                },
+                {
+                  "type": "zarr"
+                }
+              ]
+            },
+            "downsampling_transformations": [
+              {
+                "type": "scale",
+                "scale": [
+                  1.0,
+                  1.0,
+                  4.0,
+                  4.0
+                ]
+              }
+            ]
+          }
+        ],
+        "traits": [
+          {
+            "type": "biochemical_metadata",
+            "channel_info": [
+              {
+                "channel": "01a284c2-c947-70ed-b770-7da470290539",
+                "signal_type": "fluorescence",
+                "labeling": [
+                  "antibody"
+                ],
+                "entities": [
+                  {
+                    "name": "anti-Lamin B1, Alexa Fluor 555",
+                    "role": "signal"
+                  },
+                  {
+                    "name": "Lamin B1",
+                    "role": "target",
+                    "external_ids": [
+                      "uniprot:P14733"
+                    ]
+                  },
+                  {
+                    "name": "nuclear lamina",
+                    "role": "observed-entity",
+                    "external_ids": [
+                      "GO:0005652"
+                    ]
+                  }
+                ],
+                "relationships": [
+                  {
+                    "subject": "anti-Lamin B1, Alexa Fluor 555",
+                    "relation": "binds",
+                    "object": "Lamin B1"
+                  },
+                  {
+                    "subject": "Lamin B1",
+                    "relation": "located-in",
+                    "object": "nuclear lamina"
+                  }
+                ]
+              },
+              {
+                "channel": "01a284c2-c947-7c8b-9cec-2e801bad61c1",
+                "signal_type": "fluorescence",
+                "labeling": [
+                  "dye"
+                ],
+                "entities": [
+                  {
+                    "name": "DAPI",
+                    "role": "signal",
+                    "external_ids": [
+                      "CHEBI:51231"
+                    ]
+                  },
+                  {
+                    "name": "DNA",
+                    "role": "target",
+                    "external_ids": [
+                      "CHEBI:16991"
+                    ]
+                  },
+                  {
+                    "name": "nucleus",
+                    "role": "observed-entity",
+                    "external_ids": [
+                      "GO:0005634"
+                    ]
+                  }
+                ],
+                "relationships": [
+                  {
+                    "subject": "DAPI",
+                    "relation": "binds",
+                    "object": "DNA"
+                  },
+                  {
+                    "subject": "DNA",
+                    "relation": "located-in",
+                    "object": "nucleus"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "https://example.org/legacy-omero#legacy_omero",
+            "rdefs": {
+              "defaultT": 0,
+              "defaultZ": 118,
+              "model": "color"
+            },
+            "channels": [
+              {
+                "channel": {
+                  "steps": [
+                    {
+                      "type": "id",
+                      "id": "01a284c2-c947-70ed-b770-7da470290539"
+                    }
+                  ]
+                },
+                "active": true,
+                "coefficient": 1.0,
+                "color": "0000FF",
+                "family": "linear",
+                "inverted": false,
+                "label": "LaminB1",
+                "window": {
+                  "end": 1500.0,
+                  "max": 65535.0,
+                  "min": 0.0,
+                  "start": 0.0
+                }
+              },
+              {
+                "channel": {
+                  "steps": [
+                    {
+                      "type": "id",
+                      "id": "01a284c2-c947-7c8b-9cec-2e801bad61c1"
+                    }
+                  ]
+                },
+                "active": true,
+                "coefficient": 1.0,
+                "color": "FFFF00",
+                "family": "linear",
+                "inverted": false,
+                "label": "Dapi",
+                "window": {
+                  "end": 1500.0,
+                  "max": 65535.0,
+                  "min": 0.0,
+                  "start": 0.0
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "zarr_format": 3,
+  "node_type": "group"
+}
